@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bogdan Margolin, game designer</title>
+<meta name="description" content="Games and drawings by Bogdan Margolin, game design student in Berlin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1b1e26;
+    --panel: #20232c;
+    --text: #e9e7e2;
+    --grey: #8b8e97;
+    --rule: #e9e7e2;
+    --blank: #2a2e39;
+    --link: #9db0ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Archivo", "Arial Narrow", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.55;
+  }
+  body.modal { overflow: hidden; }
+  a { color: var(--link); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  img, video { display: block; max-width: 100%; }
+
+  .page { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- top ---------- */
+  .top {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 28px;
+    padding: 28px 0;
+  }
+  .name { font-weight: 700; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 16px; }
+  .intro {
+    max-width: 60ch;
+    margin: 36px 0 88px;
+  }
+
+  /* ---------- groups ---------- */
+  .group { padding-top: 18px; border-top: 2px solid var(--rule); margin-bottom: 104px; }
+  .group-head { max-width: 62ch; margin: 0 0 40px; }
+  .group-head h2 { margin: 0 0 6px; font-size: 32px; line-height: 1.15; font-weight: 700; }
+  .group-head p { margin: 0; color: var(--grey); }
+
+  /* ---------- cards ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 56px 32px;
+    align-items: start;
+  }
+  .game { position: relative; }
+  .cover { aspect-ratio: 315 / 250; background: var(--blank); overflow: hidden; margin: 0 0 16px; }
+  .cover:not(:has(img, video)) { display: none; }
+  .cover img, .cover video { width: 100%; height: 100%; object-fit: cover; }
+  .card .title {
+    margin: 0 0 6px;
+    font-size: clamp(40px, 4.4vw, 58px); line-height: 0.95; font-weight: 900; font-stretch: 62%;
+    letter-spacing: -0.01em;
+  }
+  .theme { margin: 0 0 10px; color: var(--grey); font-size: 16px; }
+  .theme b { color: var(--text); font-weight: 600; }
+  .card .title a { color: var(--text); text-decoration: none; }
+  .card .title a::after { content: ""; position: absolute; inset: 0; }
+  .card:hover .title a { text-decoration: underline; text-decoration-color: var(--link); }
+  .pitch { margin: 0 0 6px; }
+  .short { margin: 0; color: var(--grey); font-size: 15px; }
+
+  /* ---------- detail window ---------- */
+  .detail { display: none; }
+  .game.open .detail {
+    display: block;
+    position: fixed; inset: 0; z-index: 50;
+    overflow-y: auto;
+    background: var(--bg);
+  }
+  .detail-inner { max-width: 1240px; margin: 0 auto; padding: 24px 28px 96px; }
+  .detail-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  .close {
+    font: inherit; font-size: 16px; color: var(--link); background: none; border: 0; padding: 4px 0;
+    cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .detail .title {
+    margin: 0 0 10px; padding-top: 18px; border-top: 2px solid var(--rule);
+    font-size: clamp(56px, 11vw, 160px); line-height: 0.95; font-weight: 900; font-stretch: 62%;
+    letter-spacing: -0.01em;
+  }
+  .detail .theme { margin: 0 0 32px; font-size: 18px; }
+  .body {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start;
+  }
+  .facts {
+    display: grid; grid-template-columns: 7.5em 1fr; gap: 4px 12px;
+    margin: 0 0 22px; font-size: 15px; line-height: 1.45;
+  }
+  .facts dt { color: var(--grey); }
+  .facts dd { margin: 0; }
+  .text { margin: 0 0 22px; max-width: 60ch; }
+  .go { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 16px; }
+  .go a[href*="itch.io"] {
+    display: inline-block; padding: 12px 26px 13px;
+    background: var(--text); color: var(--bg); text-decoration: none;
+    font-size: 24px; line-height: 1; font-weight: 800; font-stretch: 72%;
+  }
+  .go a[href*="itch.io"]:hover { background: var(--link); }
+  .go { align-items: center; margin-top: 8px; }
+
+  .clip { position: relative; aspect-ratio: 16 / 9; background: var(--blank); overflow: hidden; }
+  .clip:not(:has(img, video))::before {
+    content: "Gameplay clip"; position: absolute; left: 16px; bottom: 12px; font-size: 14px; color: var(--grey);
+  }
+  .clip img, .clip video { width: 100%; height: 100%; object-fit: cover; }
+
+  .detail h4 { margin: 64px 0 16px; font-size: 24px; font-weight: 700; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .shots:not(:has(figure)) { display: none; }
+  .shots:not(:has(figure)) + .ed-add { margin-top: 0; }
+  .shots figure { margin: 0; background: var(--blank); }
+  .shots img { width: 100%; height: auto; cursor: zoom-in; }
+  .detail h4:has(+ .shots:not(:has(figure))) { display: none; }
+
+  .journal { position: relative; }
+  .journal-view {
+    height: 72vh; overflow: auto; background: #fff; cursor: zoom-in;
+    border: 1px solid var(--blank);
+  }
+  .journal-view.zoomed { cursor: grab; }
+  .journal-view.zoomed.dragging { cursor: grabbing; }
+  .journal-view img { width: 100%; height: auto; max-width: none; }
+  .journal-view.zoomed img { width: auto; }
+  .journal-note { margin: 10px 0 0; font-size: 15px; color: var(--grey); }
+  .journal:not(:has(img)) { display: none; }
+  .detail h4:has(+ .journal:not(:has(img))) { display: none; }
+
+
+  /* ---------- journal ---------- */
+  .jlog-note { margin: 0 0 32px; color: var(--grey); font-size: 15px; }
+  .jsec {
+    display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px; align-items: start;
+    padding: 28px 0; border-top: 1px solid #343844;
+  }
+  .jsec:not(:has(.jimgs)) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+  .jtext h5 { margin: 0 0 12px; font-size: 22px; line-height: 1.2; font-weight: 700; }
+  .jtext p { margin: 0 0 14px; max-width: 62ch; }
+  .jimgs { columns: 2 140px; column-gap: 8px; }
+  .jimgs:has(> figure:only-child) { columns: 1; }
+  .jimgs figure { margin: 0 0 8px; break-inside: avoid; }
+  .jimgs img { display: block; width: auto; max-width: 100%; height: auto; max-height: 480px; cursor: zoom-in; }
+  .jinsp h5 { margin: 0 0 14px; font-size: 22px; line-height: 1.2; font-weight: 700; }
+  .jgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px 20px; }
+  .jgroup h6 { margin: 0 0 8px; font-size: 14px; line-height: 1.2; font-weight: 700; }
+  .jinsp .jimgs { columns: auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px; }
+  .jinsp .jimgs figure { margin: 0; }
+  .jinsp .jimgs img { height: auto; max-width: 100%; max-height: none; }
+  .jinsp figcaption { margin: 3px 0 0; font-size: 13px; color: var(--grey); }
+
+  /* ---------- screenshot viewer ---------- */
+  #lightbox {
+    position: fixed; inset: 0; z-index: 80; background: rgba(10, 11, 14, 0.94);
+    display: none; place-items: center; padding: 24px; cursor: zoom-out;
+  }
+  #lightbox.show { display: grid; }
+  #lightbox img { max-width: 100%; max-height: 100%; }
+
+  /* ---------- drawings ---------- */
+  .gallery { columns: 4 220px; column-gap: 16px; }
+  .gallery figure { margin: 0 0 16px; break-inside: avoid; background: var(--blank); position: relative; }
+  .gallery figure:not(:has(img)) { aspect-ratio: 4 / 5; }
+  .gallery img { width: 100%; height: auto; }
+  .more { margin: 12px 0 0; font-size: 16px; }
+
+  .end {
+    border-top: 2px solid var(--rule); padding: 24px 0 56px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 16px;
+  }
+
+  @media (max-width: 860px) {
+    .intro { margin: 28px 0 64px; }
+    .group { margin-bottom: 72px; }
+    .body { grid-template-columns: 1fr; gap: 24px; }
+    .clip { order: -1; }
+    .grid { grid-template-columns: 1fr; gap: 48px; }
+    .jsec, .jsec:not(:has(.jimgs)) { grid-template-columns: 1fr; gap: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { video { animation: none; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div class="name">Bogdan Margolin</div>
+    <nav class="contacts" aria-label="Contacts">
+      <a href="cv.pdf">CV</a>
+      <a href="mailto:bogdan.margolin28@gmail.com">Email</a>
+      <a href="https://key-keeper999.itch.io">itch.io</a>
+      <a href="https://github.com/KeyKeeper9999">GitHub</a>
+      <a href="https://www.artstation.com/key_keeper">ArtStation</a>
+    </nav>
+  </div>
+
+  <p class="intro">
+    Hi, I'm Bogdan, a game design student at the University of Europe for Applied Sciences in Berlin.
+    Most games here were made in one or two weeks for a university course, in Unity, alone or in a team of three. Outside games, I draw.</p>
+
+  <main>
+
+    <!-- ===================== GAME A WEEK ===================== -->
+    <section class="group" aria-labelledby="gaw">
+      <div class="group-head">
+        <h2 id="gaw">Game a Week</h2>
+        <p>A university course: every game starts from one theme and has one or two weeks to become playable.</p>
+      </div>
+      <div class="grid">
+
+        <!-- POSTSCRIPT -->
+        <article class="game" id="postscript">
+          <div class="card">
+            <div class="cover"><img src="media/postscript/cover.jpg" alt="Postscript cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#postscript">Postscript</a></h3>
+            <p class="theme">Theme: <b>horror</b></p>
+            <p class="pitch">A postman delivers letters in an apartment block that gets stranger floor by floor.</p>
+            <p class="short">Team of 3, 2 weeks</p>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Postscript">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">Postscript</h3>
+              <p class="theme">Theme: <b>horror</b></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>Narrative horror, dialogue-driven</dd>
+                    <dt>Team</dt><dd>3 people, 2 weeks</dd>
+                    <dt>Tools</dt><dd>Unity, Yarn Spinner, Blender</dd>
+                    <dt>My part</dt><dd>Concept, my characters (Mr. Nobody, Greed, The Flower, Sixth Sense, the Trader, residents), character models and animation, core systems</dd>
+                  </dl>
+                  <p class="text">
+                    I wanted horror without monsters or jump scares, built on the feeling that something is coming
+                    and you can't stop it. You play a postman delivering letters in an apartment block that gets
+                    stranger floor by floor. You only see the top letter in your stack, so you can't just knock on
+                    every door. Each delivery ends that resident's story, and they are simply gone. Long, quiet scenes
+                    with little to do leave room for the player's imagination to fill in the worst.
+                  </p>
+                  <div class="go">
+                    <a href="https://key-keeper999.itch.io/postscript">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/postscript/clip.mp4" poster="media/postscript/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/postscript/shot-1.jpg" alt="Postscript, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/postscript/shot-2.jpg" alt="Postscript, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/postscript/shot-3.jpg" alt="Postscript, screenshot 3" loading="lazy"></figure>
+                <figure><img src="media/postscript/shot-4.jpg" alt="Postscript, screenshot 4" loading="lazy"></figure>
+                <figure><img src="media/postscript/shot-5.jpg" alt="Postscript, screenshot 5" loading="lazy"></figure>
+              </div>
+              <h4>Dev journal</h4>
+              <div class="jlog">
+                <p class="jlog-note"><br></p>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Idea</h5>
+                    <p>The theme was horror. I didn't want classic horror with screamers and monsters chasing you. I wanted something closer to SCP stories, but not a scary object in a box: existential horror, the feeling of emptiness and that something is coming and you can't stop it.</p>
+                    <p>At first I only had examples of the feeling, not a game: Last Thursdayism, a donut that changes reality, a world where everyone is already dead. I rejected a lot of pitches with puzzles and anomaly spotting; they felt too grounded and mechanical.</p>
+                    <p>I also love the feeling from Voices of the Void, driving through a dark forest and seeing nothing beyond your headlights. You know perfectly well nothing in the game can jump out at you, and it's still so uncomfortable you just want to wait until morning. As it turns out, getting that feeling is much harder than turning off the lights.</p>
+                    <p>In the end it became a walk through strange places with a little gameplay, where the main things are atmosphere, story and characters. This time I focused on the narrative, character modeling and animation, and kept the code to the core systems.</p>
+                  </div>
+                  <div class="jinsp">
+                    <h5>Inspiration</h5>
+                    <div class="jgroups">
+                    <div class="jgroup">
+                      <h6>Atmosphere / Style</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/postscript/insp-voices-of-the-void.jpg" style="width: 91px" alt="Voices of the Void" loading="lazy"></figure>
+                        <figure><img src="journals/postscript/insp-scp.jpg" style="width: 91px" alt="SCP Foundation" loading="lazy"></figure>
+                        <figure><img src="journals/postscript/insp-skinamarink.jpg" style="width: 73px" alt="Skinamarink" loading="lazy"><figcaption>(Movie)</figcaption></figure>
+                      </div>
+                    </div>
+                    <div class="jgroup">
+                      <h6>Mechanics / Gameplay</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/postscript/insp-psych-rift.jpg" style="width: 100px" alt="Psych Rift" loading="lazy"></figure>
+                        <figure><img src="journals/postscript/insp-the-forest.jpg" style="width: 100px" alt="The Forest" loading="lazy"><figcaption>(Inventory)</figcaption></figure>
+                        <figure><img src="journals/postscript/insp-golubi.jpg" style="width: 100px" alt="Golubi" loading="lazy"></figure>
+                      </div>
+                    </div>
+                    <div class="jgroup">
+                      <h6>Level design</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/postscript/insp-voices-of-the-void.jpg" style="width: 91px" alt="Voices of the Void" loading="lazy"></figure>
+                        <figure><img src="journals/postscript/insp-golubi.jpg" style="width: 100px" alt="Golubi" loading="lazy"></figure>
+                        <figure><img src="journals/postscript/insp-terpenie.jpg" style="width: 91px" alt="Terpenie" loading="lazy"></figure>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>What I took from Skinamarink</h5>
+                    <p>In most horror films the moral is basically "don't go into creepy basements". It's far scarier when you never had a chance to escape, when something comes for you on its own. Skinamarink explains nothing and holds long static shots of trivial things, which gives you time to fill the gaps with your imagination, and our brains tend to imagine the worst.</p>
+                    <p>It also leaves a sense of guilt. That's harder in a game: you don't pity yourself much when you're safe at your computer. So: a character, maybe a flower, that dies because of the player. Even better if it asks for water and dies before you bring it. And no jump scares at all, because in the moment they bring relief rather than fear. The other key thing is to take our own reality and slowly start changing it.</p>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Story</h5>
+                    <p>You're a postman. It's night, a post-Soviet panel block, and you have a stack of letters for the tenants. You ride the elevator from floor to floor and knock on doors. The first tenants are normal people, but the higher you go, the stranger they get.</p>
+                    <p>One rule: delivery = ending. When the letter reaches someone, their story ends and they disappear. The player doesn't know whether they died, left or vanished without a trace. The player doesn't want anything bad; the job itself does it. That's where the name comes from: a postscript is what you write after the end.</p>
+                    <p>Each of us came up with our own characters, built on themes or fears that matter to us, and we mapped out the whole walkthrough in Miro. We also built lore that supports two readings. In one, the world has already ended and strange beings live in it, which is why the postman isn't surprised by anything; Mr. Nobody mentions that all roads used to lead to Rome, but don't anymore. In the other, the player is a reaper delivering letters from Death, and the building is a nexus of doors between beings, where you see what they are inside. Then the ending where a letter arrives for the player himself carries much more weight.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j14.jpg" alt="Postscript, story" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Mr. Nobody</h5>
+                    <p>The first character that came to mind, and the most SCP-like: an all-powerful entity with unknown motives that may have already reshaped this world without anyone noticing. He sits on a chair in Nowhere, bound by chains of his own making.</p>
+                    <p>He's built on two dilemmas about free will: the omnipotence paradox (can a god create a stone so heavy he can't lift it?) and Buridan's donkey, which starves between two identical piles of hay because it can't choose. For him no action has meaning, and every action cuts off everything else he could have done, even though time itself is under his control. He never talks about his own power, only about the dilemmas in the abstract, but the player can tell he means himself.</p>
+                    <p>He was the most interesting character to me, and I wish his dialogues had a bit more depth, but I worked on him last and ran short on time.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j23.jpg" alt="Postscript, mr. nobody" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j18.jpg" alt="Postscript, mr. nobody" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>The Flower</h5>
+                    <p>The Being has no fixed form. Nobody has ever seen it, so in a sense it doesn't exist. The moment the player looks at it, it becomes a flower that is about to wither. It asks for water, a desperate wish to feel something once in its short life, but the player doesn't make it back in time, and the flower dies, leaving the same kind of guilt as Skinamarink. Behind it are the observer effect and the many-worlds idea: in another reality it could have been a mushroom, a pillar or a human.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j24.jpg" alt="Postscript, the flower" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Sixth Sense</h5>
+                    <p>A being with a sense we don't have. What we perceive is only a projection our brain builds from our senses; if we could see radio waves, walls would be transparent and society would look completely different. It also touches on solipsism, and on how a person blind from birth doesn't see black, but nothing at all.</p>
+                    <p>I made it as unlike anything familiar as possible: a strange, oddly cute, toy-like form with a hollow opening in it, in a black-and-white world, on an island in the void instead of an apartment. Since in the real world nothing is ever perfectly black or white, the colors alone feel wrong. Realizing we can't experience its sense, "Vexing", it pities us and says it could never live without it.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j29.jpg" alt="Postscript, sixth sense" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j32.jpg" alt="Postscript, sixth sense" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Greed</h5>
+                    <p>The hardest one to write. The idea came from a song that flips the meaning of the seven deadly sins: Greed isn't hoarding, it's knowing how to buy and sell. He's built on the sorites paradox (one more coin never makes you rich, so "enough" never comes) and on the belief that some things can't be bought, which he disagrees with.</p>
+                    <p>My first version read like a cheap allegory of society, so I made his problem personal: he can't accept anything for free. When the postman brings his letter, he pays a coin for it and puts it on his pile of gifts, each with a receipt attached. He mocks the postman for selling his nights for a few coins, and doesn't see that they both sell time, he just pays more.</p>
+                    <p>I added an extra ending: when he offers to buy every letter in the bag, you can sarcastically answer "A hundred million. Each." He simply agrees, the bag goes on his pile, and the game ends with every tenant still waiting for a letter that has already been paid for.</p>
+                    <p>For the model I scrapped my first cloth simulation and sculpted the mantle with Blender's new cloth brushes, with fur on top and shape keys for its movement. The crown of floating coins catches the light really nicely.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j30.jpg" alt="Postscript, greed" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j26.jpg" alt="Postscript, greed" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j27.jpg" alt="Postscript, greed" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j31.jpg" alt="Postscript, greed" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>The Trader</h5>
+                    <p>Another SCP-like entity: it moves strangely, seems to help the player and knows this world is a game. Saving goes through him. He lives in a booth behind the back wall of the elevator, and you call him with a reception bell mounted on the wall. More absurd = better.</p>
+                    <p>His head is made of simple geometric shapes, and the shapes and eyes move with shape keys. Showing emotions on a face like that was a fun challenge, and they read surprisingly well.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j36.jpg" alt="Postscript, the trader" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j22.jpg" alt="Postscript, the trader" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j25.jpg" alt="Postscript, the trader" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Other residents</h5>
+                    <p>The first tenants are ordinary people saying slightly odd things. Then someone sitting on the ceiling, then a person standing with his back to you, hinting at who the postman really is. They don't carry deep meanings; they're about the people who live in this place. For their faces I used real studio photos, heavily pixelated.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j35.jpg" alt="Postscript, other residents" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j15.jpg" alt="Postscript, other residents" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Art</h5>
+                    <p>The style is close to horror games like Voices of the Void. I built the environment from simple shapes and colors and spent my time on characters and animation instead.</p>
+                    <p>My old human model became the base for most humanoids, with a full rig including fingers. Clothing was new to me: I duplicated the body's polygons and shaped them into clothes, but kept the body underneath and spent ages weighting geometry nobody would ever see, before realizing I could have just deleted it :(</p>
+                    <p>I also made quest items: the bag, the letters and a "Minute" you could buy from the Trader. The Minute never made it into the game, but I finally got to play with Geometry Nodes.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j05.jpg" alt="Postscript, art" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j10.jpg" alt="Postscript, art" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j12.jpg" alt="Postscript, art" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j13.jpg" alt="Postscript, art" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j39.jpg" alt="Postscript, art" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j41.jpg" alt="Postscript, art" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>How it's built</h5>
+                    <p>Dialogues use Yarn Spinner, with custom variables and calls into code. There's one permanent scene with the player, cameras, UI, dialogue and the elevator cab; every floor and apartment is a separate scene loaded on top.</p>
+                    <p>The trick is the elevator: the cab never moves. While its doors are closed, the old floor unloads and the new one loads underneath. The elevator panel is itself a dialogue, so locking a floor is a single condition, and when a meeting with Mr. Nobody is due, any button takes you to the void.</p>
+                    <p>There's no game manager: all game state lives in dialogue variables, so a new item or quest is one line, no code. A small component shows and hides things based on those variables, like residents after delivery or the dead flower. The whole game is one long chain, which made testing painful, so my debug console has a goto cheat: "goto Flower" sets everything as if you'd played up to that character and puts you at their door.</p>
+                    <p>The inventory is a postman's bag, a bit like in The Forest: on Tab the camera looks down and the bag opens. Letters are a stack, and you only see the top one; the next appears after delivery, so players can't knock on every door with every letter. A real postman's bag is too narrow, so this one is shaped to show everything.</p>
+                    <p>The interface and audio got the least time: a pixel font, simple outlines, an "E" prompt, ambient noise, real elevator recordings and, most importantly, a desk bell for the Trader.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/postscript/j45.jpg" alt="Postscript, how it's built" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j49.jpg" alt="Postscript, how it's built" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j50.jpg" alt="Postscript, how it's built" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j48.jpg" alt="Postscript, how it's built" loading="lazy"></figure>
+                    <figure><img src="journals/postscript/j43.jpg" alt="Postscript, how it's built" loading="lazy"></figure>
+                    
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- SNACKRIFICE -->
+        <article class="game" id="snackrifice">
+          <div class="card">
+            <div class="cover"><img src="media/snackrifice/cover.jpg" alt="Snackrifice cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#snackrifice">Snackrifice</a></h3>
+            <p class="theme">Theme: <b>eat or die</b></p>
+            <p class="pitch">Lead a crowd of tiny creatures feeding a giant moth that rules their minds.</p>
+            <p class="short">Team of 3, 1 week</p>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Snackrifice">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">Snackrifice</h3>
+              <p class="theme">Theme: <b>eat or die</b></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>Survival action-adventure</dd>
+                    <dt>Team</dt><dd>3 people, 1 week</dd>
+                    <dt>Tools</dt><dd>Unity</dd>
+                    <dt>My part</dt><dd>Gameplay systems and code, animations</dd>
+                  </dl>
+                  <p class="text">
+                    You lead a crowd of small creatures carrying food to a giant moth that controls their minds.
+                    Each creature carries one item, so a bigger crowd carries more, but it also gets hungry faster.
+                    Levels are built from rooms that connect to each other. Players could exploit the game by restarting
+                    and taking loot from the first room, so I added a pit at the start where the moth's quota has to be
+                    filled in a single run. When the crowd blocked the camera, I dropped the shader fixes and solved it
+                    with design: the crowd moves aside and the camera switches shoulders.
+                  </p>
+                  <div class="go">
+                    <a href="https://amy-sparkle.itch.io/snackrifice">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/snackrifice/clip.mp4" poster="media/snackrifice/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/snackrifice/shot-1.jpg" alt="Snackrifice, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/snackrifice/shot-2.jpg" alt="Snackrifice, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/snackrifice/shot-3.jpg" alt="Snackrifice, screenshot 3" loading="lazy"></figure>
+              </div>
+              <h4>Dev journal</h4>
+              <div class="journal">
+                <div class="journal-view"></div>
+                <p class="journal-note">Click to zoom in, then drag to move around.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ROUND THE TABLE -->
+        <article class="game" id="round-the-table">
+          <div class="card">
+            <div class="cover"><img src="media/round-the-table/cover.jpg" alt="Round the Table cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#round-the-table">Round the Table</a></h3>
+            <p class="theme">Theme: <b>wheel</b></p>
+            <p class="pitch">You are the last round table on Earth, and someone left a pistol on you.</p>
+            <p class="short">Solo, 1 week</p>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Round the Table">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">Round the Table</h3>
+              <p class="theme">Theme: <b>wheel</b></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>Arcade shooter</dd>
+                    <dt>Team</dt><dd>Solo, 1 week</dd>
+                    <dt>Tools</dt><dd>Unity, Blender</dd>
+                    <dt>My part</dt><dd>Everything. Additional levels and music made with AI assistance.</dd>
+                  </dl>
+                  <p class="text">
+                    You are the last round table on Earth, with a pistol lying on top. You can't move.
+                    You spin with the mouse wheel and shoot with the left button. The strange controls were supposed to be
+                    the challenge, but in testing the game was too easy, so I added a reload: spin one way to eject the
+                    magazine, then the other way to slot it back. Enemies coming from all four sides felt chaotic, so I
+                    moved the table to the side of the room and limited spawns to three entrances in a half-circle.
+                  </p>
+                  <div class="go">
+                    <a href="https://key-keeper999.itch.io/round-the-table">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/round-the-table/clip.mp4" poster="media/round-the-table/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/round-the-table/shot-1.jpg" alt="Round the Table, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/round-the-table/shot-2.jpg" alt="Round the Table, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/round-the-table/shot-3.jpg" alt="Round the Table, screenshot 3" loading="lazy"></figure>
+                <figure><img src="media/round-the-table/shot-4.jpg" alt="Round the Table, screenshot 4" loading="lazy"></figure>
+              </div>
+              <h4>Dev journal</h4>
+              <div class="jlog">
+                <p class="jlog-note">A shortened version of my development journal.</p>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Idea</h5>
+                    <p>The brainstorming was wild: ideas either didn't appeal to me or couldn't be done in a week. So I stopped trying to invent a "proper" game and looked for something absurd involving a wheel or spinning.</p>
+                    <p>That's how I got to a spinning table. What can a player do if they can only choose where to look and can't move? Shoot there, of course. So: a table with a gun on it, shooting at approaching enemies.</p>
+                    <p>Playing as a table, you shouldn't control yourself as easily as usual. That reminded me of Endoparasitic and Half Grip, where everything is done with one hand on the mouse. A hand would be strange for a table, but the mouse already has a wheel, and it spins. So the whole game is the mouse: the wheel spins the table, left click shoots.</p>
+                    <p>I reused the low-poly enemies I'd made before. They reminded me of Superhot, so the visuals are minimal: low-poly with flat colors. One room per level and few mechanics meant I might actually make more than one level, and have time for juice: effects and destruction.</p>
+                  </div>
+                  <div class="jinsp">
+                    <h5>Inspiration</h5>
+                    <div class="jgroups">
+                    <div class="jgroup">
+                      <h6>Atmosphere / Style</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/round-the-table/insp-superhot.jpg" style="width: 87px" alt="Superhot" loading="lazy"></figure>
+                        <figure><img src="journals/round-the-table/insp-paint-the-town-red.jpg" style="width: 89px" alt="Paint the Town Red" loading="lazy"></figure>
+                        <figure><img src="journals/round-the-table/insp-job-simulator.jpg" style="width: 87px" alt="Job Simulator" loading="lazy"></figure>
+                        <figure><img src="journals/round-the-table/insp-unturned.jpg" style="width: 89px" alt="Unturned" loading="lazy"></figure>
+                      </div>
+                    </div>
+                    <div class="jgroup">
+                      <h6>Mechanics / Gameplay</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/round-the-table/insp-endoparasitic.jpg" style="width: 104px" alt="Endoparasitic" loading="lazy"></figure>
+                        <figure><img src="journals/round-the-table/insp-half-grip.jpg" style="width: 104px" alt="Half Grip" loading="lazy"></figure>
+                      </div>
+                    </div>
+                    <div class="jgroup">
+                      <h6>Level design</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/round-the-table/insp-superhot.jpg" style="width: 87px" alt="Superhot" loading="lazy"></figure>
+                        <figure><img src="journals/round-the-table/insp-paint-the-town-red.jpg" style="width: 89px" alt="Paint the Town Red" loading="lazy"></figure>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Prototype and core mechanics</h5>
+                    <p>The controls couldn't be simpler: the wheel rotates the tabletop and the camera with it, and a shot is a raycast from the camera with a line drawn from the pistol. No physics or character controllers :D</p>
+                    <p>Enemies can stand at different heights, so the camera needs to tilt a little. Mapping that to mouse movement felt unnatural, so holding a button switches the wheel to tilting. It makes the controls harder, which is the point of the game.</p>
+                    <p>Enemies walk to the table with NavMesh, attack it, and turn into ragdolls when hit. Getting the rig to work with Mixamo animations took some fiddling with bones.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j05.jpg" alt="Round the Table, prototype and core mechanics" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j06.jpg" alt="Round the Table, prototype and core mechanics" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Enemies</h5>
+                    <p>There were no bones in the enemies' palms for punches, so I used a short-axe attack from Mixamo. Without the axe they look like clumsy karate masters chopping a wooden table with an epic wind-up. Given how absurd the game is, I kept it.</p>
+                    <p>Pathfinding was trickier. The table has collision, so the NavMesh had no walkable space under it, and every enemy walked to the same corner and crowded there. Now each enemy finds the closest point around the table, goes there and turns to face it. I also rewrote their Update, because early returns stopped them from moving again after stepping out of range. Now they surround the table properly.</p>
+                    <p>The table has only five hit points, for an arcade feel, and shatters into pieces when it dies.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j11.jpg" alt="Round the Table, enemies" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j16.jpg" alt="Round the Table, enemies" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Art and effects</h5>
+                    <p>I modeled the table and the pistol in Blender from references: low-poly, flat colors, no textures. Enemies are red like in Superhot: it's conspicuous, the player knows what to shoot without a tutorial, and why not.</p>
+                    <p>Effects: a muzzle flash made from a jagged glowing model, and shell casings. The casings ignored the table's rotation, so the table now spins through a Rigidbody and the casings have a high-friction material, and they roll around as you turn. Then hit particles, bullet holes, screen shake and a white hit flash. Dead enemies sink into the floor to save performance, which is fine as long as my levels have no second floor :)</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j20.jpg" alt="Round the Table, art and effects" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j23.jpg" alt="Round the Table, art and effects" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j19.jpg" alt="Round the Table, art and effects" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j21.jpg" alt="Round the Table, art and effects" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j22.jpg" alt="Round the Table, art and effects" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Level</h5>
+                    <p>Since you're a table, the first setting that came to mind was a restaurant. I blocked it out in Unity with ProBuilder from a reference photo, moved it to Blender, modeled simple furniture and baked the lighting. The hardest part was materials: copying objects in Blender duplicates their materials, so I merged them by hand.</p>
+                    <p>The block prototype showed that entrances on all four sides were a bad idea. The table doesn't spin fast enough to cover all four, and faster spinning ruins aiming. Enemies from every side felt chaotic, and the room had no memorable shape.</p>
+                    <p>So I moved the table to the left side and blocked the nearby passage. Now enemies come from three entrances into a half-circle in front of the table. It's still dynamic, since you have to watch your surroundings, but without the finger strain :)</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j28.jpg" alt="Round the Table, level" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j30.jpg" alt="Round the Table, level" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j31.jpg" alt="Round the Table, level" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j33.jpg" alt="Round the Table, level" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Audio</h5>
+                    <p>Unity's built-in audio was enough: shots, hits, damage, death and the table spinning. Claude generated the arcade hit sounds and the music in code, and the music came out surprisingly good and perfectly looped. The pistol and wood sounds I found myself, because the generated ones sounded like a barrel and plastic.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j29.jpg" alt="Round the Table, audio" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Interface</h5>
+                    <p>At first I made a cartoonish arcade interface, but it made the game feel unserious in a bad way. I settled on arcade with a touch of noir. The level select uses cards with an icon for each level's theme, an idea from one of my references.</p>
+                    <p>Windows open and close through the Animator. That turned out both nicer and easier than coding every window, so I'll use it more in the future.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j07.jpg" alt="Round the Table, interface" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j03.jpg" alt="Round the Table, interface" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Skins</h5>
+                    <p>With such simple models, skins were a cheap way to add variety: several materials for the table and the pistol, plus a few fun objects to put on the table. A ScriptableObject keeps the lists, and a skin manager saves the choice and loads it in every scene. Even the shattered table on death gets the skin.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j04.jpg" alt="Round the Table, skins" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j12.jpg" alt="Round the Table, skins" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Waves and difficulty</h5>
+                    <p>Endless spawning didn't work once there were several levels, so I added waves, set up per level in the Inspector. At most 4–5 enemies are on screen at once and 10–12 per wave, so players don't get tired. Tuning was harder than I expected: under a second between spawns or more than five enemies at once makes a level almost impossible.</p>
+                    <p>And the game was still too easy: you could just aim at the spawn points and keep firing. Spawns on three sides changed little, on four sides it became impossible, with no sweet spot in between.</p>
+                    <p>So I added the most obvious difficulty mechanic in any shooter: reloading. The pistol holds 8 rounds, and since you're a table, you can't swap the magazine by hand. You release it with the right button and spin to throw it out; at one point a click means it's full again, and you spin back to slot it in. (Where the ammo comes from remains a mystery :&gt;) Tilting moved to holding the wheel. The pistol model had no separate magazine, so I cut one out, carved a slot for it and redid the UVs.</p>
+                    <p>Two new enemies: the Big guy with 3 HP, and the Boss on the last level, who has 12 HP and kills in one hit, but is so slow and huge that he's a great target.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j25.jpg" alt="Round the Table, waves and difficulty" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j24.jpg" alt="Round the Table, waves and difficulty" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j27.jpg" alt="Round the Table, waves and difficulty" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>More levels</h5>
+                    <p>Each level is one room with a few entrances, so more levels were realistic. With no time to build them from scratch, I gave Claude my first level and asked for prototypes in the same style. The results had weak level design (too hard or too easy, enemies from every side or only from the front) and broken meshes. I rebuilt them, added lighting and fixed most problems, which still took less time than the first level.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/round-the-table/j35.jpg" alt="Round the Table, more levels" loading="lazy"></figure>
+                    <figure><img src="journals/round-the-table/j36.jpg" alt="Round the Table, more levels" loading="lazy"></figure>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ONCE ARMED -->
+        <article class="game" id="once-armed">
+          <div class="card">
+            <div class="cover"><img src="media/once-armed/cover.jpg" alt="Once Armed cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#once-armed">Once Armed</a></h3>
+            <p class="theme">Theme: <b>one button</b></p>
+            <p class="pitch">Fire an interplanetary cannon at targets you never see.</p>
+            <p class="short">Solo, 1 week</p>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Once Armed">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">Once Armed</h3>
+              <p class="theme">Theme: <b>one button</b></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>One-button arcade</dd>
+                    <dt>Team</dt><dd>Solo, 1 week</dd>
+                    <dt>Tools</dt><dd>Unity</dd>
+                    <dt>My part</dt><dd>Everything</dd>
+                  </dl>
+                  <p class="text">
+                    You operate an interplanetary cannon and fire at targets you never see.
+                    All you get back are dry printed reports, "hit" or "miss", and they arrive late. The loudest sound is
+                    the shot, not the hit. Meanwhile an unknown Thing is approaching, and every shot pushes it back, more if
+                    you hit. So the goal is to keep firing well, not just to reach a number of hits. Loading shells works
+                    exactly like fishing, because I like my games absurd.
+                  </p>
+                  <div class="go">
+                    <a href="https://key-keeper999.itch.io/once-armed">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/once-armed/clip.mp4" poster="media/once-armed/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/once-armed/shot-1.jpg" alt="Once Armed, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/once-armed/shot-2.jpg" alt="Once Armed, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/once-armed/shot-3.jpg" alt="Once Armed, screenshot 3" loading="lazy"></figure>
+                <figure><img src="media/once-armed/shot-4.jpg" alt="Once Armed, screenshot 4" loading="lazy"></figure>
+              </div>
+              <h4>Dev journal</h4>
+              <div class="journal">
+                <div class="journal-view"></div>
+                <p class="journal-note">Click to zoom in, then drag to move around.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ASCENT//FLUX -->
+        <article class="game" id="ascent-flux">
+          <div class="card">
+            <div class="cover"><img src="media/ascent-flux/cover.jpg" alt="ASCENT//FLUX cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#ascent-flux">ASCENT//FLUX</a></h3>
+            <p class="theme">Theme: <b>jump</b></p>
+            <p class="pitch">A magnetic ball that can only launch itself climbs a tower.</p>
+            <p class="short">Solo, 1 week</p>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="ASCENT//FLUX">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">ASCENT//FLUX</h3>
+              <p class="theme">Theme: <b>jumping</b></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>Physics platformer</dd>
+                    <dt>Team</dt><dd>Solo, 1 week</dd>
+                    <dt>Tools</dt><dd>Unity</dd>
+                    <dt>My part</dt><dd>Everything</dd>
+                  </dl>
+                  <p class="text">
+                    You are a magnetic ball that can't walk. You can only launch yourself like a golf ball
+                    and stick to magnetic surfaces. There is no trajectory line, so you learn distances by feel. Watching
+                    playtests, I saw that the first jump was misleading: players thought they were jumping from the wrong
+                    spot when they actually needed less power, so I rebuilt the opening. Testers also held the anchor button
+                    instead of tapping it, so I added a safe row of anchors that teaches this before the risky jump.
+                  </p>
+                  <div class="go">
+                    <a href="https://key-keeper999.itch.io/ascentflux">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/ascent-flux/clip.mp4" poster="media/ascent-flux/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/ascent-flux/shot-1.jpg" alt="ASCENT//FLUX, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/ascent-flux/shot-2.jpg" alt="ASCENT//FLUX, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/ascent-flux/shot-3.jpg" alt="ASCENT//FLUX, screenshot 3" loading="lazy"></figure>
+                <figure><img src="media/ascent-flux/shot-4.jpg" alt="ASCENT//FLUX, screenshot 4" loading="lazy"></figure>
+              </div>
+              <h4>Dev journal</h4>
+              <div class="jlog">
+                <p class="jlog-note">A shortened version of my development journal.</p>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Idea</h5>
+                    <p>The idea: jumping from walls and platforms, up and up through a narrow vertical space. The player is a ball that sticks to magnetic walls (some walls are magnetic, some aren't) and launches itself like a golf ball. I think that still counts as a "jump" :)</p>
+                    <p>There are no trajectory lines, just a crosshair. The challenge is judging the distance and working out exactly where and how to launch yourself, like in sniper games, where you aim slightly above the target so the bullet arcs down onto it. You learn the distance by feel, often after a few failed attempts.</p>
+                    <p>At the same time, the game shouldn't be too hard: no massive levels, and platforms spaced reasonably. The main frustration is falling after a miss and watching the ball roll away on its own, like in Getting Over It. Then again, it might suddenly save itself by latching onto a magnet, which is a pleasant surprise.</p>
+                    <p>For the art I wanted liminal sci-fi spaces like Control, Portal and Smash Hit. They're quick to make because they don't need complex models: a game can look great even if it's made of cubes, as long as the textures, lighting and effects are good.</p>
+                  </div>
+                  <div class="jinsp">
+                    <h5>Inspiration</h5>
+                    <div class="jgroups">
+                    <div class="jgroup">
+                      <h6>Atmosphere / Style</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/ascent-flux/insp-portal-2.jpg" style="width: 93px" alt="Portal 2" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-smash-hit.jpg" style="width: 104px" alt="Smash Hit" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-remnant-2.jpg" style="width: 65px" alt="Remnant II" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-control.jpg" style="width: 73px" alt="Control" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-remnant-2-shot.jpg" style="width: 111px" alt="Remnant II, screenshot" loading="lazy"></figure>
+                      </div>
+                    </div>
+                    <div class="jgroup">
+                      <h6>Mechanics / Gameplay</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/ascent-flux/insp-ultimate-golf-battle.jpg" style="width: 127px" alt="Ultimate Golf Battle" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-wall-kickers.jpg" style="width: 70px" alt="Wall Kickers" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-putt-party.jpg" style="width: 96px" alt="Putt Party" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-smash-hit.jpg" style="width: 104px" alt="Smash Hit" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-getting-over-it.jpg" style="width: 70px" alt="Getting Over It" loading="lazy"></figure>
+                      </div>
+                    </div>
+                    <div class="jgroup">
+                      <h6>Level design</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/ascent-flux/insp-portal-2.jpg" style="width: 93px" alt="Portal 2" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-only-up.jpg" style="width: 69px" alt="Only Up!" loading="lazy"></figure>
+                        <figure><img src="journals/ascent-flux/insp-naissancee.jpg" style="width: 154px" alt="NaissanceE" loading="lazy"></figure>
+                      </div>
+                    </div>
+                  </div>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Prototype and core mechanics</h5>
+                    <p>I started with the player and the camera, and wrote custom gravity for the sphere so it respects mass and can be switched off.</p>
+                    <p>The main question was how to control the ball. First I wanted golf-style controls: pull the mouse back to set the power while looking at the ball from a distance. But here the camera sits close to the ball, not above the map, so aiming that way would be awkward with the walls and the ball itself in the way.</p>
+                    <p>So I made a shooting mode. Holding the right mouse button lets you aim from the sphere's point of view: a crosshair appears, the mouse wheel sets the power, and left click launches the ball.</p>
+                    <p>Magnetism: when the ball touches a surface tagged "Magnetic", gravity switches off and two forces take over. The first works like a spring: every physics step a ray measures the distance to the wall, and the spring pushes the ball out if it's too close and pulls it back if it's too far, so the ball hovers above the surface instead of resting on it. The second is resistance, split into sliding along the wall and bouncing along the normal, so each feel can be tuned on its own.</p>
+                    <p>I had two options: the ball sticks on contact, or magnetic walls attract it from a distance. I chose contact. It's simpler and needs a clear action from the player, hitting the wall, which suits a precision game better than catching invisible magnetic fields. Freezing the ball on impact would have been easiest, but it felt stiff and lifeless. Real magnets don't hover like this, but sci-fi tech and monorails do, and it looks much cooler.</p>
+                    <p>Bugs on the way: at first the ball kept flying off the magnet, because on some colliders the measured distance came out as zero and the spring kept pushing. A simple raycast fixed it. Then the bouncy physics material made the ball bounce off magnets too, so now on contact the code removes the velocity pointing away from the wall and keeps only the sliding.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j07.jpg" alt="ASCENT//FLUX, prototype and core mechanics" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j14.jpg" alt="ASCENT//FLUX, prototype and core mechanics" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Art</h5>
+                    <p>Before building levels I settled the visual style. Stylized shaders are complex and buggy, so I stayed with Unity's standard lit shaders, without aiming for realism. Starting with art before levels may sound strange, but I find it much easier to build levels when I know what the game looks like.</p>
+                    <p>Player: I found sphere designs I liked on Pinterest, but none came with textures, and UV-mapping a sphere is a pain. So I had ChatGPT generate a UV texture based on one design, then put the final version together in Blender: separated the glowing parts and baked normal and ambient occlusion maps.</p>
+                    <p>Environment: magnetic and non-magnetic surfaces had to be clearly different by color, like the white portal walls in Portal. Magnetic metal is usually dark, so I flipped it: active surfaces are black metal and everything else is white stone, a bit like the labyrinth in Remnant 2. That lets me build levels from simple cubes and low-poly rocks and still keep the atmosphere.</p>
+                    <p>I liked references with a bright, cheerful blue sky, so I picked a matching skybox and added a bluish haze, like atmospheric perspective.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j19.jpg" alt="ASCENT//FLUX, art" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j24.jpg" alt="ASCENT//FLUX, art" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j17.jpg" alt="ASCENT//FLUX, art" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j21.jpg" alt="ASCENT//FLUX, art" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j25.jpg" alt="ASCENT//FLUX, art" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j28.jpg" alt="ASCENT//FLUX, art" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Effects</h5>
+                    <p>To show clearly when the ball is attached to a magnet, I added the blue wave effect cartoons use for magnetism. Standard particles couldn't fire a whole ring of waves at once, so I modeled a ring in Blender, and the effect now launches one ring at a time, rotated to the magnet's surface.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j33.jpg" alt="ASCENT//FLUX, effects" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j31.jpg" alt="ASCENT//FLUX, effects" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Interface</h5>
+                    <p>I wanted the interface as minimal as Smash Hit's: a crosshair, a power slider and button icons for the tutorial. I drew the crosshair in Photoshop and split it into segments that spin at different speeds depending on the power, so you can read the power without looking at the slider.</p>
+                    <p>First-person mode gets a glitchy edge effect, made from an open-license GIF that I split into a sprite sheet and slowed down so it isn't jarring. One problem is left: the crosshair almost disappears against the sky. But in my levels the sky is mostly overhead, so it's minor.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j35.jpg" alt="ASCENT//FLUX, interface" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j40.jpg" alt="ASCENT//FLUX, interface" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j44.jpg" alt="ASCENT//FLUX, interface" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Level design</h5>
+                    <p>The first level is the tutorial. I made it horizontal so the player gets used to the controls before vertical magnets come in. A tower stands in the distance: that's where the next, vertical level takes place.</p>
+                    <p>It starts with jumping and judging power. Mouse icons fade in and out with no text, like in old mobile puzzle games. Lethal barriers stop the player from just jumping straight ahead and teach bouncing off walls and ceilings.</p>
+                    <p>Then the ball rolls down a slope and is stopped right before the drop by a magnet on the floor, which introduces magnets. Next comes a wall you can't jump over, and the only way on is a black magnet square on the side.</p>
+                    <p>Then the anchors: blue dots you pull yourself to with Space. At first there was a single anchor before a risky jump, but playtesters held the button instead of tapping it and fell. So now a row of dots comes first, where they can learn to tap safely.</p>
+                    <p>After that: a zigzag climb, jumps between floating platforms to reach the underside of one, round wall magnets (magnets can be any shape) and rotating magnets you ride from one to the next.</p>
+                    <p>The level ends in a corridor where the anchors and the barrier suddenly switch off. The ball falls, rolls back into a hidden vertical tunnel, and after a long fall the next level begins. Just for fun, and for a bit of atmosphere and mystery.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j01.jpg" alt="ASCENT//FLUX, level design" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j04.jpg" alt="ASCENT//FLUX, level design" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j09.jpg" alt="ASCENT//FLUX, level design" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j13.jpg" alt="ASCENT//FLUX, level design" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j12.jpg" alt="ASCENT//FLUX, level design" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j15.jpg" alt="ASCENT//FLUX, level design" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j16.jpg" alt="ASCENT//FLUX, level design" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>What playtests changed</h5>
+                    <p>Watching players, I saw that the very start was misleading. The jump to the second platform was too long and the ball rolled into the barrier, so players thought they were jumping from the wrong spot instead of using less power. A block above also hid the view. They ended up dropping into the pit and jumping out of its corner.</p>
+                    <p>First I made the ball roll into the right position on its own, but that made the first jump pointless and took away the feeling of weight. In the end I lengthened the first platform so you can jump straight up from it, and lowered the second one a little. The long platform also teaches careful nudges on flat ground.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j06.jpg" alt="ASCENT//FLUX, what playtests changed" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j10.jpg" alt="ASCENT//FLUX, what playtests changed" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j11.jpg" alt="ASCENT//FLUX, what playtests changed" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Mechanics</h5>
+                    <p>Checkpoints and death came first. Checkpoints have no scripts, only a tag, and the player remembers the last one. Death is the sphere exploding, because it's fun and the ball goes "boom": the model is swapped for fragments that keep its velocity. I left the collider on, since fragments spawning inside it shoot outward and make the boom look better. Not elegant, but it works.</p>
+                    <p>Then the attraction anchor: aim at it, a ring appears, and you can pull yourself to it and launch from there. I made it for checkpoints, so you don't have to land precisely on a small pad just to save. But it changed the pacing most of all. Without it, the game is "launch the ball and wait for it to stop". With it, you can act while the ball is still in the air, so I dropped the idea of a speed-up button. The anchor has no model, only a cloud of particles, to show it's its own mechanic and not just another magnet.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j22.jpg" alt="ASCENT//FLUX, mechanics" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j26.jpg" alt="ASCENT//FLUX, mechanics" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j29.jpg" alt="ASCENT//FLUX, mechanics" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j23.jpg" alt="ASCENT//FLUX, mechanics" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Art, part 2</h5>
+                    <p>Without magnets, the first part of the level looked dull with a single stone texture, so I found a material with stonework and gold accents for the tutorial walls, and brought over the barrier material from my previous project.</p>
+                    <p>Since the tutorial isn't vertical, a huge tower on the horizon explains where you're going. I also added particles on hitting a magnet: the ring effect isn't instant, and players weren't sure if they had stuck.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j36.jpg" alt="ASCENT//FLUX, art, part 2" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j41.jpg" alt="ASCENT//FLUX, art, part 2" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j38.jpg" alt="ASCENT//FLUX, art, part 2" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j45.jpg" alt="ASCENT//FLUX, art, part 2" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Interface, part 2</h5>
+                    <p>The interface took surprisingly long. The first versions were just bad, and I couldn't see why. Then I realized the glow in my reference came from color contrast, not real bloom, and that the reference itself was low quality. And the interface didn't have to be square: the game is about a sphere, so I used circles in the title and the pause menu, removed most of the glow, picked a clean font and gave the main menu its own scene with the sphere in it.</p>
+                    <p>The loading screen is just a small bar and an icon in the corner, to keep the whole game minimal.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/ascent-flux/j37.jpg" alt="ASCENT//FLUX, interface, part 2" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j39.jpg" alt="ASCENT//FLUX, interface, part 2" loading="lazy"></figure>
+                    <figure><img src="journals/ascent-flux/j42.jpg" alt="ASCENT//FLUX, interface, part 2" loading="lazy"></figure>
+                    
+                    <figure><img src="journals/ascent-flux/j46.jpg" alt="ASCENT//FLUX, interface, part 2" loading="lazy"></figure>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== OWN PROJECT ===================== -->
+    <section class="group" aria-labelledby="own">
+      <div class="group-head">
+        <h2 id="own">My own project</h2>
+        <p>No theme and no deadline.</p>
+      </div>
+      <div class="grid">
+
+        <article class="game" id="spider">
+          <div class="card">
+            <div class="cover"></div>
+            <h3 class="title"><a class="open" href="#spider">SPIDER_GAME_TITLE</a></h3>
+            <p class="theme">Own project, no theme</p>
+            <p class="pitch">Parkour as a spider whose legs find their own footholds.</p>
+            <p class="short">Solo, prototype</p>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Spider game">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">SPIDER_GAME_TITLE</h3>
+              <p class="theme">Own project, no theme</p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>Parkour, movement</dd>
+                    <dt>Team</dt><dd>Solo, prototype</dd>
+                    <dt>Tools</dt><dd>Unity</dd>
+                    <dt>My part</dt><dd>Everything</dd>
+                  </dl>
+                  <p class="text">
+                    A parkour game where you play a spider. The legs are animated procedurally with IK, so they find
+                    footholds on any surface on their own, while the body is driven by physics. I also built an editor
+                    tool to set up the spider quickly.
+                    SPIDER_TEXT_TODO: what you wanted the movement to feel like, and what you changed after trying it.
+                  </p>
+                  <div class="go">
+                    <a href="SPIDER_LINK">Watch / play</a>
+                  </div>
+                </div>
+                <div class="clip"></div>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots"></div>
+              <h4>Dev journal</h4>
+              <div class="journal">
+                <div class="journal-view"></div>
+                <p class="journal-note">Click to zoom in, then drag to move around.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ===================== DRAWINGS ===================== -->
+    <section class="group" aria-labelledby="draw">
+      <div class="group-head">
+        <h2 id="draw">Drawings</h2>
+        <p>Characters, creatures and places, drawn digitally.</p>
+      </div>
+      <div class="gallery"></div>
+      <p class="more"><a href="https://www.artstation.com/key_keeper">See all drawings on ArtStation</a></p>
+    </section>
+
+  </main>
+
+  <footer class="end">
+    <span>Bogdan Margolin, Berlin</span>
+    <a href="mailto:bogdan.margolin28@gmail.com">bogdan.margolin28@gmail.com</a>
+  </footer>
+
+</div>
+
+<div id="lightbox" aria-hidden="true" class=""><img alt="ASCENT//FLUX, interface, part 2"></div>
+
+<!-- ============ SITE BEHAVIOUR: detail windows, journal zoom, screenshot viewer ============ -->
+<script id="site-script">
+(function () {
+  var body = document.body;
+
+  // ----- detail windows, opened by the address (#postscript etc.) -----
+  function current() { return document.querySelector('.game.open'); }
+  function show() {
+    if (lightbox) hideLightbox();
+    var open = current();
+    if (open) { open.classList.remove('open'); open.querySelectorAll('.detail video').forEach(function (v) { v.pause(); }); }
+    var id = decodeURIComponent(location.hash.slice(1));
+    var game = id ? document.getElementById(id) : null;
+    if (game && game.classList.contains('game')) {
+      game.classList.add('open');
+      body.classList.add('modal');
+      game.querySelector('.detail').scrollTop = 0;
+      var btn = game.querySelector('.close'); if (btn) btn.focus({ preventScroll: true });
+      game.querySelectorAll('.detail video').forEach(function (v) { v.currentTime = 0; v.play && v.play().catch(function () {}); });
+    } else {
+      body.classList.remove('modal');
+    }
+  }
+  function closeDetail() {
+    var open = current();
+    if (!open) return;
+    history.pushState('', document.title, location.pathname + location.search);
+    show();
+    var link = open.querySelector('.card .open'); if (link) link.focus({ preventScroll: true });
+  }
+  window.addEventListener('hashchange', show);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('.close')) closeDetail();
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (lightbox.classList.contains('show')) { hideLightbox(); return; }
+    closeDetail();
+  });
+  show();
+
+  // ----- screenshot viewer -----
+  var lightbox = document.getElementById('lightbox');
+  var lbImg = lightbox.querySelector('img');
+  function hideLightbox() { if (!lightbox) return; lightbox.classList.remove('show'); lbImg.removeAttribute('src'); }
+  lightbox.addEventListener('click', hideLightbox);
+  document.addEventListener('click', function (e) {
+    if (body.classList.contains('ed-on')) return;
+    var img = e.target.closest('.shots img, .jimgs img');
+    if (!img) return;
+    lbImg.src = img.currentSrc || img.src;
+    lbImg.alt = img.alt;
+    lightbox.classList.add('show');
+  });
+
+  // ----- journal: click to zoom, drag to move -----
+  document.querySelectorAll('.journal-view').forEach(function (view) {
+    var down = false, moved = false, sx, sy, sl, st;
+    view.addEventListener('mousedown', function (e) {
+      if (!view.classList.contains('zoomed')) return;
+      down = true; moved = false; sx = e.clientX; sy = e.clientY; sl = view.scrollLeft; st = view.scrollTop;
+      view.classList.add('dragging'); e.preventDefault();
+    });
+    window.addEventListener('mousemove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 4) moved = true;
+      view.scrollLeft = sl - dx; view.scrollTop = st - dy;
+    });
+    window.addEventListener('mouseup', function () { down = false; view.classList.remove('dragging'); });
+    view.addEventListener('click', function (e) {
+      if (body.classList.contains('ed-on') || moved) { moved = false; return; }
+      var img = view.querySelector('img'); if (!img) return;
+      if (view.classList.contains('zoomed')) { view.classList.remove('zoomed'); view.scrollTop = 0; view.scrollLeft = 0; return; }
+      var r = view.getBoundingClientRect();
+      var fx = (e.clientX - r.left + view.scrollLeft) / img.clientWidth;
+      var fy = (e.clientY - r.top + view.scrollTop) / img.clientHeight;
+      view.classList.add('zoomed');
+      view.scrollLeft = fx * img.clientWidth - (e.clientX - r.left);
+      view.scrollTop = fy * img.clientHeight - (e.clientY - r.top);
+    });
+  });
+})();
+</script>
+
+<!--
+  EDITOR
+  Visitors never see it: it only turns on when you open this file from your computer
+  (or add ?edit to the address). Click "Edit", change things, then "Download index.html"
+  and replace the old file. New pictures and videos must also be copied into the folders
+  the editor lists after saving.
+-->
+<script id="site-editor">
+(function () {
+  var allowed = location.protocol === 'file:' || new URLSearchParams(location.search).has('edit');
+  if (!allowed) return;
+
+  var TEXT = '.name, .intro, .group-head h2, .group-head p, .theme, .title, .pitch, .short, .facts dt, .facts dd, .text, .jtext h5, .jtext p, .jinsp h5, .jgroup h6, .jinsp figcaption, .jlog-note, .go a, .contacts a, .more a, .end span, .end a';
+  var newFiles = {};
+  var on = false;
+  var body = document.body;
+
+  // ---------- styles (removed on export) ----------
+  var css = document.createElement('style');
+  css.className = 'ed-ui';
+  css.textContent =
+    '#ed-panel{position:fixed;right:16px;bottom:16px;z-index:200;display:flex;gap:8px;align-items:center;' +
+    'background:#fff;color:#000;padding:8px;border-radius:8px;font:14px/1.3 Arial,sans-serif;box-shadow:0 2px 10px rgba(0,0,0,.4)}' +
+    '#ed-panel button,.ed-bar button,.ed-add{font:13px Arial,sans-serif;padding:6px 10px;border:1px solid #999;border-radius:5px;background:#f2f2f2;color:#000;cursor:pointer}' +
+    '#ed-panel button.ed-main{background:#2340d9;color:#fff;border-color:#2340d9}' +
+    '#ed-hint{max-width:280px;font-size:12px;color:#444}' +
+    '.ed-bar{display:none;gap:6px;flex-wrap:wrap;margin:0 0 10px;position:relative;z-index:3}' +
+    'body.ed-on .ed-bar{display:flex}' +
+    'body.ed-on [contenteditable]{outline:1px dashed rgba(157,176,255,.5);outline-offset:2px}' +
+    'body.ed-on [contenteditable]:focus{outline:2px solid #9db0ff}' +
+    'body.ed-on .card .title a::after{display:none}' +
+    'body.ed-on .cover{display:block!important;cursor:pointer;outline:2px dashed #9db0ff}' +
+    'body.ed-on .cover:not(:has(img,video))::before{content:"Click to add a cover picture or video";display:block;padding:16px;color:#8b8e97;font-size:14px}' +
+    'body.ed-on .clip,body.ed-on .shots figure,body.ed-on .jimgs figure,body.ed-on .gallery figure{cursor:pointer;outline:2px dashed #9db0ff}' +
+    'body.ed-on .shots{display:grid!important}' +
+    'body.ed-on .journal,body.ed-on .detail h4{display:block!important}' +
+    'body.ed-on .journal-view:not(:has(img))::before{content:"No journal yet";display:block;padding:16px;color:#8b8e97}' +
+    'body.ed-on .gallery figure:not(:has(img))::before{content:"Click to choose a drawing";position:absolute;left:12px;bottom:10px;color:#8b8e97;font-size:14px}' +
+    '.ed-add{display:none;margin:10px 10px 0 0}body.ed-on .ed-add{display:inline-block}';
+  document.head.appendChild(css);
+
+  // ---------- floating panel ----------
+  var panel = document.createElement('div');
+  panel.id = 'ed-panel';
+  panel.className = 'ed-ui';
+  panel.innerHTML =
+    '<button class="ed-main" id="ed-toggle">Edit</button>' +
+    '<button id="ed-save">Save</button>' +
+    '<span id="ed-hint">Click text to change it. Alt+click a link to change where it goes. Click any picture or video to replace it. Open a game with the "Open" button to edit its page.</span>';
+  body.appendChild(panel);
+  var hint = panel.querySelector('#ed-hint');
+  hint.style.display = 'none';
+
+  function setEditable(root) {
+    (root || document).querySelectorAll(TEXT).forEach(function (el) {
+      if (el.closest('.ed-ui')) return;
+      if (on) el.setAttribute('contenteditable', 'true'); else el.removeAttribute('contenteditable');
+    });
+  }
+  panel.querySelector('#ed-toggle').onclick = function () {
+    on = !on;
+    body.classList.toggle('ed-on', on);
+    this.textContent = on ? 'Stop editing' : 'Edit';
+    hint.style.display = on ? 'inline' : 'none';
+    setEditable();
+  };
+  panel.querySelector('#ed-save').onclick = save;
+
+  // ---------- links ----------
+  document.addEventListener('click', function (e) {
+    if (!on) return;
+    var a = e.target.closest('a');
+    if (!a || a.closest('.ed-ui')) return;
+    e.preventDefault();
+    if (e.altKey) {
+      var url = prompt('Link address (leave empty to delete this link):', a.getAttribute('href'));
+      if (url === null) return;
+      if (url.trim() === '') a.remove(); else a.setAttribute('href', url.trim());
+    }
+  }, true);
+
+  // ---------- helpers ----------
+  function pickFile(accept, multiple, done) {
+    var input = document.createElement('input');
+    input.type = 'file'; input.accept = accept; input.multiple = !!multiple;
+    input.onchange = function () { done(Array.prototype.slice.call(input.files)); };
+    input.click();
+  }
+  function cleanName(name) {
+    var dot = name.lastIndexOf('.');
+    var base = dot > 0 ? name.slice(0, dot) : name, ext = dot > 0 ? name.slice(dot).toLowerCase() : '';
+    base = base.toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'file';
+    return base + ext;
+  }
+  function media(file, folder, alt) {
+    var path = folder + cleanName(file.name);
+    newFiles[path] = file;
+    var isVideo = file.type.indexOf('video') === 0;
+    var el = document.createElement(isVideo ? 'video' : 'img');
+    if (isVideo) ['autoplay', 'muted', 'loop', 'playsinline'].forEach(function (k) { el.setAttribute(k, ''); el[k === 'playsinline' ? 'playsInline' : k] = true; });
+    if (isVideo && folder.indexOf('media/') === 0) el.setAttribute('controls', '');
+    else el.alt = alt || '';
+    el.src = URL.createObjectURL(file);
+    el.setAttribute('data-path', path);
+    return el;
+  }
+  function slugOf(node) { var g = node.closest('.game'); return g ? g.id : 'misc'; }
+  function titleOf(node) { var g = node.closest('.game'); var t = g && g.querySelector('.card .title'); return t ? t.textContent.trim() : ''; }
+
+  // ---------- one click handler for every picture slot ----------
+  document.addEventListener('click', function (e) {
+    if (!on || e.target.closest('.ed-ui')) return;
+
+    var cover = e.target.closest('.cover');
+    if (cover) {
+      pickFile('video/*,image/*', false, function (f) {
+        if (!f[0]) return;
+        cover.innerHTML = ''; cover.appendChild(media(f[0], 'media/' + slugOf(cover) + '/', titleOf(cover)));
+      });
+      return;
+    }
+    var clip = e.target.closest('.clip');
+    if (clip) {
+      pickFile('video/*,image/*', false, function (f) {
+        if (!f[0]) return;
+        clip.innerHTML = ''; clip.appendChild(media(f[0], 'media/' + slugOf(clip) + '/', titleOf(clip) + ', gameplay'));
+      });
+      return;
+    }
+    var shot = e.target.closest('.shots figure, .jimgs figure');
+    if (shot) {
+      pickFile('image/*', false, function (f) {
+        if (!f[0]) return;
+        var folder = shot.closest('.jimgs') ? 'journals/' + slugOf(shot) + '/' : 'media/' + slugOf(shot) + '/';
+        var old = shot.querySelector('img'), nf = figure(f[0], folder, old && old.alt ? old.alt : titleOf(shot));
+        var cap = shot.querySelector('figcaption'); if (cap) nf.insertBefore(cap, nf.querySelector('.ed-bar'));
+        shot.parentNode.replaceChild(nf, shot);
+      });
+      return;
+    }
+    var art = e.target.closest('.gallery figure');
+    if (art) {
+      pickFile('image/*', false, function (f) {
+        if (!f[0]) return;
+        art.parentNode.replaceChild(figure(f[0], 'art/', ''), art);
+      });
+    }
+  });
+
+  // ---------- figures with < > Delete ----------
+  function figure(file, folder, alt) {
+    var fig = document.createElement('figure');
+    var img = media(file, folder, alt || file.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '));
+    img.loading = 'lazy';
+    fig.appendChild(img);
+    decorateFigure(fig);
+    return fig;
+  }
+  function decorateFigure(fig) {
+    if (fig.querySelector('.ed-bar')) return;
+    fig.style.position = 'relative';
+    var bar = document.createElement('div');
+    bar.className = 'ed-ui ed-bar';
+    bar.style.cssText = 'position:absolute;top:6px;right:6px;margin:0';
+    bar.innerHTML = '<button data-a="left">&lt;</button><button data-a="right">&gt;</button><button data-a="del">Delete</button>';
+    bar.onclick = function (e) {
+      e.stopPropagation();
+      var a = e.target.getAttribute('data-a');
+      if (a === 'del' && confirm('Delete this picture?')) fig.remove();
+      if (a === 'left' && fig.previousElementSibling) fig.parentNode.insertBefore(fig, fig.previousElementSibling);
+      if (a === 'right' && fig.nextElementSibling) fig.parentNode.insertBefore(fig.nextElementSibling, fig);
+    };
+    fig.appendChild(bar);
+  }
+  function addButton(after, label, onPick) {
+    var b = document.createElement('button');
+    b.className = 'ed-ui ed-add'; b.type = 'button'; b.textContent = label;
+    b.onclick = onPick;
+    after.parentNode.insertBefore(b, after.nextSibling);
+    return b;
+  }
+
+  // drawings
+  var gallery = document.querySelector('.gallery');
+  gallery.querySelectorAll('figure').forEach(decorateFigure);
+  addButton(gallery, '+ Add drawings', function () {
+    pickFile('image/*', true, function (files) { files.forEach(function (f) { gallery.appendChild(figure(f, 'art/', '')); }); });
+  });
+
+  // ---------- per game ----------
+  function decorateGame(game) {
+    if (game.querySelector('.card > .ed-bar')) return;
+    var card = game.querySelector('.card');
+    var bar = document.createElement('div');
+    bar.className = 'ed-ui ed-bar';
+    bar.innerHTML = '<button data-a="open">Open</button><button data-a="left">&lt; Move</button><button data-a="right">Move &gt;</button>' +
+                    '<button data-a="copy">Duplicate</button><button data-a="del">Delete</button>';
+    bar.onclick = function (e) {
+      var a = e.target.getAttribute('data-a');
+      if (a === 'open') location.hash = game.id;
+      if (a === 'left' && game.previousElementSibling) game.parentNode.insertBefore(game, game.previousElementSibling);
+      if (a === 'right' && game.nextElementSibling) game.parentNode.insertBefore(game.nextElementSibling, game);
+      if (a === 'del' && confirm('Delete this project?')) game.remove();
+      if (a === 'copy') {
+        var id = prompt('Short name for the new project, used in its link (latin letters, e.g. "my-game"):');
+        if (!id) return;
+        id = cleanName(id);
+        if (document.getElementById(id)) { alert('That name is already used.'); return; }
+        var copy = game.cloneNode(true);
+        copy.querySelectorAll('.ed-ui').forEach(function (n) { n.remove(); });
+        copy.id = id;
+        copy.querySelectorAll('a.open').forEach(function (l) { l.setAttribute('href', '#' + id); });
+        game.parentNode.insertBefore(copy, game.nextSibling);
+        decorateGame(copy);
+        setEditable(copy);
+      }
+    };
+    card.insertBefore(bar, card.firstChild);
+
+    // inside the detail window
+    var shots = game.querySelector('.shots');
+    shots.querySelectorAll('figure').forEach(decorateFigure);
+    game.querySelectorAll('.jimgs figure').forEach(decorateFigure);
+    addButton(shots, '+ Add screenshots', function () {
+      pickFile('image/*', true, function (files) {
+        files.forEach(function (f) { shots.appendChild(figure(f, 'media/' + game.id + '/', titleOf(game) + ', screenshot')); });
+      });
+    });
+    var go = game.querySelector('.go');
+    addButton(go, '+ Add link', function () {
+      var text = prompt('Link text, e.g. "Watch video":'); if (!text) return;
+      var url = prompt('Link address:'); if (!url) return;
+      var link = document.createElement('a'); link.href = url; link.textContent = text;
+      if (on) link.setAttribute('contenteditable', 'true');
+      go.appendChild(link);
+    });
+    var journal = game.querySelector('.journal');
+    if (!journal) { addButton(game.querySelector('.clip'), 'Remove video', function () { game.querySelector('.clip').innerHTML = ''; }); return; }
+    var jb = addButton(journal, 'Choose journal image', function () {
+      pickFile('image/*', false, function (f) {
+        if (!f[0]) return;
+        var view = journal.querySelector('.journal-view');
+        view.innerHTML = ''; view.classList.remove('zoomed');
+        var img = media(f[0], 'journals/', 'Development journal for ' + titleOf(game));
+        view.appendChild(img);
+        var note = journal.querySelector('.journal-note');
+        note.innerHTML = 'Click to zoom in, then drag to move around. <a href="' + img.getAttribute('data-path') + '">Open full size</a>';
+      });
+    });
+    var jr = addButton(jb, 'Remove journal', function () {
+      if (!confirm('Remove the journal from this project?')) return;
+      journal.querySelector('.journal-view').innerHTML = '';
+      journal.querySelector('.journal-note').textContent = 'Click to zoom in, then drag to move around.';
+    });
+    addButton(jr, 'Remove video', function () { game.querySelector('.clip').innerHTML = ''; });
+  }
+  document.querySelectorAll('.game').forEach(decorateGame);
+
+  // ---------- export ----------
+  function buildHtml() {
+    var clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('.ed-ui').forEach(function (n) { n.remove(); });
+    clone.querySelectorAll('[contenteditable]').forEach(function (n) { n.removeAttribute('contenteditable'); });
+    clone.querySelectorAll('[data-path]').forEach(function (n) {
+      n.setAttribute('src', n.getAttribute('data-path')); n.removeAttribute('data-path');
+    });
+    clone.querySelectorAll('.game.open').forEach(function (n) { n.classList.remove('open'); });
+    clone.querySelectorAll('.journal-view.zoomed').forEach(function (n) { n.classList.remove('zoomed', 'dragging'); });
+    clone.querySelectorAll('figure[style]').forEach(function (n) { n.removeAttribute('style'); });
+    var b = clone.querySelector('body');
+    b.classList.remove('ed-on', 'modal');
+    if (!b.getAttribute('class')) b.removeAttribute('class');
+    return '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+
+  // Chrome / Edge: write straight into the site folder (index.html + new pictures)
+  var siteFolder = null;
+  async function writeInto(dir, path, blob) {
+    var parts = path.split('/');
+    for (var i = 0; i < parts.length - 1; i++) dir = await dir.getDirectoryHandle(parts[i], { create: true });
+    var fh = await dir.getFileHandle(parts[parts.length - 1], { create: true });
+    var w = await fh.createWritable(); await w.write(blob); await w.close();
+  }
+  async function saveToFolder(html) {
+    if (!siteFolder) {
+      siteFolder = await window.showDirectoryPicker({ id: 'portfolio-site', mode: 'readwrite' });
+      var hasIndex = true;
+      try { await siteFolder.getFileHandle('index.html'); } catch (e) { hasIndex = false; }
+      if (!hasIndex && !confirm('This folder has no index.html. Is it really your site folder?')) { siteFolder = null; return false; }
+    }
+    await writeInto(siteFolder, 'index.html', new Blob([html], { type: 'text/html' }));
+    var paths = Object.keys(newFiles);
+    for (var i = 0; i < paths.length; i++) await writeInto(siteFolder, paths[i], newFiles[paths[i]]);
+    newFiles = {};
+    alert('Saved into the site folder' + (paths.length ? ', together with ' + paths.length + ' new file(s).' : '.') +
+          '\nNow upload the changes to GitHub.');
+    return true;
+  }
+
+  function saveAsDownload(html) {
+    var a = document.createElement('a');
+    a.className = 'ed-ui';
+    a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+    a.download = 'index.html';
+    body.appendChild(a); a.click(); a.remove();
+    var list = Object.keys(newFiles);
+    if (list.length) {
+      alert('Downloaded index.html. Also copy these files into the site folder (left: where it goes and its name, right: your original file):\n\n' +
+        list.map(function (p) { return p + '   <-   ' + newFiles[p].name; }).join('\n'));
+    }
+  }
+
+  async function save() {
+    var html = buildHtml();
+    if (window.showDirectoryPicker) {
+      try { if (await saveToFolder(html)) return; else return; }
+      catch (err) { if (err && err.name === 'AbortError') return; console.warn('Folder save failed, downloading instead:', err); }
+    }
+    saveAsDownload(html);
+  }
+})();
+</script>
+
+
+</body></html>
