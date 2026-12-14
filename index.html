@@ -166,16 +166,18 @@
   /* ---------- screenshot viewer ---------- */
   #lightbox {
     position: fixed; inset: 0; z-index: 80; background: rgba(10, 11, 14, 0.94);
-    display: none; place-items: center; padding: 24px; cursor: zoom-out;
+    display: none; padding: 24px; cursor: zoom-out;
+    overflow-y: auto; overscroll-behavior: contain;
   }
   #lightbox.show { display: grid; }
-  #lightbox img { max-width: 100%; max-height: 100%; }
+  /* full width of the screen; if the picture is taller than the screen, scroll down */
+  #lightbox img { max-width: 100%; height: auto; margin: auto; }
 
   /* ---------- drawings ---------- */
-  .gallery { columns: 4 220px; column-gap: 16px; }
-  .gallery figure { margin: 0 0 16px; break-inside: avoid; background: var(--blank); position: relative; }
-  .gallery figure:not(:has(img)) { aspect-ratio: 4 / 5; }
-  .gallery img { width: 100%; height: auto; }
+  /* rows of equal height: each drawing grows by its width/height ratio (--r) */
+  .gallery { display: flex; flex-wrap: wrap; gap: 16px; }
+  .gallery figure { --r: 0.8; flex: var(--r) 1 calc(var(--r) * 340px); aspect-ratio: var(--r); margin: 0; background: var(--blank); position: relative; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
   .more { margin: 12px 0 0; font-size: 16px; }
 
   .end {
@@ -190,6 +192,7 @@
     .clip { order: -1; }
     .grid { grid-template-columns: 1fr; gap: 48px; }
     .jsec, .jsec:not(:has(.jimgs)) { grid-template-columns: 1fr; gap: 16px; }
+    .gallery figure { flex-basis: 100%; }
   }
   @media (prefers-reduced-motion: reduce) { video { animation: none; } }
 </style>
@@ -958,43 +961,144 @@
 
         <article class="game" id="spider">
           <div class="card">
-            <div class="cover"></div>
-            <h3 class="title"><a class="open" href="#spider">SPIDER_GAME_TITLE</a></h3>
+            <div class="cover"><img src="media/spider/cover.jpg" alt="ArachnOS cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#spider">ArachnOS</a></h3>
             <p class="theme">Own project, no theme</p>
             <p class="pitch">Parkour as a spider whose legs find their own footholds.</p>
             <p class="short">Solo, prototype</p>
           </div>
-          <div class="detail" role="dialog" aria-modal="true" aria-label="Spider game">
+          <div class="detail" role="dialog" aria-modal="true" aria-label="ArachnOS">
             <div class="detail-inner">
               <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
-              <h3 class="title">SPIDER_GAME_TITLE</h3>
+              <h3 class="title">ArachnOS</h3>
               <p class="theme">Own project, no theme</p>
               <div class="body">
                 <div>
                   <dl class="facts">
-                    <dt>Genre</dt><dd>Parkour, movement</dd>
+                    <dt>Genre</dt><dd>3D platformer, parkour</dd>
                     <dt>Team</dt><dd>Solo, prototype</dd>
-                    <dt>Tools</dt><dd>Unity</dd>
-                    <dt>My part</dt><dd>Everything</dd>
+                    <dt>Tools</dt><dd>Unity (Animation Rigging, Cinemachine), Blender</dd>
+                    <dt>My part</dt><dd>Everything: model and rig, procedural IK, movement and physics, editor tool, level blockout</dd>
                   </dl>
                   <p class="text">
-                    A parkour game where you play a spider. The legs are animated procedurally with IK, so they find
-                    footholds on any surface on their own, while the body is driven by physics. I also built an editor
-                    tool to set up the spider quickly.
-                    SPIDER_TEXT_TODO: what you wanted the movement to feel like, and what you changed after trying it.
+                    A platformer where you play a spider. Most games use IK only for small fixes, like feet on stairs.
+                    I wanted to make it the main thing you see, and still keep the spider fun and precise to control.
+                    The legs are fully procedural: a foot stays on the ground until its target gets too far away, then
+                    makes a quick, arched step. Neighbouring legs can't step at the same time, so the spider walks in
+                    diagonal pairs, like real spiders and animals. Slow steps looked clunky, so step speed now grows with
+                    movement speed. On slopes and stairs the body tilts and rises with the legs.
                   </p>
-                  <div class="go">
-                    <a href="SPIDER_LINK">Watch / play</a>
-                  </div>
+                  <p class="text">
+                    The hardest part was the jump. A spring that holds the body above the legs made the spider feel alive,
+                    but it also made jump height random, and in a precision platformer the same input must give the same
+                    result. So I split the spider in two: an invisible anchor with fully predictable physics, and the
+                    visible body that follows it on a light spring. I also wrote an editor tool that sets up a new spider
+                    model in seconds, and built a test "gym" and a linear level in ruins, where uneven debris shows what
+                    the legs can do.
+                  </p>
+                  <div class="go"></div>
                 </div>
-                <div class="clip"></div>
+                <div class="clip"><video src="media/spider/clip.mp4" poster="media/spider/poster.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
               </div>
               <h4>Screenshots</h4>
               <div class="shots"></div>
               <h4>Dev journal</h4>
-              <div class="journal">
-                <div class="journal-view"></div>
-                <p class="journal-note">Click to zoom in, then drag to move around.</p>
+              <div class="jlog">
+                <p class="jlog-note">A shortened version of my development journal.</p>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Rig and IK legs</h5>
+                    <p>I built a simple spider from cubes in Blender: one bone for the body and two bones for each leg. In Unity every leg got a Two Bone IK Constraint from the Animation Rigging package.</p>
+                    <p>Before writing the leg logic, I looked at how other games with procedural animation place their legs, for example Gecko Gods and Sticky Feet.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j01.jpg" alt="ArachnOS, cube model with bones in Blender" loading="lazy"></figure>
+                    <figure><img src="journals/spider/j02.jpg" alt="ArachnOS, first IK legs in Unity" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Steps</h5>
+                    <p>Four points around the body raycast down and put the leg targets on the ground. The feet stay where they are, and when a target gets too far away, the foot moves to it.</p>
+                    <p>At first the legs slid toward the target instead of stepping, because the distance check ran every frame and switched the step on and off. Now the start and end of a step are locked when it begins, and the foot moves along a small sine arc.</p>
+                    <p>Then all four legs liked to step at once, which looked like a jump. I watched how real spiders walk: their legs move in diagonal pairs, much like animals with four legs. So a leg can only step if its neighbours are on the ground. I also made the steps much faster. I was afraid it would look jittery, but games with similar movement do the same, and the spider finally moved like a real one.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j03.jpg" alt="ArachnOS, raycast points and leg targets" loading="lazy"></figure>
+                    <figure><img src="journals/spider/j04.jpg" alt="ArachnOS, feet and targets while walking" loading="lazy"></figure>
+                    <figure><img src="journals/spider/j05.jpg" alt="ArachnOS, stepping over obstacles" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Camera, movement and hovering body</h5>
+                    <p>The spider always faces where the third-person camera looks (Cinemachine Orbital Follow). The camera matters a lot here, because the player has to see what the legs are doing. The body turns with a smooth rotation instead of snapping, which gives it weight.</p>
+                    <p>The body hovers at a fixed height above the ground and falls when there is nothing below. My first version moved the transform directly and could walk through walls, so I switched to a CharacterController with my own gravity and hover logic on top.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j06.jpg" alt="ArachnOS, spider walking in the test scene" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Body tilt</h5>
+                    <p>To look natural on slopes and stairs, the body tilts toward the side where the legs are higher. The math was hard for me, and I used tutorials and AI to understand it. The first version only worked in one direction and flipped when I turned the camera, because I used the legs’ local coordinates. Switching to world-space vectors fixed it. The body also rises and lowers with the average height of the legs.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j07.jpg" alt="ArachnOS, body tilting on uneven ground" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Walls</h5>
+                    <p>The body collider stops the spider, but the legs could still step into a wall. Now each raycast point sends short rays to the sides and moves back if it hits a wall, so the feet land on the nearest free surface.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j08.jpg" alt="ArachnOS, leg targets pushed out of a wall" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Jump: the hardest problem</h5>
+                    <p>At first a jump just added upward speed, and a "hover spring" pulled the body back to its normal height. It gave a nice soft landing, but if you jumped again before the spring settled, the jump started from a different height. Jump height changed every time, and in a precision platformer like Celeste or Hollow Knight that feels unfair. Removing the spring made the spider stiff, like a placeholder with odd legs.</p>
+                    <p>So I split the spider into two parts. An invisible anchor does all the physics: it falls with gravity or snaps to the target height, with no spring. The target height is the average of all legs, so if one leg steps onto a ledge, the body rises by about a quarter of it. The visible body follows the anchor on a light spring, only up and down and within limits. The jump impulse goes to both, so the jump still feels sharp, and the spring only adds the springy feel.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j09.jpg" alt="ArachnOS, jump height diagram" loading="lazy"></figure>
+                    <figure><img src="journals/spider/j10.jpg" alt="ArachnOS, spider landing" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Editor tool</h5>
+                    <p>I want to try spider models with different proportions, and setting each one up by hand took long and caused mistakes: bones for IK, raycast points for every leg and all the references in the controller. So I wrote a Unity editor tool. It finds the legs in the hierarchy, creates all helper objects, sets up the IK constraints and fills the controller. A new model is ready to play in a few seconds.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j11.jpg" alt="ArachnOS, Spider Setup editor window" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Gym level</h5>
+                    <p>For the level I read level design guides. One useful idea is a "gym": a separate test scene where you measure the character before building real levels. I built one with the highest object the spider can jump onto, the steps it climbs without stopping and the widest gap it can jump over. Without a human shape it is hard to judge scale, so I checked every size by playing, not by eye in the editor.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j12.jpg" alt="ArachnOS, gym test scene" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Level in the ruins</h5>
+                    <p>For the first real level I chose a ruined, post-apocalyptic world. Uneven, broken surfaces are the best place to show procedural legs, so instead of flat platforms I used tilted slabs, angled debris and piles of junk. They work like normal platforms but also explain why the world looks like this.</p>
+                    <p>The level is linear, so the player looks at the ground ahead and how the legs react to it, not at the map. Following the guides, I blocked it out with big shapes only and no decoration, and avoided sharp turns right after jumps, so the player keeps the flow.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/spider/j13.jpg" alt="ArachnOS, level blockout in the ruins" loading="lazy"></figure>
+                    <figure><img src="journals/spider/j14.jpg" alt="ArachnOS, level blockout, debris" loading="lazy"></figure>
+                    <figure><img src="journals/spider/j15.jpg" alt="ArachnOS, level blockout, overview" loading="lazy"></figure>
+                    <figure><img src="journals/spider/j16.jpg" alt="ArachnOS, level blockout, tilted slabs" loading="lazy"></figure>
+                  </div>
+                </section>
               </div>
             </div>
           </div>
@@ -1009,7 +1113,12 @@
         <h2 id="draw">Drawings</h2>
         <p>Characters, creatures and places, drawn digitally.</p>
       </div>
-      <div class="gallery"></div>
+      <div class="gallery">
+        <figure style="--r: 1.635"><img src="art/via-concept.jpg" alt="Via, character concept sheet: an undead girl who holds herself together with seams" loading="lazy" width="2600" height="1590"></figure>
+        <figure style="--r: 0.795"><img src="art/glowing-hands.jpg" alt="Girl with glowing hands, black and white" loading="lazy" width="1272" height="1600"></figure>
+        <figure style="--r: 1.328"><img src="art/boss.jpg" alt="Boss with antlers and a spear in a temple hall" loading="lazy" width="2000" height="1506"></figure>
+        <figure style="--r: 0.947"><img src="art/golem.jpg" alt="Girl with a glowing sword in front of a giant golem" loading="lazy" width="1705" height="1800"></figure>
+      </div>
       <p class="more"><a href="https://www.artstation.com/key_keeper">See all drawings on ArtStation</a></p>
     </section>
 
@@ -1068,15 +1177,17 @@
   // ----- screenshot viewer -----
   var lightbox = document.getElementById('lightbox');
   var lbImg = lightbox.querySelector('img');
-  function hideLightbox() { if (!lightbox) return; lightbox.classList.remove('show'); lbImg.removeAttribute('src'); }
+  function hideLightbox() { if (!lightbox) return; lightbox.classList.remove('show'); lbImg.removeAttribute('src'); document.documentElement.style.overflow = ''; }
   lightbox.addEventListener('click', hideLightbox);
   document.addEventListener('click', function (e) {
     if (body.classList.contains('ed-on')) return;
-    var img = e.target.closest('.shots img, .jimgs img');
+    var img = e.target.closest('.shots img, .jimgs img, .gallery img');
     if (!img) return;
     lbImg.src = img.currentSrc || img.src;
     lbImg.alt = img.alt;
     lightbox.classList.add('show');
+    lightbox.scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';
   });
 
   // ----- journal: click to zoom, drag to move -----
@@ -1263,6 +1374,9 @@
     var fig = document.createElement('figure');
     var img = media(file, folder, alt || file.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '));
     img.loading = 'lazy';
+    if (folder === 'art/') img.addEventListener('load', function () {
+      if (img.naturalHeight) fig.style.setProperty('--r', (img.naturalWidth / img.naturalHeight).toFixed(3));
+    });
     fig.appendChild(img);
     decorateFigure(fig);
     return fig;
