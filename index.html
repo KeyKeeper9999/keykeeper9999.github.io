@@ -155,13 +155,19 @@
     background: var(--deep); border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--soft);
   }
 
-  /* the own project is alone in its section: picture left, text right */
-  .grid > .game:only-child { grid-column: 1 / -1; }
-  .grid > .game:only-child .card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-auto-rows: min-content; }
-  .grid > .game:only-child .card > :not(.cover) { grid-column: 2; }
-  .grid > .game:only-child .card > .title { margin-top: 32px; }
-  .grid > .game:only-child .cover { grid-column: 1; grid-row: 1 / span 6; margin: 0; aspect-ratio: 16 / 9; }
-  .grid > .game:only-child .tags { margin-top: 0; }
+  /* other projects: long cards in one column, picture left, text in two parts */
+  .rows { grid-template-columns: minmax(0, 1fr); }
+  .rows .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; }
+  .rows .cover { grid-column: 1; grid-row: 1 / -1; margin: 0; aspect-ratio: 16 / 9; }
+  #the-angle-to-victory .cover img { object-position: 50% 0; }
+  .rows .card > .title, .rows .card > .theme, .rows .card > .pitch { grid-column: 2; margin-left: 32px; margin-right: 0; }
+  .rows .card > .title { grid-row: 1; margin-top: 28px; }
+  .rows .card > .theme { grid-row: 2; }
+  .rows .card > .pitch { grid-row: 3; }
+  .rows .card > .role, .rows .card > .tags { grid-column: 3; margin-left: 32px; margin-right: 24px; }
+  .rows .card > .role { grid-row: 1 / 4; margin-top: 32px; }
+  .rows .card > .tags { grid-row: 1 / 4; align-self: end; margin-top: 0; }
+  .rows .card > .ed-bar { grid-column: 1 / -1; grid-row: 4; }
 
   /* ---------- game page (opens over the whole screen) ---------- */
   .detail { display: none; }
@@ -226,7 +232,7 @@
   .shots figure { margin: 0; background: var(--blank); border-radius: 8px; overflow: hidden; }
   .shots img { width: 100%; height: auto; cursor: zoom-in; transition: opacity .16s var(--ease); }
   .shots img:hover { opacity: .85; }
-  .detail h4:has(+ .shots:not(:has(figure))) { display: none; }
+  body:not(.ed-on) .detail-inner:not(:has(.shots figure)) h4:has(+ .shots) { display: none; }
 
   .journal { position: relative; }
   .journal-view { height: 72vh; overflow: auto; background: #fff; cursor: zoom-in; border-radius: 8px; }
@@ -236,7 +242,7 @@
   .journal-view.zoomed img { width: auto; }
   .journal-note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
   .journal:not(:has(img)) { display: none; }
-  .detail h4:has(+ .journal:not(:has(img))) { display: none; }
+  body:not(.ed-on) .detail-inner:not(:has(.journal img)) h4:has(+ .journal) { display: none; }
 
   /* ---------- dev journal ---------- */
   .jlog-note { margin: 0 0 32px; color: var(--muted); font-size: 14px; }
@@ -275,13 +281,23 @@
   #lightbox.show { display: grid; animation: fade .2s var(--ease); }
   /* full width of the screen; if the picture is taller than the screen, scroll down */
   #lightbox img { max-width: 100%; height: auto; margin: auto; }
+  #lightbox video { width: min(100%, calc((100vh - 96px) * 16 / 9)); height: auto; margin: auto; cursor: auto; }
+  #lightbox.film img { display: none; }
 
   /* ---------- drawings ---------- */
   /* rows of equal height: each drawing grows by its width/height ratio (--r) */
   .gallery { display: flex; flex-wrap: wrap; gap: 16px; }
   .gallery figure { --r: 0.8; flex: var(--r) 1 calc(var(--r) * 150px); aspect-ratio: var(--r); margin: 0; background: var(--blank); position: relative; overflow: hidden; border-radius: 8px; }
   .gallery img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: opacity .16s var(--ease); }
-  .gallery img:hover { opacity: .85; }
+  .gallery img:hover, .gallery video:hover { opacity: .85; }
+  /* drawings are big: two in a row on a computer, one on a phone */
+  .group:not(.group-3d) > .gallery figure { flex-grow: calc(var(--r) * 10); flex-basis: calc(var(--r) * 330px); max-width: calc(var(--r) * 640px); }
+  /* 3D is smaller than the drawings: two in the first row, then three in a row */
+  .group-3d .gallery figure { flex-grow: calc(var(--r) * 10); flex-basis: calc(var(--r) * 190px); max-width: calc(var(--r) * 345px); }
+  .group-3d .gallery figure:nth-child(-n+2) { flex-basis: calc(var(--r) * 280px); }
+  .gallery video { display: block; width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: opacity .16s var(--ease); }
+  /* 3D sits right under the drawings, separated by the section line */
+  .group:has(+ .group-3d) { margin-bottom: 64px; }
   .more { margin: 12px 0 0; font-size: 14px; }
 
   .end {
@@ -291,9 +307,16 @@
 
   @media (max-width: 1100px) {
     .hero { grid-template-columns: 1fr; gap: 48px; min-height: 0; max-height: none; padding: 48px 0 96px; }
+    .rows .card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: repeat(4, auto) 1fr; min-height: 340px; }
+    .rows .cover { aspect-ratio: auto; }
+    .rows .cover img { position: absolute; inset: 0; }
+    .rows .card > :not(.cover):not(.ed-ui) { grid-column: 2; margin-left: 24px; margin-right: 24px; }
+    .rows .card > .role { grid-row: 4; margin-top: 0; }
+    .rows .card > .tags { grid-row: 5; }
+    .rows .card > .ed-bar { grid-row: 6; }
   }
   @media (max-width: 1000px) {
-    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid:not(.rows) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 860px) {
     .group { margin-bottom: 96px; }
@@ -302,10 +325,11 @@
     .glance { grid-template-columns: 1fr; }
     .jsec { grid-template-columns: 1fr; gap: 16px; }
     .gallery figure { flex-basis: calc(var(--r) * 120px); }
-    .grid > .game:only-child .card { display: flex; }
-    .grid > .game:only-child .cover { margin: 0 0 20px; }
-    .grid > .game:only-child .card > .title { margin-top: 0; }
-    .grid > .game:only-child .tags { margin-top: auto; }
+    .rows .card { display: flex; min-height: 0; }
+    .rows .cover { margin: 0 0 20px; aspect-ratio: 16 / 9; }
+    .rows .card > :not(.cover):not(.ed-ui) { margin-left: 24px; margin-right: 24px; }
+    .rows .card > .title, .rows .card > .role { margin-top: 0; }
+    .rows .card > .tags { align-self: auto; margin-top: auto; }
   }
   @media (max-width: 600px) {
     .page, .detail-inner { padding-left: 20px; padding-right: 20px; }
@@ -329,9 +353,9 @@
     <nav class="contacts" aria-label="Contacts">
       <!-- <a href="cv.pdf">CV</a>  put back when cv.pdf is in the folder -->
       <a href="mailto:bogdan.margolin28@gmail.com">Email</a>
-      <a href="https://key-keeper999.itch.io">Itch.io</a>
-      <a href="https://github.com/KeyKeeper9999">GitHub</a>
-      <a href="https://www.artstation.com/key_keeper">ArtStation</a>
+      <a href="https://key-keeper999.itch.io" target="_blank" rel="noopener">Itch.io</a>
+      <a href="https://github.com/KeyKeeper9999" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.artstation.com/key_keeper" target="_blank" rel="noopener">ArtStation</a>
     </nav>
   </header>
 
@@ -348,7 +372,7 @@
       </div>
     </div>
     <figure class="reel">
-      <div class="reel-frame"><video src="media/postscript/clip.mp4" poster="media/postscript/cover.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Gameplay from Postscript"></video></div>
+      <div class="reel-frame"><video src="media/postscript/short.mp4" poster="media/postscript/cover.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Gameplay from Postscript"></video></div>
       <figcaption class="reel-static"><a href="#postscript">Postscript</a><code>theme: horror</code></figcaption>
     </figure>
   </section>
@@ -371,7 +395,7 @@
             <p class="theme"><code>theme: horror</code><span class="short">Team of 3, 2 weeks</span></p>
             <p class="pitch">You deliver letters in an apartment block at night.</p>
             <p class="role"><b>My part</b> concept, characters, animation, core systems</p>
-            <ul class="tags"><li>Unity</li><li>Yarn Spinner</li><li>Blender</li></ul>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Yarn Spinner</li><li>Blender</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Postscript">
             <div class="detail-inner">
@@ -383,15 +407,15 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>Narrative horror, dialogue-driven</dd>
                     <dt>Team</dt><dd>3 people, 2 weeks</dd>
-                    <dt>Tools</dt><dd>Unity, Yarn Spinner, Blender</dd>
+                    <dt>Tools</dt><dd>Unity, C#, Yarn Spinner, Blender</dd>
                     <dt>My part</dt><dd>Concept, my characters (Mr. Nobody, Greed, The Flower, Sixth Sense, the Trader, residents), character models and animation, core systems</dd>
                   </dl>
                   <p class="text">A horror game without monsters or jump scares. You are a postman delivering letters in an apartment block at night, and the tenants get stranger the higher you go. When you deliver a letter, that tenant disappears.</p>
                   <div class="go">
-                    <a href="https://key-keeper999.itch.io/postscript">Play on itch.io</a>
+                    <a href="https://key-keeper999.itch.io/postscript" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                 </div>
-                <div class="clip"><video src="media/postscript/clip.mp4" poster="media/postscript/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+                <div class="clip"><video src="media/postscript/clip.mp4" data-short="media/postscript/short.mp4" poster="media/postscript/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               </div>
               <div class="glance">
                 <section><h4>What I did</h4><ul><li>Came up with the concept: quiet, existential horror where the job itself ends people's stories.</li><li>Wrote and designed my characters: Mr. Nobody, Greed, The Flower, Sixth Sense, the Trader and the residents.</li><li>Modeled, rigged and animated the characters in Blender, including a full hand rig and a face made of shapes for the Trader.</li><li>Built the core systems: dialogues in Yarn Spinner and one permanent scene with every floor loaded on top.</li></ul></section>
@@ -583,7 +607,7 @@
             <p class="theme"><code>theme: eat or die</code><span class="short">Team of 3, 1 week</span></p>
             <p class="pitch">You lead a group of small creatures and collect food for a giant moth.</p>
             <p class="role"><b>My part</b> gameplay systems and code, animation</p>
-            <ul class="tags"><li>Unity</li></ul>
+            <ul class="tags"><li>Unity</li><li>C#</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Snackrifice">
             <div class="detail-inner">
@@ -595,15 +619,15 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>Survival action-adventure</dd>
                     <dt>Team</dt><dd>3 people, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity</dd>
+                    <dt>Tools</dt><dd>Unity, C#</dd>
                     <dt>My part</dt><dd>Gameplay systems and code, animations</dd>
                   </dl>
                   <p class="text">You lead a crowd of small creatures and bring food to a giant moth that controls them. Levels are rooms connected to each other.</p>
                   <div class="go">
-                    <a href="https://amy-sparkle.itch.io/snackrifice">Play on itch.io</a>
+                    <a href="https://amy-sparkle.itch.io/snackrifice" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                 </div>
-                <div class="clip"><video src="media/snackrifice/clip.mp4" poster="media/snackrifice/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+                <div class="clip"><video src="media/snackrifice/clip.mp4" data-short="media/snackrifice/short.mp4" poster="media/snackrifice/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               </div>
               <div class="glance">
                 <section><h4>What I did</h4><ul><li>Programmed the gameplay systems.</li><li>Made the animations.</li><li>The visual art and models were made by my teammates.</li></ul></section>
@@ -631,8 +655,7 @@
             <h3 class="title"><a class="open" href="#round-the-table">Round the Table</a></h3>
             <p class="theme"><code>theme: wheel</code><span class="short">Solo, 1 week</span></p>
             <p class="pitch">You play a round table with a pistol on it.</p>
-            <p class="role"><b>My part (solo)</b> design, code, models, level, interface</p>
-            <ul class="tags"><li>Unity</li><li>Blender</li><li>ProBuilder</li></ul>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Blender</li><li>ProBuilder</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Round the Table">
             <div class="detail-inner">
@@ -644,15 +667,15 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>Arcade shooter</dd>
                     <dt>Team</dt><dd>Solo, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity, Blender</dd>
-                    <dt>My part</dt><dd>Everything. Additional levels and music made with AI assistance.</dd>
+                    <dt>Tools</dt><dd>Unity, C#, Blender</dd>
+                    <dt>AI help</dt><dd>Additional levels and music made with AI assistance</dd>
                   </dl>
                   <p class="text">You are a round table with a pistol on top, and you can't move. You turn with the mouse wheel and shoot with the left button.</p>
                   <div class="go">
-                    <a href="https://key-keeper999.itch.io/round-the-table">Play on itch.io</a>
+                    <a href="https://key-keeper999.itch.io/round-the-table" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                 </div>
-                <div class="clip"><video src="media/round-the-table/clip.mp4" poster="media/round-the-table/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+                <div class="clip"><video src="media/round-the-table/clip.mp4" data-short="media/round-the-table/short.mp4" poster="media/round-the-table/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               </div>
               <div class="glance">
                 <section><h4>What I did</h4><ul><li>Made the whole game alone: code, models in Blender, the restaurant level, interface and skins.</li><li>Enemies walk with NavMesh, each one picks the nearest free spot around the table, and they turn into ragdolls when hit.</li><li>Game feel: muzzle flash, shell casings that roll as the table spins, hit flash and screen shake.</li><li>Waves are set up per level in the Inspector. Extra levels and music were made with AI help, then rebuilt and tuned by me.</li></ul></section>
@@ -823,8 +846,7 @@
             <h3 class="title"><a class="open" href="#once-armed">Once Armed</a></h3>
             <p class="theme"><code>theme: one button</code><span class="short">Solo, 1 week</span></p>
             <p class="pitch">You shoot a big cannon at targets you can't see.</p>
-            <p class="role"><b>My part (solo)</b> design, code, art</p>
-            <ul class="tags"><li>Unity</li></ul>
+            <ul class="tags"><li>Unity</li><li>C#</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Once Armed">
             <div class="detail-inner">
@@ -836,18 +858,17 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>One-button arcade</dd>
                     <dt>Team</dt><dd>Solo, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity</dd>
-                    <dt>My part</dt><dd>Everything</dd>
+                    <dt>Tools</dt><dd>Unity, C#</dd>
                   </dl>
                   <p class="text">You control a big cannon and shoot at targets you can't see. Something is slowly coming closer, and only your shots keep it away.</p>
                   <div class="go">
-                    <a href="https://key-keeper999.itch.io/once-armed">Play on itch.io</a>
+                    <a href="https://key-keeper999.itch.io/once-armed" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                 </div>
-                <div class="clip"><video src="media/once-armed/clip.mp4" poster="media/once-armed/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+                <div class="clip"><video src="media/once-armed/clip.mp4" data-short="media/once-armed/short.mp4" poster="media/once-armed/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               </div>
               <div class="glance">
-                <section><h4>What I did</h4><ul><li>Made the whole game alone in one week.</li></ul></section>
+                <section><h4>What I did</h4><ul><li>Made the whole game alone in one week: design, code and art.</li></ul></section>
                 <section><h4>Key decisions</h4><ul><li>You never see the targets. Printed reports say hit or miss, and they come late.</li><li>Every shot pushes the threat back a bit and a hit pushes it more, so the point is to shoot well, not just to count hits.</li><li>Loading the shells works like fishing. It's a bit absurd, but I liked it.</li></ul></section>
               </div>
               <h4>Screenshots</h4>
@@ -873,8 +894,7 @@
             <h3 class="title"><a class="open" href="#ascent-flux">ASCENT//FLUX</a></h3>
             <p class="theme"><code>theme: jumping</code><span class="short">Solo, 1 week</span></p>
             <p class="pitch">You launch a magnetic ball up a tower.</p>
-            <p class="role"><b>My part (solo)</b> design, code, art, effects, interface</p>
-            <ul class="tags"><li>Unity</li><li>Blender</li><li>Photoshop</li></ul>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Blender</li><li>Photoshop</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="ASCENT//FLUX">
             <div class="detail-inner">
@@ -886,15 +906,14 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>Physics platformer</dd>
                     <dt>Team</dt><dd>Solo, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity</dd>
-                    <dt>My part</dt><dd>Everything</dd>
+                    <dt>Tools</dt><dd>Unity, C#</dd>
                   </dl>
                   <p class="text">You are a magnetic ball that can't walk. You launch yourself like a golf ball and stick to magnetic surfaces, higher and higher up a tower.</p>
                   <div class="go">
-                    <a href="https://key-keeper999.itch.io/ascentflux">Play on itch.io</a>
+                    <a href="https://key-keeper999.itch.io/ascentflux" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                 </div>
-                <div class="clip"><video src="media/ascent-flux/clip.mp4" poster="media/ascent-flux/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+                <div class="clip"><video src="media/ascent-flux/clip.mp4" data-short="media/ascent-flux/short.mp4" poster="media/ascent-flux/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               </div>
               <div class="glance">
                 <section><h4>What I did</h4><ul><li>Made the whole game alone: custom gravity, controls, two levels, art, effects and interface.</li><li>A shooting mode: you aim from the ball's point of view, and the crosshair segments spin faster with more power.</li><li>Effects that explain the rules: a wave ring when the ball sticks to a magnet, and an explosion on death.</li><li>Attraction anchors, so you can save at a checkpoint without landing on a tiny pad.</li></ul></section>
@@ -1083,15 +1102,61 @@
           </div>
         </article>
 
+        <!-- FIT CHECKER -->
+        <article class="game" id="fit-checker">
+          <div class="card">
+            <div class="cover"><img src="media/fit-checker/cover.jpg" alt="Fit Checker cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#fit-checker">Fit Checker</a></h3>
+            <p class="theme"><code>theme: fashion</code><span class="short">Team of 3, 1 week</span></p>
+            <p class="pitch">You are a bouncer and decide who gets into the party.</p>
+            <p class="role"><b>My part</b> technical design, programming, sound</p>
+            <ul class="tags"><li>Unity</li><li>C#</li></ul>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Fit Checker">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">Fit Checker</h3>
+              <p class="theme"><code>theme: fashion</code></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>Puzzle, simulation</dd>
+                    <dt>Team</dt><dd>3 people, 1 week</dd>
+                    <dt>Tools</dt><dd>Unity, C#</dd>
+                    <dt>My part</dt><dd>Technical design, programming, sound, one of the guests (Capri)</dd>
+                  </dl>
+                  <p class="text">You are a bouncer at a club. Every party has its own theme and rules. You look at the guest, check the ID, ask questions and decide: let them in or not.</p>
+                  <div class="go">
+                    <a href="https://amy-sparkle.itch.io/fit-checker" target="_blank" rel="noopener">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/fit-checker/clip.mp4" data-short="media/fit-checker/short.mp4" poster="media/fit-checker/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Did the technical design and programming.</li><li>Made the sound.</li><li>Drew one of the guests, Capri. The other guests were drawn by my teammates.</li><li>Level design is by Amy Sparkle.</li></ul></section>
+                <section><h4>How it works</h4><ul><li>Every party has a theme, and the outfit has to fit it.</li><li>There are also rules: an age limit, a list of banned people and forbidden color combinations.</li><li>You can inspect the whole outfit and talk to the guest before you decide.</li><li>After the party you get a receipt with the mood, the number of guests and the money. You are saving for a bag.</li></ul></section>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/fit-checker/shot-1.jpg" alt="Fit Checker, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/fit-checker/shot-2.jpg" alt="Fit Checker, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/fit-checker/shot-3.jpg" alt="Fit Checker, screenshot 3" loading="lazy"></figure>
+                <figure><img src="media/fit-checker/shot-4.jpg" alt="Fit Checker, screenshot 4" loading="lazy"></figure>
+                <figure><img src="media/fit-checker/shot-5.jpg" alt="Fit Checker, screenshot 5" loading="lazy"></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
-    <!-- ===================== OWN PROJECT ===================== -->
-    <section class="group" aria-labelledby="own">
+    <!-- ===================== OTHER PROJECTS ===================== -->
+    <section class="group" aria-labelledby="other">
       <div class="group-head">
-        <h2 id="own">My own project</h2>
+        <h2 id="other">Other projects</h2>
       </div>
-      <div class="grid">
+      <div class="grid rows">
 
         <article class="game" id="spider">
           <div class="card">
@@ -1099,8 +1164,7 @@
             <h3 class="title"><a class="open" href="#spider">ArachnOS</a></h3>
             <p class="theme"><code>own project</code><span class="short">Solo, prototype</span></p>
             <p class="pitch">A platformer where you play a spider with procedural legs.</p>
-            <p class="role"><b>My part</b> procedural IK, movement and physics, editor tool</p>
-            <ul class="tags"><li>Unity</li><li>Animation Rigging</li><li>Cinemachine</li><li>Blender</li></ul>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Animation Rigging</li><li>Cinemachine</li><li>Blender</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="ArachnOS">
             <div class="detail-inner">
@@ -1111,7 +1175,7 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>3D platformer, parkour</dd>
                     <dt>Team</dt><dd>Solo, prototype</dd>
-                    <dt>Tools</dt><dd>Unity (Animation Rigging, Cinemachine), Blender</dd>
+                    <dt>Tools</dt><dd>Unity (Animation Rigging, Cinemachine), C#, Blender</dd>
                     <dt>My part</dt><dd>Everything: model and rig, procedural IK, movement and physics, editor tool, level blockout</dd>
                   </dl>
                   <p class="text">A platformer where you play a spider with procedural legs. In most games IK is only used for small things like feet on stairs. I wanted it to be the main thing, while the controls stay precise.</p>
@@ -1120,7 +1184,7 @@
                   </p>
                   <div class="go"></div>
                 </div>
-                <div class="clip"><video src="media/spider/clip.mp4" poster="media/spider/poster.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+                <div class="clip"><video src="media/spider/clip.mp4" data-short="media/spider/short.mp4" poster="media/spider/poster.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               </div>
               <div class="glance">
                 <section><h4>What I did</h4><ul><li>Procedural legs with Two Bone IK: a foot stays until its target is too far away, then steps along a small arc.</li><li>Legs step in diagonal pairs like real spiders, and step speed depends on movement speed.</li><li>The body tilts and rises with the legs on slopes and stairs.</li><li>An editor tool that sets up a new spider model in a few seconds.</li></ul></section>
@@ -1231,6 +1295,94 @@
           </div>
         </article>
 
+        <article class="game" id="the-angle-to-victory">
+          <div class="card">
+            <div class="cover"><img src="media/the-angle-to-victory/cover.jpg" alt="The Angle To Victory cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#the-angle-to-victory">The Angle To Victory</a></h3>
+            <p class="theme"><code>semester project</code><span class="short">Team of 4, summer 2026</span></p>
+            <p class="pitch">A puzzle game where you kill aliens with ricochets.</p>
+            <p class="role"><b>My part</b> programming, game design, UX/UI, sound</p>
+            <ul class="tags"><li>Unity</li><li>C#</li></ul>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="The Angle To Victory">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">The Angle To Victory</h3>
+              <p class="theme"><code>semester project</code></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>3D puzzle</dd>
+                    <dt>Team</dt><dd>4 people, summer semester 2026</dd>
+                    <dt>Tools</dt><dd>Unity, C#</dd>
+                    <dt>My part</dt><dd>Programming, game design, UX/UI design, sound design</dd>
+                  </dl>
+                  <p class="text">You are an intern with a laser gun, and you kill aliens with ricochets. You look for the right angle, so the shot bounces and hits the enemy.</p>
+                  <div class="go">
+                    <a href="https://amy-sparkle.itch.io/the-angle-to-victory" target="_blank" rel="noopener">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/the-angle-to-victory/clip.mp4" data-short="media/the-angle-to-victory/short.mp4" poster="media/the-angle-to-victory/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Did the programming.</li><li>Worked on the game design together with Amy Sparkle.</li><li>Did the UX/UI design and the sound.</li><li>Level design, story and 2D art are by Amy Sparkle, 3D art and environment by Aigerim Kenekeeva, UI elements by Jozu. Some 3D models are from Sketchfab.</li></ul></section>
+                <section><h4>How it works</h4><ul><li>You switch between cameras to see the room from other sides.</li><li>Some devices can be turned remotely to change the angle.</li><li>The number of rollbacks is limited.</li><li>There is slow motion, so you can follow the shot.</li><li>You shoot a turret to move into it and shoot from there.</li><li>Shots break glass and press buttons that open doors.</li></ul></section>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/the-angle-to-victory/shot-1.jpg" alt="The Angle To Victory, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/the-angle-to-victory/shot-2.jpg" alt="The Angle To Victory, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/the-angle-to-victory/shot-3.jpg" alt="The Angle To Victory, screenshot 3" loading="lazy"></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="game" id="cheese-grader">
+          <div class="card">
+            <div class="cover"><img src="media/cheese-grader/cover.jpg" alt="Cheese-Grader cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#cheese-grader">Cheese-Grader</a></h3>
+            <p class="theme"><code>game jam: cheese</code><span class="short">Team of 4, 7 hours</span></p>
+            <p class="pitch">You eat your way to the core of a cheese planet.</p>
+            <p class="role"><b>My part</b> base code: gravity around the planet, movement, enemy paths</p>
+            <ul class="tags"><li>Unity</li><li>C#</li></ul>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Cheese-Grader">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">Cheese-Grader</h3>
+              <p class="theme"><code>game jam: cheese</code></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>2D platformer</dd>
+                    <dt>Made at</dt><dd>Berlin Mini Game Jam, May 2026</dd>
+                    <dt>Team</dt><dd>4 people, 7 hours</dd>
+                    <dt>Tools</dt><dd>Unity, C#</dd>
+                    <dt>My part</dt><dd>Base code: gravity around the planet, movement, generator of curved paths for enemies</dd>
+                  </dl>
+                  <p class="text">You land on a planet made of cheese and eat your way down to its core. Mice live there, and they don't want to share.</p>
+                  <div class="go">
+                    <a href="https://imfawbn.itch.io/cheese-grader" target="_blank" rel="noopener">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/cheese-grader/clip.mp4" data-short="media/cheese-grader/short.mp4" poster="media/cheese-grader/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Made the base of the code that the game runs on.</li><li>Gravity around the planet.</li><li>Player movement.</li><li>A generator that bends the paths of the enemies along the planet.</li><li>The rest of the code is by Adilbek Bakhtiyar, art by Stanislav Kulgan, level design and balancing by Sergei Voronov.</li></ul></section>
+                <section><h4>How it works</h4><ul><li>You can eat the cheese around you and make your own way down.</li><li>Mice walk in the tunnels, and you have to hide from them.</li><li>You collect bottles of wine on the way, and the game counts them at the end.</li></ul></section>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/cheese-grader/shot-1.jpg" alt="Cheese-Grader, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/cheese-grader/shot-2.jpg" alt="Cheese-Grader, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/cheese-grader/shot-3.jpg" alt="Cheese-Grader, screenshot 3" loading="lazy"></figure>
+                <figure><img src="media/cheese-grader/shot-4.jpg" alt="Cheese-Grader, screenshot 4" loading="lazy"></figure>
+              </div>
+            </div>
+          </div>
+        </article>
+
       </div>
     </section>
 
@@ -1241,10 +1393,25 @@
         <p>Some of my digital drawings</p>
       </div>
       <div class="gallery">
-        <figure style="--r: 1.635; position: relative;"><img src="art/via-concept.jpg" alt="Via, character concept sheet: an undead girl who holds herself together with seams" loading="lazy" width="2600" height="1590"></figure>
-        <figure style="--r: 0.795; position: relative;"><img src="art/glowing-hands.jpg" alt="Girl with glowing hands, black and white" loading="lazy" width="1272" height="1600"></figure>
-        <figure style="--r: 1.328; position: relative;"><img src="art/boss.jpg" alt="Boss with antlers and a spear in a temple hall" loading="lazy" width="2000" height="1506"></figure>
-        <figure style="--r: 0.947; position: relative;"><img src="art/golem.jpg" alt="Girl with a glowing sword in front of a giant golem" loading="lazy" width="1705" height="1800"></figure>
+        <figure style="--r: 1.328; position: relative;"><img src="art/small/boss.jpg" data-full="art/boss.jpg" alt="Boss with antlers and a spear in a temple hall" loading="lazy" width="2000" height="1506"></figure>
+        <figure style="--r: 0.947; position: relative;"><img src="art/small/golem.jpg" data-full="art/golem.jpg" alt="Girl with a glowing sword in front of a giant golem" loading="lazy" width="1705" height="1800"></figure>
+        <figure style="--r: 1.635; position: relative;"><img src="art/small/via-concept.jpg" data-full="art/via-concept.jpg" alt="Via, character concept sheet: an undead girl who holds herself together with seams" loading="lazy" width="2600" height="1590"></figure>
+        <figure style="--r: 0.795; position: relative;"><img src="art/small/glowing-hands.jpg" data-full="art/glowing-hands.jpg" alt="Girl with glowing hands, black and white" loading="lazy" width="1272" height="1600"></figure>
+      </div>
+    </section>
+
+    <!-- ===================== 3D ===================== -->
+    <section class="group group-3d" aria-labelledby="threed">
+      <div class="group-head">
+        <h2 id="threed">3D</h2>
+        <p>The plants and some materials are ready-made assets, I made the rest</p>
+      </div>
+      <div class="gallery">
+        <figure style="--r: 1.778; position: relative;"><video src="art/small/scene-forest.mp4" poster="art/small/scene-forest.jpg" data-full="art/scene-forest.mp4" aria-label="3D animation: a stone cube turning in a dark forest" muted="" loop="" playsinline="" preload="none"></video></figure>
+        <figure style="--r: 1.778; position: relative;"><video src="art/small/scene-desert.mp4" poster="art/small/scene-desert.jpg" data-full="art/scene-desert.mp4" aria-label="3D animation: a red desert at sunset" muted="" loop="" playsinline="" preload="none"></video></figure>
+        <figure style="--r: 1.778; position: relative;"><video src="art/small/scene-beach.mp4" poster="art/small/scene-beach.jpg" data-full="art/scene-beach.mp4" aria-label="3D animation: dark machines on a beach" muted="" loop="" playsinline="" preload="none"></video></figure>
+        <figure style="--r: 1.778; position: relative;"><video src="art/small/scene-volcano.mp4" poster="art/small/scene-volcano.jpg" data-full="art/scene-volcano.mp4" aria-label="3D animation: lava flowing down a volcano" muted="" loop="" playsinline="" preload="none"></video></figure>
+        <figure style="--r: 1.778; position: relative;"><video src="art/small/grass.mp4" poster="art/small/grass.jpg" data-full="art/grass.mp4" aria-label="3D scene: a path through grass and mossy rocks" muted="" loop="" playsinline="" preload="none"></video></figure>
       </div>
     </section>
 
@@ -1300,21 +1467,47 @@
   });
   show();
 
+  // ----- links to other sites open in a new tab (also the ones added later in the editor) -----
+  document.querySelectorAll('a[href^="http"]').forEach(function (a) { a.target = '_blank'; a.rel = 'noopener'; });
+
   // ----- screenshot viewer -----
   var lightbox = document.getElementById('lightbox');
   var lbImg = lightbox.querySelector('img');
-  function hideLightbox() { if (!lightbox) return; lightbox.classList.remove('show'); lbImg.removeAttribute('src'); document.documentElement.style.overflow = ''; }
-  lightbox.addEventListener('click', hideLightbox);
+  function hideLightbox() { if (!lightbox) return; lightbox.classList.remove('show', 'film'); lightbox.querySelectorAll('video').forEach(function (v) { v.pause(); v.remove(); }); lbImg.removeAttribute('src'); document.documentElement.style.overflow = ''; }
+  lightbox.addEventListener('click', function (e) { if (!e.target.closest('video')) hideLightbox(); });
   document.addEventListener('click', function (e) {
     if (body.classList.contains('ed-on')) return;
     var img = e.target.closest('.shots img, .jimgs img, .gallery img');
     if (!img) return;
-    lbImg.src = img.currentSrc || img.src;
+    lbImg.src = img.getAttribute('data-full') || img.currentSrc || img.src;   // drawings: small picture on the page, full size here
     lbImg.alt = img.alt;
     lightbox.classList.add('show');
     lightbox.scrollTop = 0;
     document.documentElement.style.overflow = 'hidden';
   });
+
+  // ----- 3D: short silent loops on the page, the full video with sound in the viewer -----
+  document.addEventListener('click', function (e) {
+    if (body.classList.contains('ed-on')) return;
+    var small = e.target.closest('.gallery video');
+    if (!small) return;
+    var v = document.createElement('video');
+    v.className = 'ed-ui'; v.controls = true; v.loop = true; v.playsInline = true;
+    v.poster = small.getAttribute('poster') || '';
+    v.src = small.getAttribute('data-full') || small.currentSrc || small.src;
+    lightbox.appendChild(v);
+    lightbox.classList.add('show', 'film');
+    lightbox.scrollTop = 0;
+    document.documentElement.style.overflow = 'hidden';
+    v.play().catch(function () {});
+  });
+  // the loops play only while they are on the screen
+  if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var seen = new IntersectionObserver(function (list) {
+      list.forEach(function (x) { if (x.isIntersecting) x.target.play().catch(function () {}); else x.target.pause(); });
+    }, { threshold: .25 });
+    document.querySelectorAll('.gallery video').forEach(function (v) { v.muted = true; seen.observe(v); });
+  }
 
   // ----- cards: the gameplay clip plays on the cover while the mouse is over it -----
   // (everything made here has the class ed-ui, so the editor never saves it into the file)
@@ -1330,7 +1523,7 @@
       if (!v) {
         v = document.createElement('video');
         v.className = 'prev ed-ui'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
-        v.src = src.getAttribute('src');
+        v.src = src.getAttribute('data-short') || src.getAttribute('src');
         v.addEventListener('playing', function () { v.classList.add('on'); });
         cover.appendChild(v);
       }
@@ -1349,10 +1542,11 @@
     var list = [];
     document.querySelectorAll('.game').forEach(function (g) {
       var v = g.querySelector('.detail .clip video'), t = g.querySelector('.card .title'), th = g.querySelector('.card .theme code');
-      if (v && v.getAttribute('src') && t) list.push({ id: g.id, src: v.getAttribute('src'), poster: v.getAttribute('poster') || '', name: t.textContent.trim(), theme: th ? th.textContent.trim() : '' });
+      if (v && v.getAttribute('src') && t) list.push({ id: g.id, src: v.getAttribute('data-short') || v.getAttribute('src'), poster: v.getAttribute('poster') || '', name: t.textContent.trim(), theme: th ? th.textContent.trim() : '' });
     });
     if (list.length < 2) return;
     var frame = reel.querySelector('.reel-frame');
+    var still = frame.querySelector('video'); if (still) still.pause();
     var cap = document.createElement('figcaption'); cap.className = 'ed-ui';
     cap.innerHTML = '<span><a></a> <code></code></span><span class="reel-count"></span>';
     reel.appendChild(cap); reel.classList.add('live');
@@ -1434,16 +1628,16 @@
 <!--
   EDITOR
   Visitors never see it: it only turns on when you open this file from your computer
-  (or add ?edit to the address). Click "Edit", change things, then "Download index.html"
-  and replace the old file. New pictures and videos must also be copied into the folders
-  the editor lists after saving.
+  (or add ?edit to the address). Click "Edit", change things, then "Save".
+  The first Save asks for the site folder. Chrome and Edge remember it, so later saves go
+  straight into index.html (after a restart the browser may ask to allow changes: press Allow).
 -->
 <script id="site-editor">
 (function () {
   var allowed = location.protocol === 'file:' || new URLSearchParams(location.search).has('edit');
   if (!allowed) return;
 
-  var TEXT = '.name, .hero-name, .role-line, .status li, .role, .intro, .group-head h2, .group-head p, .theme, .title, .pitch, .short, .facts dt, .facts dd, .text, .jtext h5, .jtext p, .jinsp h5, .jgroup h6, .jinsp figcaption, .jlog-note, .go a, .contacts a, .nav a, .more a, .end span, .end a';
+  var TEXT = '.name, .hero-name, .role-line, .status li, .role, .intro, .group-head h2, .group-head p, .theme, .title, .pitch, .short, .glance ul, .facts dt, .facts dd, .text, .jtext h5, .jtext p, .jinsp h5, .jgroup h6, .jinsp figcaption, .jlog-note, .go a, .contacts a, .nav a, .more a, .end span, .end a';
   var newFiles = {};
   var on = false;
   var body = document.body;
@@ -1468,7 +1662,7 @@
     'body.ed-on .shots{display:grid!important}' +
     'body.ed-on .journal,body.ed-on .detail h4{display:block!important}' +
     'body.ed-on .journal-view:not(:has(img))::before{content:"No journal yet";display:block;padding:16px;color:#8b8e97}' +
-    'body.ed-on .gallery figure:not(:has(img))::before{content:"Click to choose a drawing";position:absolute;left:12px;bottom:10px;color:#8b8e97;font-size:14px}' +
+    'body.ed-on .gallery figure:not(:has(img,video))::before{content:"Click to choose a drawing";position:absolute;left:12px;bottom:10px;color:#8b8e97;font-size:14px}' +
     '.ed-add{display:none;margin:10px 10px 0 0}body.ed-on .ed-add{display:inline-block}';
   document.head.appendChild(css);
 
@@ -1498,6 +1692,13 @@
     setEditable();
   };
   panel.querySelector('#ed-save').onclick = save;
+
+  // ---------- pasted text: words only, without fonts and colours from other programs ----------
+  document.addEventListener('paste', function (e) {
+    if (!on || !e.target.closest || !e.target.closest('[contenteditable]')) return;
+    e.preventDefault();
+    document.execCommand('insertText', false, e.clipboardData.getData('text/plain').replace(/\r/g, '').trim());
+  });
 
   // ---------- links ----------
   document.addEventListener('click', function (e) {
@@ -1573,7 +1774,7 @@
     }
     var art = e.target.closest('.gallery figure');
     if (art) {
-      pickFile('image/*', false, function (f) {
+      pickFile(art.closest('.group-3d') ? 'image/*,video/*' : 'image/*', false, function (f) {
         if (!f[0]) return;
         art.parentNode.replaceChild(figure(f[0], 'art/', ''), art);
       });
@@ -1585,8 +1786,11 @@
     var fig = document.createElement('figure');
     var img = media(file, folder, alt || file.name.replace(/\.[^.]+$/, '').replace(/[-_]/g, ' '));
     img.loading = 'lazy';
-    if (folder === 'art/') img.addEventListener('load', function () {
-      if (img.naturalHeight) fig.style.setProperty('--r', (img.naturalWidth / img.naturalHeight).toFixed(3));
+    if (folder === 'art/') ['load', 'loadedmetadata'].forEach(function (ev) {
+      img.addEventListener(ev, function () {
+        var w = img.naturalWidth || img.videoWidth, h = img.naturalHeight || img.videoHeight;
+        if (h) fig.style.setProperty('--r', (w / h).toFixed(3));
+      });
     });
     fig.appendChild(img);
     decorateFigure(fig);
@@ -1616,11 +1820,13 @@
     return b;
   }
 
-  // drawings
-  var gallery = document.querySelector('.gallery');
-  gallery.querySelectorAll('figure').forEach(decorateFigure);
-  addButton(gallery, '+ Add drawings', function () {
-    pickFile('image/*', true, function (files) { files.forEach(function (f) { gallery.appendChild(figure(f, 'art/', '')); }); });
+  // drawings and 3D
+  document.querySelectorAll('.gallery').forEach(function (gallery) {
+    var is3d = !!gallery.closest('.group-3d');
+    gallery.querySelectorAll('figure').forEach(decorateFigure);
+    addButton(gallery, is3d ? '+ Add 3D works' : '+ Add drawings', function () {
+      pickFile(is3d ? 'image/*,video/*' : 'image/*', true, function (files) { files.forEach(function (f) { gallery.appendChild(figure(f, 'art/', '')); }); });
+    });
   });
 
   // ---------- per game ----------
@@ -1700,39 +1906,99 @@
     clone.querySelectorAll('[data-path]').forEach(function (n) {
       n.setAttribute('src', n.getAttribute('data-path')); n.removeAttribute('data-path');
     });
+    clone.style.removeProperty('overflow');
+    if (!clone.getAttribute('style')) clone.removeAttribute('style');
+    clone.querySelectorAll('#lightbox').forEach(function (n) { n.classList.remove('show', 'film'); n.querySelector('img').removeAttribute('src'); });
     clone.querySelectorAll('.game.open').forEach(function (n) { n.classList.remove('open'); });
     clone.querySelectorAll('.reel.live').forEach(function (n) { n.classList.remove('live'); });
     clone.querySelectorAll('.journal-view.zoomed').forEach(function (n) { n.classList.remove('zoomed', 'dragging'); });
     clone.querySelectorAll('figure[style]:not(.gallery figure)').forEach(function (n) { n.removeAttribute('style'); });
+    // full clips load only when a game is opened
+    clone.querySelectorAll('.detail .clip video').forEach(function (n) { n.removeAttribute('autoplay'); n.setAttribute('preload', 'none'); });
     var b = clone.querySelector('body');
     b.classList.remove('ed-on', 'modal');
     if (!b.getAttribute('class')) b.removeAttribute('class');
     return '<!DOCTYPE html>\n' + clone.outerHTML;
   }
 
-  // Chrome / Edge: write straight into the site folder (index.html + new pictures)
+  // Chrome / Edge: write straight into the site folder (index.html + new pictures).
+  // The folder is remembered in the browser (IndexedDB), separately for every copy of this page,
+  // so an old copy opened from another folder never saves over the real site.
   var siteFolder = null;
+  var pageKey = location.origin + location.pathname;
+  var lastSaved = performance.timeOrigin;   // when this tab read the file, later: when it wrote it
+
+  function memory(mode, work) {
+    return new Promise(function (resolve, reject) {
+      var open = indexedDB.open('site-editor', 1);
+      open.onupgradeneeded = function () { open.result.createObjectStore('folders'); };
+      open.onerror = function () { reject(open.error); };
+      open.onsuccess = function () {
+        var db = open.result, tx = db.transaction('folders', mode), req = work(tx.objectStore('folders'));
+        tx.oncomplete = function () { db.close(); resolve(req.result); };
+        tx.onabort = tx.onerror = function () { db.close(); reject(tx.error); };
+      };
+    });
+  }
+  function remember(dir) {
+    return memory('readwrite', function (st) { return dir ? st.put(dir, pageKey) : st.delete(pageKey); })
+      .catch(function (err) { console.warn('The folder was not remembered:', err); });
+  }
+  // read it now, so that a click on Save can ask for permission at once
+  var remembered = memory('readonly', function (st) { return st.get(pageKey); })
+    .then(function (dir) { if (dir && !siteFolder) siteFolder = dir; })
+    .catch(function (err) { console.warn('No remembered folder:', err); });
+
   async function writeInto(dir, path, blob) {
     var parts = path.split('/');
     for (var i = 0; i < parts.length - 1; i++) dir = await dir.getDirectoryHandle(parts[i], { create: true });
     var fh = await dir.getFileHandle(parts[parts.length - 1], { create: true });
     var w = await fh.createWritable(); await w.write(blob); await w.close();
+    return fh;
+  }
+  async function indexIn(dir) {
+    try { return await (await dir.getFileHandle('index.html')).getFile(); }
+    catch (err) { if (err.name === 'NotFoundError') return null; throw err; }
   }
   async function saveToFolder(html) {
-    if (!siteFolder) {
-      siteFolder = await window.showDirectoryPicker({ id: 'portfolio-site', mode: 'readwrite' });
-      var hasIndex = true;
-      try { await siteFolder.getFileHandle('index.html'); } catch (e) { hasIndex = false; }
-      if (!hasIndex && !confirm('This folder has no index.html. Is it really your site folder?')) { siteFolder = null; return false; }
+    await remembered;
+    var file = null;
+    if (siteFolder) {
+      if (await siteFolder.requestPermission({ mode: 'readwrite' }) !== 'granted') {
+        say('Not saved: the browser was not allowed to change the folder. Press Save again and choose Allow.', true);
+        return;
+      }
+      file = await indexIn(siteFolder);
+      if (!file) { siteFolder = null; await remember(null); say('The site folder was moved. Press Save again and choose it.', true); return; }
+    } else {
+      var dir = await window.showDirectoryPicker({ id: 'portfolio-site', mode: 'readwrite' });
+      file = await indexIn(dir);
+      if (!file || (await file.text()).indexOf('id="site-editor"') < 0) {
+        say('Not saved: this is not the site folder. Press Save again and choose the folder where this index.html is.', true);
+        return;
+      }
+      siteFolder = dir;
+      await remember(dir);
     }
-    await writeInto(siteFolder, 'index.html', new Blob([html], { type: 'text/html' }));
+    if (file.lastModified > lastSaved &&
+        !confirm('index.html was changed after you opened this tab (by Claude, GitHub or another tab).\n\nOK: save anyway, those changes will be lost.\nCancel: do not save.')) {
+      say('Not saved. Reload the page to see the newer version.', true);
+      return;
+    }
+    // pictures first: if one fails, index.html does not point to a missing file
     var paths = Object.keys(newFiles);
-    for (var i = 0; i < paths.length; i++) await writeInto(siteFolder, paths[i], newFiles[paths[i]]);
-    newFiles = {};
-    alert('Saved into the site folder' + (paths.length ? ', together with ' + paths.length + ' new file(s).' : '.') +
-          '\nNow upload the changes to GitHub.');
-    return true;
+    for (var i = 0; i < paths.length; i++) { await writeInto(siteFolder, paths[i], newFiles[paths[i]]); delete newFiles[paths[i]]; }
+    var fh = await writeInto(siteFolder, 'index.html', new Blob([html], { type: 'text/html' }));
+    lastSaved = (await fh.getFile()).lastModified;
+    say('Saved to index.html' + (paths.length ? ' with ' + paths.length + ' new file(s)' : '') + ', ' + new Date().toLocaleTimeString() + '.');
   }
+
+  // a short message in the panel instead of a pop-up
+  var note = document.createElement('span');
+  note.id = 'ed-note'; note.style.cssText = 'max-width:280px;font-size:12px;display:none';
+  note.setAttribute('role', 'status');
+  panel.appendChild(note);
+  function say(text, bad) { note.textContent = text; note.style.color = bad ? '#b00020' : '#1b6e2e'; note.style.display = 'inline'; }
 
   function saveAsDownload(html) {
     var a = document.createElement('a');
@@ -1747,13 +2013,21 @@
     }
   }
 
+  var saving = false;
   async function save() {
-    var html = buildHtml();
-    if (window.showDirectoryPicker) {
-      try { if (await saveToFolder(html)) return; else return; }
-      catch (err) { if (err && err.name === 'AbortError') return; console.warn('Folder save failed, downloading instead:', err); }
-    }
-    saveAsDownload(html);
+    if (saving) return;
+    saving = true;
+    try {
+      var html = buildHtml();
+      if (window.showDirectoryPicker) await saveToFolder(html);
+      else {
+        saveAsDownload(html);
+        say('This browser cannot write into a folder, so index.html was downloaded. Open the page in Chrome or Edge to save directly.', true);
+      }
+    } catch (err) {
+      if (err && err.name === 'AbortError') say('Not saved: no folder was chosen.', true);
+      else { console.warn(err); say('Not saved: ' + (err && err.message || err), true); }
+    } finally { saving = false; }
   }
 })();
 </script>
