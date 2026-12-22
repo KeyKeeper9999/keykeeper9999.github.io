@@ -11,219 +11,355 @@
 <meta property="og:image" content="https://keykeeper9999.github.io/media/postscript/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&amp;family=JetBrains+Mono:wght@400&amp;display=swap" rel="stylesheet">
 <style>
+  /* Design direction (unslop pass, 20 Dec 2026)
+     World: a game jam desk at night. Quiet warm graphite chrome, one ochre accent.
+     The colour on the page comes from the games themselves: the hero reel and the covers.
+     Signature: the week's theme written as a jam prompt in mono, like "theme: horror". */
+
+  /* ---------- colours ---------- */
   :root {
-    --bg: #1b1e26;
-    --panel: #20232c;
-    --text: #e9e7e2;
-    --grey: #8b8e97;
-    --rule: #e9e7e2;
-    --blank: #2a2e39;
-    --link: #9db0ff;
+    --bg: #161513;        /* page */
+    --deep: #12110f;      /* deepest surface */
+    --card: #1c1a18;      /* cards and panels */
+    --raised: #262421;    /* hover, inputs, empty pictures */
+    --text: #efe9de;      /* primary text */
+    --soft: #aaa398;      /* secondary text */
+    --muted: #8a847a;     /* meta, captions */
+    --line: rgba(239, 233, 222, .08);   /* hairlines */
+    --line-2: rgba(239, 233, 222, .16); /* stronger hairline, hover */
+    --link: #d6a24e;      /* the one accent: ochre */
+    --blank: #262421;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   }
+
   * { box-sizing: border-box; }
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
     font-family: "Archivo", "Arial Narrow", Arial, sans-serif;
-    font-size: 18px;
-    line-height: 1.55;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
   }
   body.modal { overflow: hidden; }
-  a { color: var(--link); text-underline-offset: 3px; }
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+  a { color: var(--link); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--link); outline-offset: 4px; border-radius: 4px; }
   img, video { display: block; max-width: 100%; }
+  ::selection { background: var(--link); color: var(--bg); }
+  code, .mono { font-family: var(--mono); font-size: 13px; font-weight: 400; letter-spacing: 0; }
 
-  .page { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+  .page { max-width: 1280px; margin: 0 auto; padding: 0 32px; }
 
   /* ---------- top ---------- */
   .top {
-    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px 28px;
-    padding: 28px 0;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 32px;
+    height: 64px;
   }
-  .name { font-weight: 700; }
-  .contacts { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 16px; }
-  .intro {
-    max-width: 60ch;
-    margin: 36px 0 88px;
-  }
+  .top .name { font-size: 16px; font-weight: 600; }
+  .contacts { display: flex; flex-wrap: wrap; gap: 4px 24px; font-size: 14px; }
+  .contacts a { color: var(--soft); text-decoration: none; transition: color .16s var(--ease); }
+  .contacts a:hover { color: var(--text); }
 
-  /* ---------- groups ---------- */
-  .group { padding-top: 18px; border-top: 2px solid var(--rule); margin-bottom: 104px; }
-  .group-head { max-width: 62ch; margin: 0 0 40px; }
-  .group-head h2 { margin: 0 0 6px; font-size: 32px; line-height: 1.15; font-weight: 700; }
-  .group-head p { margin: 0; color: var(--grey); }
-
-  /* ---------- cards ---------- */
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 56px 32px;
-    align-items: start;
+  /* ---------- first screen: text left, the games reel right ---------- */
+  .hero {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: center;
+    min-height: min(calc(100vh - 64px), 840px); padding: 48px 0 96px;
+    animation: enter .5s var(--ease) both;
   }
-  .game { position: relative; }
-  .cover { aspect-ratio: 315 / 250; background: var(--blank); overflow: hidden; margin: 0 0 16px; }
+  @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
+  .status { margin: 0 0 24px; color: var(--muted); font-size: 14px; }
+  .hero-name {
+    margin: 0;
+    font-size: clamp(64px, 8.4vw, 128px); line-height: .9; font-weight: 700; font-stretch: 62%;
+    letter-spacing: -0.02em;
+  }
+  .role-line { margin: 20px 0 0; font-size: 24px; line-height: 1.25; font-weight: 500; color: var(--link); }
+  .skills { display: flex; flex-wrap: wrap; margin: 12px 0 0; font-size: 14px; color: var(--soft); }
+  .skills span:not(:last-child)::after { content: "\00B7"; margin: 0 8px; color: var(--muted); }
+  .about { margin: 24px 0 0; max-width: 36rem; font-size: 18px; line-height: 1.6; color: var(--soft); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 32px 0 0; }
+  .btn {
+    display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 10px;
+    font-size: 16px; font-weight: 500; text-decoration: none;
+    transition: background-color .16s var(--ease), border-color .16s var(--ease), transform .12s var(--ease);
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-main { background: var(--text); color: var(--bg); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); }
+  .btn-main:hover { background: #fff; }
+  .btn-alt { background: var(--card); color: var(--text); border: 1px solid var(--line-2); }
+  .btn-alt:hover { background: var(--raised); }
+
+  .reel { position: relative; margin: 0; }
+  .reel-frame {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 16px;
+    background: var(--deep); border: 1px solid var(--line);
+  }
+  .reel-frame video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s var(--ease); }
+  .reel-frame video.out { opacity: 0; }
+  .reel figcaption {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-top: 12px;
+    font-size: 14px; color: var(--muted);
+  }
+  .reel figcaption a { color: var(--text); text-decoration: none; font-weight: 500; }
+  .reel figcaption a:hover { color: var(--link); }
+  .reel.live .reel-static { display: none; }
+  .reel-count { font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- sections ---------- */
+  .group { padding-top: 24px; border-top: 1px solid var(--line-2); margin-bottom: 128px; scroll-margin-top: 24px; }
+  .group-head {
+    display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 24px;
+    margin: 0 0 32px;
+  }
+  .group-head h2 {
+    margin: 0; font-size: clamp(40px, 4.4vw, 56px); line-height: 1; font-weight: 600; font-stretch: 62%;
+    letter-spacing: -0.02em;
+  }
+  .group-head p { margin: 0; color: var(--muted); font-size: 14px; }
+
+  /* ---------- game grid: every card the same size ---------- */
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; align-items: stretch; }
+  .game { position: relative; display: flex; }
+  .card {
+    position: relative; flex: 1; display: flex; flex-direction: column;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    transition: background-color .16s var(--ease), border-color .16s var(--ease);
+  }
+  .card:hover { background: var(--raised); border-color: var(--line-2); }
+  .card > :not(.cover):not(.ed-ui) { margin-left: 24px; margin-right: 24px; }
+  .cover { position: relative; aspect-ratio: 315 / 250; background: var(--blank); overflow: hidden; margin: 0 0 20px; }
   .cover:not(:has(img, video)) { display: none; }
   .cover img, .cover video { width: 100%; height: 100%; object-fit: cover; }
+  .cover video.prev { position: absolute; inset: 0; opacity: 0; transition: opacity .3s var(--ease); }
+  .cover video.prev.on { opacity: 1; }
   .card .title {
-    margin: 0 0 6px;
-    font-size: clamp(40px, 4.4vw, 58px); line-height: 0.95; font-weight: 900; font-stretch: 62%;
-    letter-spacing: -0.01em;
+    margin-top: 0; margin-bottom: 8px;
+    font-size: clamp(32px, 3vw, 44px); line-height: 1; font-weight: 700; font-stretch: 62%;
+    letter-spacing: -0.02em;
   }
-  .theme { margin: 0 0 10px; color: var(--grey); font-size: 16px; }
-  .theme b { color: var(--text); font-weight: 600; }
   .card .title a { color: var(--text); text-decoration: none; }
-  .card .title a::after { content: ""; position: absolute; inset: 0; }
-  .card:hover .title a { text-decoration: underline; text-decoration-color: var(--link); }
-  .pitch { margin: 0 0 6px; }
-  .short { margin: 0; color: var(--grey); font-size: 15px; }
+  .card .title a::after { content: ""; position: absolute; inset: 0; z-index: 3; }
+  .theme { margin: 0 0 16px; color: var(--muted); font-size: 14px; }
+  .theme code { color: var(--link); }
+  .card .theme .short::before { content: "\00B7"; margin: 0 8px; }
+  .card .pitch { margin-top: 0; margin-bottom: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 16px; }
+  .card .role { margin-top: 0; margin-bottom: 20px; color: var(--soft); font-size: 14px; line-height: 1.5; }
+  .card .role b { display: block; margin-bottom: 4px; color: var(--text); font-weight: 500; }
+  .tags { display: flex; flex-wrap: wrap; gap: 4px; list-style: none; padding: 0; margin-top: auto; margin-bottom: 24px; }
+  .tags li {
+    padding: 0 8px; height: 24px; display: inline-flex; align-items: center; border-radius: 6px;
+    background: var(--deep); border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--soft);
+  }
 
-  /* ---------- detail window ---------- */
+  /* the own project is alone in its section: picture left, text right */
+  .grid > .game:only-child { grid-column: 1 / -1; }
+  .grid > .game:only-child .card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-auto-rows: min-content; }
+  .grid > .game:only-child .card > :not(.cover) { grid-column: 2; }
+  .grid > .game:only-child .card > .title { margin-top: 32px; }
+  .grid > .game:only-child .cover { grid-column: 1; grid-row: 1 / span 6; margin: 0; aspect-ratio: 16 / 9; }
+  .grid > .game:only-child .tags { margin-top: 0; }
+
+  /* ---------- game page (opens over the whole screen) ---------- */
   .detail { display: none; }
   .game.open .detail {
     display: block;
     position: fixed; inset: 0; z-index: 50;
     overflow-y: auto;
     background: var(--bg);
+    animation: fade .2s var(--ease);
   }
-  .detail-inner { max-width: 1240px; margin: 0 auto; padding: 24px 28px 96px; }
-  .detail-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+  @keyframes fade { from { opacity: 0; } }
+  .detail-inner { max-width: 1280px; margin: 0 auto; padding: 0 32px 128px; }
+  .detail-top { display: flex; justify-content: flex-end; align-items: center; height: 64px; }
   .close {
-    font: inherit; font-size: 16px; color: var(--link); background: none; border: 0; padding: 4px 0;
-    cursor: pointer; text-decoration: underline; text-underline-offset: 3px;
+    font: inherit; font-size: 14px; font-weight: 500; color: var(--text); cursor: pointer;
+    height: 36px; padding: 0 16px; border-radius: 8px; background: var(--card); border: 1px solid var(--line-2);
+    transition: background-color .16s var(--ease);
   }
+  .close:hover { background: var(--raised); }
   .detail .title {
-    margin: 0 0 10px; padding-top: 18px; border-top: 2px solid var(--rule);
-    font-size: clamp(56px, 11vw, 160px); line-height: 0.95; font-weight: 900; font-stretch: 62%;
-    letter-spacing: -0.01em;
+    margin: 32px 0 12px;
+    font-size: clamp(64px, 10vw, 144px); line-height: .9; font-weight: 700; font-stretch: 62%;
+    letter-spacing: -0.02em;
   }
-  .detail .theme { margin: 0 0 32px; font-size: 18px; }
-  .body {
-    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: start;
-  }
-  .facts {
-    display: grid; grid-template-columns: 7.5em 1fr; gap: 4px 12px;
-    margin: 0 0 22px; font-size: 15px; line-height: 1.45;
-  }
-  .facts dt { color: var(--grey); }
-  .facts dd { margin: 0; }
-  .text { margin: 0 0 22px; max-width: 60ch; }
-  .go { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 16px; }
+  .detail .theme { margin: 0 0 48px; }
+  .body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
+  .facts { display: grid; grid-template-columns: 7em 1fr; margin: 0 0 32px; font-size: 14px; line-height: 1.5; }
+  .facts dt, .facts dd { padding: 8px 0; border-top: 1px solid var(--line); }
+  .facts dt { color: var(--muted); padding-right: 16px; }
+  .facts dd { margin: 0; color: var(--soft); }
+  .text { margin: 0 0 32px; max-width: 36rem; font-size: 18px; line-height: 1.6; }
+  .go { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; font-size: 14px; }
   .go a[href*="itch.io"] {
-    display: inline-block; padding: 12px 26px 13px;
-    background: var(--text); color: var(--bg); text-decoration: none;
-    font-size: 24px; line-height: 1; font-weight: 800; font-stretch: 72%;
+    display: inline-flex; align-items: center; height: 48px; padding: 0 20px; border-radius: 10px;
+    background: var(--text); color: var(--bg); text-decoration: none; font-size: 16px; font-weight: 500;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5);
+    transition: background-color .16s var(--ease), transform .12s var(--ease);
   }
-  .go a[href*="itch.io"]:hover { background: var(--link); }
-  .go { align-items: center; margin-top: 8px; }
+  .go a[href*="itch.io"]:hover { background: #fff; }
+  .go a[href*="itch.io"]:active { transform: scale(.98); }
 
-  .clip { position: relative; aspect-ratio: 16 / 9; background: var(--blank); overflow: hidden; }
+  .clip { position: relative; aspect-ratio: 16 / 9; background: var(--deep); overflow: hidden; border-radius: 16px; border: 1px solid var(--line); }
   .clip:not(:has(img, video))::before {
-    content: "Gameplay clip"; position: absolute; left: 16px; bottom: 12px; font-size: 14px; color: var(--grey);
+    content: "Gameplay clip"; position: absolute; left: 16px; bottom: 12px; font-size: 14px; color: var(--muted);
   }
   .clip img, .clip video { width: 100%; height: 100%; object-fit: cover; }
 
-  .detail h4 { margin: 64px 0 16px; font-size: 24px; font-weight: 700; }
-  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+  .glance { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 64px; }
+  .glance section { padding: 24px 24px 8px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+  .detail .glance h4 { margin: 0 0 16px; padding: 0; border: 0; font-size: 18px; line-height: 1.3; font-weight: 600; font-stretch: 100%; letter-spacing: 0; }
+  .glance ul { margin: 0; padding: 0; list-style: none; }
+  .glance li { position: relative; margin: 0 0 16px; padding-left: 20px; max-width: 60ch; color: var(--soft); }
+  .glance li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 2px; background: var(--muted); }
+
+  .detail h4 {
+    margin: 96px 0 24px; padding-top: 24px; border-top: 1px solid var(--line-2);
+    font-size: 40px; line-height: 1; font-weight: 600; font-stretch: 62%; letter-spacing: -0.02em;
+  }
+  .shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
   .shots:not(:has(figure)) { display: none; }
   .shots:not(:has(figure)) + .ed-add { margin-top: 0; }
-  .shots figure { margin: 0; background: var(--blank); }
-  .shots img { width: 100%; height: auto; cursor: zoom-in; }
+  .shots figure { margin: 0; background: var(--blank); border-radius: 8px; overflow: hidden; }
+  .shots img { width: 100%; height: auto; cursor: zoom-in; transition: opacity .16s var(--ease); }
+  .shots img:hover { opacity: .85; }
   .detail h4:has(+ .shots:not(:has(figure))) { display: none; }
 
   .journal { position: relative; }
-  .journal-view {
-    height: 72vh; overflow: auto; background: #fff; cursor: zoom-in;
-    border: 1px solid var(--blank);
-  }
+  .journal-view { height: 72vh; overflow: auto; background: #fff; cursor: zoom-in; border-radius: 8px; }
   .journal-view.zoomed { cursor: grab; }
   .journal-view.zoomed.dragging { cursor: grabbing; }
   .journal-view img { width: 100%; height: auto; max-width: none; }
   .journal-view.zoomed img { width: auto; }
-  .journal-note { margin: 10px 0 0; font-size: 15px; color: var(--grey); }
+  .journal-note { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
   .journal:not(:has(img)) { display: none; }
   .detail h4:has(+ .journal:not(:has(img))) { display: none; }
 
-
-  /* ---------- journal ---------- */
-  .jlog-note { margin: 0 0 32px; color: var(--grey); font-size: 15px; }
+  /* ---------- dev journal ---------- */
+  .jlog-note { margin: 0 0 32px; color: var(--muted); font-size: 14px; }
+  .jlog-note:has(> br:only-child) { display: none; }
+  .jtoc { display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 32px; }
+  .jtoc a {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 12px; border-radius: 8px;
+    background: var(--card); border: 1px solid var(--line); font-size: 14px; color: var(--soft); text-decoration: none;
+    transition: background-color .16s var(--ease), color .16s var(--ease);
+  }
+  .jtoc a:hover { background: var(--raised); color: var(--text); }
   .jsec {
     display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 32px; align-items: start;
-    padding: 28px 0; border-top: 1px solid #343844;
+    padding: 32px 0; border-top: 1px solid var(--line); scroll-margin-top: 24px;
   }
-  .jsec:not(:has(.jimgs)) { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
-  .jtext h5 { margin: 0 0 12px; font-size: 22px; line-height: 1.2; font-weight: 700; }
-  .jtext p { margin: 0 0 14px; max-width: 62ch; }
+  .jtext h5 { margin: 0 0 12px; font-size: 20px; line-height: 1.3; font-weight: 600; }
+  .jtext p { margin: 0 0 16px; max-width: 62ch; color: var(--soft); }
   .jimgs { columns: 2 140px; column-gap: 8px; }
   .jimgs:has(> figure:only-child) { columns: 1; }
   .jimgs figure { margin: 0 0 8px; break-inside: avoid; }
-  .jimgs img { display: block; width: auto; max-width: 100%; height: auto; max-height: 480px; cursor: zoom-in; }
-  .jinsp h5 { margin: 0 0 14px; font-size: 22px; line-height: 1.2; font-weight: 700; }
-  .jgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px 20px; }
-  .jgroup h6 { margin: 0 0 8px; font-size: 14px; line-height: 1.2; font-weight: 700; }
-  .jinsp .jimgs { columns: auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px; }
+  .jimgs img { display: block; width: auto; max-width: 100%; height: auto; max-height: 480px; cursor: zoom-in; border-radius: 4px; }
+  .jinsp h5 { margin: 0 0 16px; font-size: 20px; line-height: 1.3; font-weight: 600; }
+  .jgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px; }
+  .jgroup h6 { margin: 0 0 8px; font-size: 14px; line-height: 1.3; font-weight: 500; color: var(--soft); }
+  .jinsp .jimgs { columns: auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px; }
   .jinsp .jimgs figure { margin: 0; }
   .jinsp .jimgs img { height: auto; max-width: 100%; max-height: none; }
-  .jinsp figcaption { margin: 3px 0 0; font-size: 13px; color: var(--grey); }
+  .jinsp figcaption { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
 
-  /* ---------- screenshot viewer ---------- */
+  /* ---------- picture viewer ---------- */
   #lightbox {
-    position: fixed; inset: 0; z-index: 80; background: rgba(10, 11, 14, 0.94);
+    position: fixed; inset: 0; z-index: 80; background: rgba(18, 17, 15, .96);
     display: none; padding: 24px; cursor: zoom-out;
     overflow-y: auto; overscroll-behavior: contain;
   }
-  #lightbox.show { display: grid; }
+  #lightbox.show { display: grid; animation: fade .2s var(--ease); }
   /* full width of the screen; if the picture is taller than the screen, scroll down */
   #lightbox img { max-width: 100%; height: auto; margin: auto; }
 
   /* ---------- drawings ---------- */
   /* rows of equal height: each drawing grows by its width/height ratio (--r) */
   .gallery { display: flex; flex-wrap: wrap; gap: 16px; }
-  .gallery figure { --r: 0.8; flex: var(--r) 1 calc(var(--r) * 150px); aspect-ratio: var(--r); margin: 0; background: var(--blank); position: relative; }
-  .gallery img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; }
-  .more { margin: 12px 0 0; font-size: 16px; }
+  .gallery figure { --r: 0.8; flex: var(--r) 1 calc(var(--r) * 150px); aspect-ratio: var(--r); margin: 0; background: var(--blank); position: relative; overflow: hidden; border-radius: 8px; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; transition: opacity .16s var(--ease); }
+  .gallery img:hover { opacity: .85; }
+  .more { margin: 12px 0 0; font-size: 14px; }
 
   .end {
-    border-top: 2px solid var(--rule); padding: 24px 0 56px;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 16px;
+    border-top: 1px solid var(--line-2); padding: 24px 0 64px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--muted);
   }
 
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: 1fr; gap: 48px; min-height: 0; max-height: none; padding: 48px 0 96px; }
+  }
+  @media (max-width: 1000px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 860px) {
-    .intro { margin: 28px 0 64px; }
-    .group { margin-bottom: 72px; }
+    .group { margin-bottom: 96px; }
     .body { grid-template-columns: 1fr; gap: 24px; }
     .clip { order: -1; }
-    .grid { grid-template-columns: 1fr; gap: 48px; }
-    .jsec, .jsec:not(:has(.jimgs)) { grid-template-columns: 1fr; gap: 16px; }
+    .glance { grid-template-columns: 1fr; }
+    .jsec { grid-template-columns: 1fr; gap: 16px; }
     .gallery figure { flex-basis: calc(var(--r) * 120px); }
+    .grid > .game:only-child .card { display: flex; }
+    .grid > .game:only-child .cover { margin: 0 0 20px; }
+    .grid > .game:only-child .card > .title { margin-top: 0; }
+    .grid > .game:only-child .tags { margin-top: auto; }
   }
-  @media (prefers-reduced-motion: reduce) { video { animation: none; } }
+  @media (max-width: 600px) {
+    .page, .detail-inner { padding-left: 20px; padding-right: 20px; }
+    .hero { padding: 32px 0 64px; gap: 40px; }
+    .hero-name { font-size: 72px; }
+    .role-line { font-size: 20px; }
+    .about { font-size: 16px; }
+    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .detail .title { font-size: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <div class="page">
 
-  <div class="top">
-    <div class="name">Bogdan Margolin</div>
+  <header class="top">
+    <span class="name">Bogdan Margolin</span>
     <nav class="contacts" aria-label="Contacts">
-      <a href="cv.pdf">CV</a>
+      <!-- <a href="cv.pdf">CV</a>  put back when cv.pdf is in the folder -->
       <a href="mailto:bogdan.margolin28@gmail.com">Email</a>
-      <a href="https://key-keeper999.itch.io">itch.io</a>
+      <a href="https://key-keeper999.itch.io">Itch.io</a>
       <a href="https://github.com/KeyKeeper9999">GitHub</a>
       <a href="https://www.artstation.com/key_keeper">ArtStation</a>
     </nav>
-  </div>
+  </header>
 
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <p class="status">Looking for an internship from spring 2027</p>
+      <h1 class="hero-name">Bogdan Margolin</h1>
+      <p class="role-line">Game designer: systems and gameplay</p>
+      <p class="skills"><span>Gameplay systems</span><span>Unity and C#</span><span>3D characters and animation</span><span>Level design</span></p>
+      <p class="about">BA Game Design student at UE Berlin. I make small games fast, test them on people and change what doesn't work.</p>
+      <div class="actions">
+        <a class="btn btn-main" href="#gaw-section">See the games</a>
+        <a class="btn btn-alt" href="mailto:bogdan.margolin28@gmail.com">Email me</a>
+      </div>
+    </div>
+    <figure class="reel">
+      <div class="reel-frame"><video src="media/postscript/clip.mp4" poster="media/postscript/cover.jpg" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Gameplay from Postscript"></video></div>
+      <figcaption class="reel-static"><a href="#postscript">Postscript</a><code>theme: horror</code></figcaption>
+    </figure>
+  </section>
 
   <main>
 
     <!-- ===================== GAME A WEEK ===================== -->
-    <section class="group" aria-labelledby="gaw">
+    <section class="group" id="gaw-section" aria-labelledby="gaw">
       <div class="group-head">
         <h2 id="gaw">Game a Week</h2>
-        <p>Most of these were made in one week.</p>
+        <p>Most of these were made in one week</p>
       </div>
       <div class="grid">
 
@@ -232,15 +368,16 @@
           <div class="card">
             <div class="cover"><img src="media/postscript/cover.jpg" alt="Postscript cover" loading="lazy"></div>
             <h3 class="title"><a class="open" href="#postscript">Postscript</a></h3>
-            <p class="theme">Theme: <b>horror</b></p>
+            <p class="theme"><code>theme: horror</code><span class="short">Team of 3, 2 weeks</span></p>
             <p class="pitch">You deliver letters in an apartment block at night.</p>
-            <p class="short">Team of 3, 2 weeks</p>
+            <p class="role"><b>My part</b> concept, characters, animation, core systems</p>
+            <ul class="tags"><li>Unity</li><li>Yarn Spinner</li><li>Blender</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Postscript">
             <div class="detail-inner">
               <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
               <h3 class="title">Postscript</h3>
-              <p class="theme">Theme: <b>horror</b></p>
+              <p class="theme"><code>theme: horror</code></p>
               <div class="body">
                 <div>
                   <dl class="facts">
@@ -249,14 +386,16 @@
                     <dt>Tools</dt><dd>Unity, Yarn Spinner, Blender</dd>
                     <dt>My part</dt><dd>Concept, my characters (Mr. Nobody, Greed, The Flower, Sixth Sense, the Trader, residents), character models and animation, core systems</dd>
                   </dl>
-                  <p class="text">
-                    A horror game without monsters or jump scares. You are a postman delivering letters in an apartment block, and the tenants get stranger the higher you go. You only see the top letter in your stack, so you can't just try every door. When you deliver a letter, that tenant disappears. Most scenes are slow and quiet on purpose, so the player fills in the rest.
-                  </p>
+                  <p class="text">A horror game without monsters or jump scares. You are a postman delivering letters in an apartment block at night, and the tenants get stranger the higher you go. When you deliver a letter, that tenant disappears.</p>
                   <div class="go">
                     <a href="https://key-keeper999.itch.io/postscript">Play on itch.io</a>
                   </div>
                 </div>
                 <div class="clip"><video src="media/postscript/clip.mp4" poster="media/postscript/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Came up with the concept: quiet, existential horror where the job itself ends people's stories.</li><li>Wrote and designed my characters: Mr. Nobody, Greed, The Flower, Sixth Sense, the Trader and the residents.</li><li>Modeled, rigged and animated the characters in Blender, including a full hand rig and a face made of shapes for the Trader.</li><li>Built the core systems: dialogues in Yarn Spinner and one permanent scene with every floor loaded on top.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>You only see the top letter in your stack, so you can't just try every door.</li><li>The elevator cab never moves. While its doors are closed, the old floor unloads and the new one loads.</li><li>All game state lives in dialogue variables, so there is no separate game manager.</li><li>Scenes are slow and quiet on purpose, so the player fills the gaps with imagination.</li></ul></section>
               </div>
               <h4>Screenshots</h4>
               <div class="shots">
@@ -272,10 +411,10 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Idea</h5>
-                    <p>The theme was horror. I didn't want classic horror with screamers and monsters chasing you. I wanted something closer to SCP stories, but not a scary object in a box: existential horror, the feeling of emptiness and that something is coming and you can't stop it.</p>
-                    <p>At first I only had examples of the feeling, not a game: Last Thursdayism, a donut that changes reality, a world where everyone is already dead. I rejected a lot of pitches with puzzles and anomaly spotting; they felt too grounded and mechanical.</p>
-                    <p>I also love the feeling from Voices of the Void, driving through a dark forest and seeing nothing beyond your headlights. You know perfectly well nothing in the game can jump out at you, and it's still so uncomfortable you just want to wait until morning. As it turns out, getting that feeling is much harder than turning off the lights.</p>
-                    <p>In the end it became a walk through strange places with a little gameplay, where the main things are atmosphere, story and characters. This time I focused on the narrative, character modeling and animation, and kept the code to the core systems.</p>
+                    <p>The theme was horror. I didn't want a classic horror with screamers and monsters running after you. I wanted something closer to SCP stories, but not a scary object in a box. More like existential horror: the feeling of emptiness and that something is coming and you can't stop it.</p>
+                    <p>At first I only had examples of the feeling, not a game. Last Thursdayism, a donut that changes reality, a world where everyone is already dead, a purple raspberry on sticky tape... I rejected a lot of pitches with puzzles and anomaly spotting, they felt too grounded and mechanical.</p>
+                    <p>I also enjoyed the feeling I got from games like Voices of the Void. There are many moments where you have to drive through a dark forest, traveling from one tower to another, unable to see a thing beyond the reach of your headlights. Even though you know perfectly well that there's nothing in the entire game that could jump out at you or cause you any harm, it still feels incredibly uncomfortable and frightening to move around—to the point where you just want to wait until morning. And as it turns out, achieving that kind of feeling is a lot more complicated than simply turning off the lights.</p>
+                    <p>In the end I decided it will be mostly a walking sim through strange places with a little bit of gameplay, and the main thing will be atmosphere, story and characters. This time, I decided to focus more on the narrative, character modeling, and animation. As a result, I spent very little time on the code—implementing only the core systems.</p>
                   </div>
                   <div class="jinsp">
                     <h5>Inspiration</h5>
@@ -309,17 +448,18 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>What I took from Skinamarink</h5>
-                    <p>In most horror films the moral is basically "don't go into creepy basements". It's far scarier when you never had a chance to escape, when something comes for you on its own. Skinamarink explains nothing and holds long static shots of trivial things, which gives you time to fill the gaps with your imagination, and our brains tend to imagine the worst.</p>
-                    <p>It also leaves a sense of guilt. That's harder in a game: you don't pity yourself much when you're safe at your computer. So: a character, maybe a flower, that dies because of the player. Even better if it asks for water and dies before you bring it. And no jump scares at all, because in the moment they bring relief rather than fear. The other key thing is to take our own reality and slowly start changing it.</p>
+                    <h5>Skinamarink</h5>
+                    <p>In most horror movies, the protagonists end up in some creepy basement for one reason or another, only to be killed by some terrifying monster. The moral, I suppose, is: don't go into creepy basements. It's far scarier when there was never any chance of survival or escape—when something comes for you on its own. Another key element is the pervasive sense of the unsaid; the film explains absolutely nothing. Crucially, it features long, static shots of seemingly trivial things, which gives you time to reflect and fill in the missing details with your own imagination—and our brains have a natural tendency to conjure up the worst possible scenarios.</p>
+                    <p>According to a review I saw, the film also evokes a sense of guilt. In a game, this dynamic is harder to replicate because the player identifies with the character; strangely enough, you don't tend to feel as much pity for yourself—especially when you're sitting safely at your computer. With that in mind, I have an idea: a character—perhaps a flower—that dies because of the player's actions. It would be even more effective if it asked the player to bring it some water, only to perish before the player could actually do so. Also, the game should be entirely free of jump scares; in the moment, they tend to provide relief rather than genuine fear. It's also important—as others have already pointed out—to take our own reality and begin to alter it.</p>
                   </div>
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Story</h5>
-                    <p>You're a postman. It's night, a post-Soviet panel block, and you have a stack of letters for the tenants. You ride the elevator from floor to floor and knock on doors. The first tenants are normal people, but the higher you go, the stranger they get.</p>
-                    <p>One rule: delivery = ending. When the letter reaches someone, their story ends and they disappear. The player doesn't know whether they died, left or vanished without a trace. The player doesn't want anything bad; the job itself does it. That's where the name comes from: a postscript is what you write after the end.</p>
-                    <p>Each of us came up with our own characters, built on themes or fears that matter to us, and we mapped out the whole walkthrough in Miro. We also built lore that supports two readings. In one, the world has already ended and strange beings live in it, which is why the postman isn't surprised by anything; Mr. Nobody mentions that all roads used to lead to Rome, but don't anymore. In the other, the player is a reaper delivering letters from Death, and the building is a nexus of doors between beings, where you see what they are inside. Then the ending where a letter arrives for the player himself carries much more weight.</p>
+                    <h5>Story prototype</h5>
+                    <p>So you are a postman. It is night, a post-soviet panel building, and you have a stack of letters for the tenants. You ride the elevator from floor to floor and knock on doors. The first tenants are normal people. But the higher you go, the stranger they become.</p>
+                    <p>The one important rule: delivery = ending. When the letter reaches the person, his story ends and he disappears. The player does not know whether the character has died, simply left, or vanished without a trace. The player doesn't want anything bad, the job itself does it. The name of the game comes from this: a postscript is what you write after the end.</p>
+                    <p>So we decided that each person in the group would come up with their own characters, incorporating themes or fears that are significant to us—or that we simply found interesting to explore. We defined the specific characters and spent a couple of hours mapping out the entire game walkthrough in Miro.</p>
+                    <p>We also decided to build a lore-based foundation for this world. Ultimately, there are two main concepts that a player might deduce. The first is that the world has already been destroyed. It is a post-apocalyptic setting now inhabited by unusual entities—which explains why the protagonist shows no particular surprise at the strange things surrounding them. Mr. Nobody mentions that all roads used to lead to Rome, though they no longer do. The second concept is that the player is a reaper. They travel to those whose time has come, delivering letters from Death itself. In this view, the building is not a physical location, but rather a space—a nexus of doors—through which the player moves between different beings. Upon arriving at each destination, the player perceives the true essence of these individuals—revealing what they look like on the inside or what they are feeling. In that case, the ending where a letter arrives for the player themselves carries more weight.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j14.jpg" alt="Postscript, story" loading="lazy"></figure>
@@ -328,9 +468,9 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Mr. Nobody</h5>
-                    <p>The first character that came to mind, and the most SCP-like: an all-powerful entity with unknown motives that may have already reshaped this world without anyone noticing. He sits on a chair in Nowhere, bound by chains of his own making.</p>
-                    <p>He's built on two dilemmas about free will: the omnipotence paradox (can a god create a stone so heavy he can't lift it?) and Buridan's donkey, which starves between two identical piles of hay because it can't choose. For him no action has meaning, and every action cuts off everything else he could have done, even though time itself is under his control. He never talks about his own power, only about the dilemmas in the abstract, but the player can tell he means himself.</p>
-                    <p>He was the most interesting character to me, and I wish his dialogues had a bit more depth, but I worked on him last and ran short on time.</p>
+                    <p>Mr. Nobody was the first character who came to mind based on the game's concept. He aligns most closely with the spirit of the SCP universe: a mysterious, all-powerful entity with unknown motives and thoughts—one who may have already reshaped this world without us even realizing it. Mr. Nobody sits on a chair in "Nowhere," bound by chains of his own creation.</p>
+                    <p>I decided to weave two dilemmas into his character, both of which touch upon the concept of free will: The omnipotence paradox—can a god create a stone so heavy that even he cannot lift it? And Buridan's donkey, equally hungry for two identical piles of hay, that starves to death because it cannot choose between them. For him, no subsequent action holds any meaning; at the same time, each such action cuts off everything else he might have done instead—even though time itself is subject to his control. Nobody himself never speaks directly about his own omnipotence. He discusses these dilemmas in an abstract way, as if they have nothing to do with him—yet the player can discern that he is, in fact, talking about himself.</p>
+                    <p>This character was the most interesting to me, and I feel the dialogues involving him could have had a bit more depth. Unfortunately, I worked on him last, and I ran a little short on time to really delve deeper while still maintaining the right pace.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j23.jpg" alt="Postscript, mr. nobody" loading="lazy"></figure>
@@ -339,8 +479,8 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>The Flower</h5>
-                    <p>The Being has no fixed form. Nobody has ever seen it, so in a sense it doesn't exist. The moment the player looks at it, it becomes a flower that is about to wither. It asks for water, a desperate wish to feel something once in its short life, but the player doesn't make it back in time, and the flower dies, leaving the same kind of guilt as Skinamarink. Behind it are the observer effect and the many-worlds idea: in another reality it could have been a mushroom, a pillar or a human.</p>
+                    <h5>The Being / The Flower</h5>
+                    <p>The Being is a being with no fixed form. This entity is something in the universe that no observer has ever witnessed. It essentially does not exist and lacks any definite shape. Yet, the moment the player lays eyes on it, it reveals itself to be nothing more than a flower—a flower that, as it happens, is about to wither. It asks the player to bring it some water—a desperate plea to experience something, just once, in its brief existence—but the player fails to return in time, and the flower dies. The player might be left with a sense of guilt, not unlike the feeling evoked in Skinamarink. I've woven together several concepts here: the "observer effect" from quantum mechanics (as it's often interpreted in popular science) and the "many-worlds interpretation"—the idea that with every choice, our world branches into every possible variation. In one such reality, this entity might manifest as a mushroom, a pillar, a human, or even a multidimensional being.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j24.jpg" alt="Postscript, the flower" loading="lazy"></figure>
@@ -349,8 +489,8 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Sixth Sense</h5>
-                    <p>A being with a sense we don't have. What we perceive is only a projection our brain builds from our senses; if we could see radio waves, walls would be transparent and society would look completely different. It also touches on solipsism, and on how a person blind from birth doesn't see black, but nothing at all.</p>
-                    <p>I made it as unlike anything familiar as possible: a strange, oddly cute, toy-like form with a hollow opening in it, in a black-and-white world, on an island in the void instead of an apartment. Since in the real world nothing is ever perfectly black or white, the colors alone feel wrong. Realizing we can't experience its sense, "Vexing", it pities us and says it could never live without it.</p>
+                    <p>Consider a being that possesses a sensory perception we lack. This points to the fact that the universe we perceive is merely a projection created by our brain, based on the signals it receives from our sensory organs. How radically different would our perception be if we could see radio waves? Concrete walls would appear transparent to us, and society would likely be structured in an entirely different way. This also touches, to some extent, upon the theory of solipsism. Consider another example: we cannot imagine how a person who has been blind from birth perceives the world. They do not see a "black screen" before their eyes; rather, they experience something akin to what a stone experiences—that is, nothing at all.</p>
+                    <p>Ultimately, I tried to make this unusual being as unlike anything else as possible. The environment is black and white; instead of an apartment, there is an island in a void. I settled on a strange, yet oddly cute, form. What could pass for a creature without actually being one? A toy. So, I designed it to look more like a toy than a living, breathing organism. It has a hollow opening instead of an eye. The colors were chosen to feel truly alien; in the real world, nothing is ever perfectly black or white. Realizing that we are incapable of experiencing "Vexing," the being pities us, remarking that it could never live without that sensation.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j29.jpg" alt="Postscript, sixth sense" loading="lazy"></figure>
@@ -360,10 +500,10 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Greed</h5>
-                    <p>The hardest one to write. The idea came from a song that flips the meaning of the seven deadly sins: Greed isn't hoarding, it's knowing how to buy and sell. He's built on the sorites paradox (one more coin never makes you rich, so "enough" never comes) and on the belief that some things can't be bought, which he disagrees with.</p>
-                    <p>My first version read like a cheap allegory of society, so I made his problem personal: he can't accept anything for free. When the postman brings his letter, he pays a coin for it and puts it on his pile of gifts, each with a receipt attached. He mocks the postman for selling his nights for a few coins, and doesn't see that they both sell time, he just pays more.</p>
-                    <p>I added an extra ending: when he offers to buy every letter in the bag, you can sarcastically answer "A hundred million. Each." He simply agrees, the bag goes on his pile, and the game ends with every tenant still waiting for a letter that has already been paid for.</p>
-                    <p>For the model I scrapped my first cloth simulation and sculpted the mantle with Blender's new cloth brushes, with fur on top and shape keys for its movement. The crown of floating coins catches the light really nicely.</p>
+                    <p>This was the hardest character to write. The idea came from a song I was listening to at the time, where the author reinterpreted the seven deadly sins by flipping their meaning. Greed in it wasn't about hoarding, but about knowing how to buy and sell. So I built him on two ideas. The first is the sorites paradox: one more coin never makes you rich, so "enough" never comes. The second is the belief that some things can't be bought, like friendship or a gift. Greed is the one who disagrees with that.</p>
+                    <p>At first he still read as a cheap allegory of society. So I made his problem personal instead. He can't be given anything. When the postman brings him a letter, he refuses to take it for free, pays a coin for it and puts it on a pile of gifts, each with a receipt attached. He is also proud and mocks the postman for selling his nights for a few coins. He simply doesn't see a difference between himself and the postman. Both of them buy and sell time, he just pays more.</p>
+                    <p>I also added an extra ending. When he offers to buy all the letters in the bag, the player can sarcastically answer "A hundred million. Each." He simply agrees, the bag goes onto his pile, and the game ends with every tenant still waiting for a letter that has already been paid for.</p>
+                    <p>I wasn't happy with my first attempt. So, I scrapped everything except for the eye and started over, this time deciding to sculpt the fabric. It turned out that Blender had recently added new brushes capable of simulating cloth and other materials. Using these, I was able to sculpt a realistic mantle. I then added the fur on top. For the mantle's animation, I used shape keys. I went through several iterations for the crown before settling on a design featuring floating, rotating pieces—coins and golden elements that drift up and down. Plus, it interacts with the light in a really cool way!</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j30.jpg" alt="Postscript, greed" loading="lazy"></figure>
@@ -374,9 +514,10 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>The Trader</h5>
-                    <p>Another SCP-like entity: it moves strangely, seems to help the player and knows this world is a game. Saving goes through him. He lives in a booth behind the back wall of the elevator, and you call him with a reception bell mounted on the wall. More absurd = better.</p>
-                    <p>His head is made of simple geometric shapes, and the shapes and eyes move with shape keys. Showing emotions on a face like that was a fun challenge, and they read surprisingly well.</p>
+                    <h5>Trader</h5>
+                    <p>This is another entity that leans closer to the SCP theme. It's a mysterious creature—capable of unknown feats—that behaves and moves in strange ways, yet seems to assist the player. Furthermore, it appears to be aware that this world is a game, effectively breaking the fourth wall. I didn't imbue it with any profound meanings; I decided to focus specifically on the people who live in this place.</p>
+                    <p>Saving is done through the Trader. He lives in a booth behind the back wall of the elevator, and you call him with a reception bell that is mounted vertically on the wall. More absurd = better :)</p>
+                    <p>I designed an unusual head for the Trader to give him the appearance of an otherworldly, yet structured, being; consequently, his head is composed of basic geometric shapes. These shapes are manipulated using shape keys. It was an interesting challenge to convey emotions on the face of such a creature; surprisingly, it actually works, and the expressions are quite readable.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j36.jpg" alt="Postscript, the trader" loading="lazy"></figure>
@@ -387,7 +528,8 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Other residents</h5>
-                    <p>The first tenants are ordinary people saying slightly odd things. Then someone sitting on the ceiling, then a person standing with his back to you, hinting at who the postman really is. They don't carry deep meanings; they're about the people who live in this place. For their faces I used real studio photos, heavily pixelated.</p>
+                    <p>At the start of the game, I decided to feature ordinary people and gradually introduce elements of strangeness. It begins with everyday folks, who then start saying slightly odd things; next, you encounter someone sitting on the ceiling, followed by a person turned with their back to you—hinting at the true nature of our mailman.</p>
+                    <p>For the ordinary people, I simply applied various clothing and skin textures onto their bodies, while for their faces, I used actual studio photographs that I heavily pixelated.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j35.jpg" alt="Postscript, other residents" loading="lazy"></figure>
@@ -397,9 +539,9 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Art</h5>
-                    <p>The style is close to horror games like Voices of the Void. I built the environment from simple shapes and colors and spent my time on characters and animation instead.</p>
-                    <p>My old human model became the base for most humanoids, with a full rig including fingers. Clothing was new to me: I duplicated the body's polygons and shaped them into clothes, but kept the body underneath and spent ages weighting geometry nobody would ever see, before realizing I could have just deleted it :(</p>
-                    <p>I also made quest items: the bag, the letters and a "Minute" you could buy from the Trader. The Minute never made it into the game, but I finally got to play with Geometry Nodes.</p>
+                    <p>For the sake of convenience and to help establish a horror atmosphere, a style similar to that of many other horror games such as Voices of the Void or Kletka was chosen. I created the environment using general shapes and colors, without getting bogged down in details, as I wanted to focus on the animation and characters.</p>
+                    <p>I already had a human model I'd made a while back, so I used it as a base for most of the humanoid characters. I also decided to create a full rig for the model—including the fingers—to make it easier to animate the characters later on. I hadn't really done clothing before, so it was quite a struggle. I simply duplicated the body's polygons and fashioned them into clothing. For some reason, I chose to keep the clothing as a separate object while leaving the actual body underneath—even the parts the player would never see. This led to a long, tedious process of carefully assigning weights to the geometry hidden beneath the clothes. It wasn't until I finished that I realized I could have just deleted the underlying body parts and merged the sleeves directly with the character's hands. :(</p>
+                    <p>I also created items for quests, such as a bag and some letters. There was an idea that you could purchase a "Minute" from a merchant. I got particularly carried away with "Minute" (though it never actually made it into the game :&lt; ). Finally, I got to really play around with Geometry Nodes and shape keys to full potential.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j05.jpg" alt="Postscript, art" loading="lazy"></figure>
@@ -412,12 +554,12 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>How it's built</h5>
-                    <p>Dialogues use Yarn Spinner, with custom variables and calls into code. There's one permanent scene with the player, cameras, UI, dialogue and the elevator cab; every floor and apartment is a separate scene loaded on top.</p>
-                    <p>The trick is the elevator: the cab never moves. While its doors are closed, the old floor unloads and the new one loads underneath. The elevator panel is itself a dialogue, so locking a floor is a single condition, and when a meeting with Mr. Nobody is due, any button takes you to the void.</p>
-                    <p>There's no game manager: all game state lives in dialogue variables, so a new item or quest is one line, no code. A small component shows and hides things based on those variables, like residents after delivery or the dead flower. The whole game is one long chain, which made testing painful, so my debug console has a goto cheat: "goto Flower" sets everything as if you'd played up to that character and puts you at their door.</p>
-                    <p>The inventory is a postman's bag, a bit like in The Forest: on Tab the camera looks down and the bag opens. Letters are a stack, and you only see the top one; the next appears after delivery, so players can't knock on every door with every letter. A real postman's bag is too narrow, so this one is shaped to show everything.</p>
-                    <p>The interface and audio got the least time: a pixel font, simple outlines, an "E" prompt, ambient noise, real elevator recordings and, most importantly, a desk bell for the Trader.</p>
+                    <h5>Prototype and Core Mechanics</h5>
+                    <p>For the dialogue system this time, I decided to use Yarn Spinner. I particularly liked its system for custom variables and the ability to make calls to the code. There is one permanent scene Core with the player, cameras, UI, dialogue system and the elevator cab. Every floor is a separate scene, and every apartment is also a separate scene.</p>
+                    <p>The elevator is the main trick here: the cab never moves. When the doors close, the old floor unloads and the new one loads under it, then the doors open. The player doesn't notice anything. The elevator panel is a Yarn dialogue with buttons, so locking floors is just an if in the dialogue file. When a meeting with Mr. Nobody is due, any button sends you to the void.</p>
+                    <p>For quests I didn't make any game manager. All game state lives in Yarn variables because I use them more in dialogues. A new item or quest is just one line in State.yarn, without code. To show and hide things in scenes I made a small StateObject component. With this one script I hide residents after delivery, show the dead flower. Because the whole game is a long chain, testing was painful. So I added a goto cheat to my debug console: goto Flower sets all variables and items as if you played honestly until that character, rides the elevator and puts you in front of the door.</p>
+                    <p>Inventory is a postman bag, a bit like in The Forest. On Tab, the player stops, the camera looks down at the bag and it opens. Letters are a stack and you can see only the top envelope with the address. The next one appears only after delivery. I did it this way so players can't just knock on every door with every letter. I think usual postman bags are too narrow to show everything, so the bag has a shape where everything is visible.</p>
+                    <p>I didn't have much time for the UI. So, I just picked a stylish pixel font, created some simple outlines for the buttons, and added a circle with an "E" key prompt for interactions. For the background, I used some standard ambient noise for large, empty spaces. I also incorporated real-life recordings of an elevator and its buttons, blending a few different sounds together. And, most importantly—the sound of a desk bell for the merchant))</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/postscript/j45.jpg" alt="Postscript, how it's built" loading="lazy"></figure>
@@ -438,15 +580,16 @@
           <div class="card">
             <div class="cover"><img src="media/snackrifice/cover.jpg" alt="Snackrifice cover" loading="lazy"></div>
             <h3 class="title"><a class="open" href="#snackrifice">Snackrifice</a></h3>
-            <p class="theme">Theme: <b>eat or die</b></p>
+            <p class="theme"><code>theme: eat or die</code><span class="short">Team of 3, 1 week</span></p>
             <p class="pitch">You lead a group of small creatures and collect food for a giant moth.</p>
-            <p class="short">Team of 3, 1 week</p>
+            <p class="role"><b>My part</b> gameplay systems and code, animation</p>
+            <ul class="tags"><li>Unity</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Snackrifice">
             <div class="detail-inner">
               <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
               <h3 class="title">Snackrifice</h3>
-              <p class="theme">Theme: <b>eat or die</b></p>
+              <p class="theme"><code>theme: eat or die</code></p>
               <div class="body">
                 <div>
                   <dl class="facts">
@@ -455,14 +598,16 @@
                     <dt>Tools</dt><dd>Unity</dd>
                     <dt>My part</dt><dd>Gameplay systems and code, animations</dd>
                   </dl>
-                  <p class="text">
-                    You lead a crowd of small creatures and bring food to a giant moth that controls them. Each creature carries one item, so a bigger crowd carries more, but it also gets hungry faster. Levels are rooms connected to each other. Players could restart and farm the first room, so I added a pit at the start where you have to fill the moth's quota in one run. The crowd also blocked the camera. Instead of fixing it with shaders, I made the crowd move aside and the camera switch shoulders.
-                  </p>
+                  <p class="text">You lead a crowd of small creatures and bring food to a giant moth that controls them. Levels are rooms connected to each other.</p>
                   <div class="go">
                     <a href="https://amy-sparkle.itch.io/snackrifice">Play on itch.io</a>
                   </div>
                 </div>
                 <div class="clip"><video src="media/snackrifice/clip.mp4" poster="media/snackrifice/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Programmed the gameplay systems.</li><li>Made the animations.</li><li>The visual art and models were made by my teammates.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>Each creature carries one item, so a bigger crowd carries more, but it also gets hungry faster.</li><li>Players restarted to farm the first room, so I added a pit at the start where you fill the quota in one run.</li><li>The crowd blocked the camera. Instead of a shader fix, the crowd moves aside and the camera switches shoulders.</li></ul></section>
               </div>
               <h4>Screenshots</h4>
               <div class="shots">
@@ -484,15 +629,16 @@
           <div class="card">
             <div class="cover"><img src="media/round-the-table/cover.jpg" alt="Round the Table cover" loading="lazy"></div>
             <h3 class="title"><a class="open" href="#round-the-table">Round the Table</a></h3>
-            <p class="theme">Theme: <b>wheel</b></p>
+            <p class="theme"><code>theme: wheel</code><span class="short">Solo, 1 week</span></p>
             <p class="pitch">You play a round table with a pistol on it.</p>
-            <p class="short">Solo, 1 week</p>
+            <p class="role"><b>My part (solo)</b> design, code, models, level, interface</p>
+            <ul class="tags"><li>Unity</li><li>Blender</li><li>ProBuilder</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Round the Table">
             <div class="detail-inner">
               <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
               <h3 class="title">Round the Table</h3>
-              <p class="theme">Theme: <b>wheel</b></p>
+              <p class="theme"><code>theme: wheel</code></p>
               <div class="body">
                 <div>
                   <dl class="facts">
@@ -501,14 +647,16 @@
                     <dt>Tools</dt><dd>Unity, Blender</dd>
                     <dt>My part</dt><dd>Everything. Additional levels and music made with AI assistance.</dd>
                   </dl>
-                  <p class="text">
-                    You are a round table with a pistol on top, and you can't move. You turn with the mouse wheel and shoot with the left button. In testing it was too easy, so I added reloading: spin one way to take the magazine out and the other way to put it back. Enemies from all four sides were too chaotic, so I moved the table to the side of the room and left three entrances.
-                  </p>
+                  <p class="text">You are a round table with a pistol on top, and you can't move. You turn with the mouse wheel and shoot with the left button.</p>
                   <div class="go">
                     <a href="https://key-keeper999.itch.io/round-the-table">Play on itch.io</a>
                   </div>
                 </div>
                 <div class="clip"><video src="media/round-the-table/clip.mp4" poster="media/round-the-table/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Made the whole game alone: code, models in Blender, the restaurant level, interface and skins.</li><li>Enemies walk with NavMesh, each one picks the nearest free spot around the table, and they turn into ragdolls when hit.</li><li>Game feel: muzzle flash, shell casings that roll as the table spins, hit flash and screen shake.</li><li>Waves are set up per level in the Inspector. Extra levels and music were made with AI help, then rebuilt and tuned by me.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>Playing as a table should be hard to control, so you only turn with the wheel and hold a button to tilt.</li><li>In testing it was too easy, so I added reloading: spin one way to take the magazine out, the other way to put it back.</li><li>Enemies from four sides were too chaotic, so I moved the table to the side of the room and left three entrances.</li><li>At most 4 to 5 enemies at once and 10 to 12 per wave, so players don't get tired.</li></ul></section>
               </div>
               <h4>Screenshots</h4>
               <div class="shots">
@@ -523,10 +671,10 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Idea</h5>
-                    <p>The brainstorming was wild: ideas either didn't appeal to me or couldn't be done in a week. So I stopped trying to invent a "proper" game and looked for something absurd involving a wheel or spinning.</p>
-                    <p>That's how I got to a spinning table. What can a player do if they can only choose where to look and can't move? Shoot there, of course. So: a table with a gun on it, shooting at approaching enemies.</p>
-                    <p>Playing as a table, you shouldn't control yourself as easily as usual. That reminded me of Endoparasitic and Half Grip, where everything is done with one hand on the mouse. A hand would be strange for a table, but the mouse already has a wheel, and it spins. So the whole game is the mouse: the wheel spins the table, left click shoots.</p>
-                    <p>I reused the low-poly enemies I'd made before. They reminded me of Superhot, so the visuals are minimal: low-poly with flat colors. One room per level and few mechanics meant I might actually make more than one level, and have time for juice: effects and destruction.</p>
+                    <p>Well... the brainstorming was wild. Nothing came to mind all day. Or rather, ideas did come, but I either didn't like them or they were simply impossible to do in a week. Then I decided to stop trying to come up with a "game" in the traditional sense and just focus on something completely absurd involving a wheel or spinning.</p>
+                    <p>That's when I thought of a spinning table. And what else can a player do when he can choose spot where to look and can't move? Shoot at that spot, of course! That's how I got the idea for a game about a table with a gun on it—you have to shoot at approaching enemies.</p>
+                    <p>But since we're playing as a table rather than a human, we obviously wouldn't be able to control ourselves as easily as players are used to. That reminded me of games like Endoparasitic or Half Grip. In those controls rely on just one hand—specifically, just the mouse. Putting the concept of a "hand" into my game would have been strange, because we are the table... We already have the mouse wheel - which is, well, a wheel, and it spins. So, the controls in my game will rely entirely on the mouse: spin the table with the wheel and shoot using the left mouse button.</p>
+                    <p>I decided to use the low-poly enemy models I had created previously; they reminded me of Superhot, so the game's visuals will be very minimalist—low-poly with flat colors and textures. This approach allows for quick development. Plus, there aren't many mechanics involved, and I don't need to design sprawling levels—just a single room. So, this time around, I might actually manage to create more than one level. I want to add plenty of "juice" through visual effects and destructible objects.</p>
                   </div>
                   <div class="jinsp">
                     <h5>Inspiration</h5>
@@ -559,10 +707,10 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Prototype and core mechanics</h5>
-                    <p>The controls couldn't be simpler: the wheel rotates the tabletop and the camera with it, and a shot is a raycast from the camera with a line drawn from the pistol. No physics or character controllers :D</p>
-                    <p>Enemies can stand at different heights, so the camera needs to tilt a little. Mapping that to mouse movement felt unnatural, so holding a button switches the wheel to tilting. It makes the controls harder, which is the point of the game.</p>
-                    <p>Enemies walk to the table with NavMesh, attack it, and turn into ragdolls when hit. Getting the rig to work with Mixamo animations took some fiddling with bones.</p>
+                    <h5>Prototype and Core Mechanics</h5>
+                    <p>The controls couldn't be simpler. Scrolling the mouse wheel simply rotates the tabletop's transform—and the camera along with it. Shots are fired using a standard raycast from the camera, while a line is rendered extending from the pistol on the table. No physics, character controllers, or anything like that involved :D</p>
+                    <p>I also added the ability to tilt the camera up and down slightly, since enemies can appear at different vertical levels relative to the camera depending on their distance. An attempt to map vertical rotation to mouse sensitivity failed and felt very unnatural, so I decided to repurpose the aiming mechanic for this function instead. Now, holding down the right mouse button changes the camera's vertical angle instead of rotating the entire table. This adds a layer of complexity to the controls, which is essentially the point of the game.</p>
+                    <p>Then, a walking animation from Mixamo broke the model, but I quickly fixed that by reassigning all the bones in the avatar setup. After that, I added a simple script for movement using NavMesh, as well as a ragdoll death mechanic triggered by hits. Enemies will simply walk toward the table and attack it upon getting close.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j05.jpg" alt="Round the Table, prototype and core mechanics" loading="lazy"></figure>
@@ -572,9 +720,9 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Enemies</h5>
-                    <p>There were no bones in the enemies' palms for punches, so I used a short-axe attack from Mixamo. Without the axe they look like clumsy karate masters chopping a wooden table with an epic wind-up. Given how absurd the game is, I kept it.</p>
-                    <p>Pathfinding was trickier. The table has collision, so the NavMesh had no walkable space under it, and every enemy walked to the same corner and crowded there. Now each enemy finds the closest point around the table, goes there and turns to face it. I also rewrote their Update, because early returns stopped them from moving again after stepping out of range. Now they surround the table properly.</p>
-                    <p>The table has only five hit points, for an arcade feel, and shatters into pieces when it dies.</p>
+                    <p>At first, I wanted to add standard punch animations. But then I realized there were no bones in the enemies' palms, so I couldn't make them clench their hands into fists. I stumbled upon a short-axe attack animation on Mixamo. Even without an actual axe in hand, it looked decent enough—albeit the attack style was a bit unusual :&gt; Plus, since we're playing as a wooden table, the enemies end up looking like clumsy karate experts trying to chop the table in half with an outstretched palm and a truly epic wind-up. Given the game's absurdity, I decided to keep it that way.</p>
+                    <p>Fine-tuning the enemies' pathfinding proved a bit trickier after I added the "stop" function. Since the table has collision, the NavMesh couldn't generate "walkable" space underneath it. All the enemies were searching for the nearest accessible point—which, for some reason, turned out to be the top-right corner. They would all head straight there and crowd into a single spot. So, I adjusted the logic: when approaching the table, they now look for the point closest to them around the table and head specifically to that spot. (Thanks to Claude for the math.) I also made sure they turn to face the table when attacking. Next, I had to ensure they could resume moving if they happened to step out of attack range. I ended up having to almost completely rewrite the Update method because I had originally restricted subsequent actions using simple return statements. They now properly surround the table and attack as intended.</p>
+                    <p>The table itself has low health—just five hits—to give the game a more "arcade-style" feel. After the final hit, it shatters into pieces.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j11.jpg" alt="Round the Table, enemies" loading="lazy"></figure>
@@ -583,9 +731,9 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Art and effects</h5>
-                    <p>I modeled the table and the pistol in Blender from references: low-poly, flat colors, no textures. Enemies are red like in Superhot: it's conspicuous, the player knows what to shoot without a tutorial, and why not.</p>
-                    <p>Effects: a muzzle flash made from a jagged glowing model, and shell casings. The casings ignored the table's rotation, so the table now spins through a Rigidbody and the casings have a high-friction material, and they roll around as you turn. Then hit particles, bullet holes, screen shake and a white hit flash. Dead enemies sink into the floor to save performance, which is fine as long as my levels have no second floor :)</p>
+                    <h5>Art</h5>
+                    <p>I modeled a table and a pistol in Blender based on a reference. Since the graphics are low-poly, I didn't overcomplicate things and simply applied colors without using any textures. I already had a character model on hand, so I just rigged it with bones and exported it. I decided to paint them like the enemies in Superhot. Because the color red is very conspicuous. And player will immediately know what to do without needing tutorials. And also, because why not?</p>
+                    <p>I started adding special effects: a muzzle flash created using a simple jagged model with a glow effect, and shell casings that eject from the gun with every shot. There was an issue with the casings, though; since the table was rotating via a standard transform, the casings would just sit there, ignoring the rotation. I had to move the table directly using a Rigidbody and apply a high-friction material to the casings. Now, they roll beautifully across the table as it spins. I also added a material swap to white when hitting an enemy to create a "hit flash" effect. I included particles for hits on enemies and walls, bullet holes left on walls, and screen shake when firing or taking damage. To optimize performance, I also had to implement a system where enemy corpses disappear. I decided to simply sink them into the ground. This could cause visual glitches if they die on a second floor or something similar, but as long as my levels don't have second floors, everything is fine :)</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j20.jpg" alt="Round the Table, art and effects" loading="lazy"></figure>
@@ -598,9 +746,9 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Level</h5>
-                    <p>Since you're a table, the first setting that came to mind was a restaurant. I blocked it out in Unity with ProBuilder from a reference photo, moved it to Blender, modeled simple furniture and baked the lighting. The hardest part was materials: copying objects in Blender duplicates their materials, so I merged them by hand.</p>
-                    <p>The block prototype showed that entrances on all four sides were a bad idea. The table doesn't spin fast enough to cover all four, and faster spinning ruins aiming. Enemies from every side felt chaotic, and the room had no memorable shape.</p>
-                    <p>So I moved the table to the left side and blocked the nearby passage. Now enemies come from three entrances into a half-circle in front of the table. It's still dynamic, since you have to watch your surroundings, but without the finger strain :)</p>
+                    <p>Since player is a table, the first setting that came to mind was a restaurant. I found a cool reference image online and started blocking out the level in Unity with Pro Builder. I modeled some simple furniture based on the reference, applied basic materials, and set up the lighting. I think I struggled the most with the materials. For some reason, when you copy an object in Blender, it also copies the materials attached to it, creating redundant duplicates. I had to go through every object manually and merge the matching materials to keep things clean.</p>
+                    <p>Even though the game is all about spinning and shooting in every direction, creating entry points on all four sides turned out to be a bad idea. The table's rotation speed simply isn't fast enough to manage all four sides effectively—or else the player would have to strain their finger significantly. And if I were to increase the rotation speed, aiming accuracy would suffer greatly. Overall, having waves of enemies coming from every direction felt too chaotic; for some reason, the location itself didn't stand out visually or leave a memorable geometric impression.</p>
+                    <p>So, I shifted the table to the left side of the area and blocked off the nearby passage. Now, enemies approach from three entry points and within the semicircular area in front of the table. This gameplay feels much better—while still remaining dynamic, since you still have to keep an eye on your surroundings—but without the finger strain :)</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j28.jpg" alt="Round the Table, level" loading="lazy"></figure>
@@ -612,7 +760,7 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Audio</h5>
-                    <p>Unity's built-in audio was enough: shots, hits, damage, death and the table spinning. Claude generated the arcade hit sounds and the music in code, and the music came out surprisingly good and perfectly looped. The pistol and wood sounds I found myself, because the generated ones sounded like a barrel and plastic.</p>
+                    <p>I didn't feel like dealing with FMOD for this game, so I decided to handle the audio using Unity's native system. I added sounds for firing, hits, death, and taking damage. I discovered that Claude can generate sounds via code—not always with the highest quality—so I asked him to create some for my game. The results blew me away. He did a fantastic job with the arcade-style hit sounds and even the music. I did have to find the pistol and wood impact sounds myself, as Claude's versions sounded more like a barrel and plastic; however, the music he created was surprisingly good and came perfectly looped, so I didn't even have to edit it.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j29.jpg" alt="Round the Table, audio" loading="lazy"></figure>
@@ -620,9 +768,9 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Interface</h5>
-                    <p>At first I made a cartoonish arcade interface, but it made the game feel unserious in a bad way. I settled on arcade with a touch of noir. The level select uses cards with an icon for each level's theme, an idea from one of my references.</p>
-                    <p>Windows open and close through the Animator. That turned out both nicer and easier than coding every window, so I'll use it more in the future.</p>
+                    <h5>UI</h5>
+                    <p>Initially, I wanted the interface to have an arcade-like, cartoonish look. But that ended up making the game feel, overall, a bit too... simplistic and unserious—in a bad way. In the end, I settled on a style that's still arcade-oriented and simplified, but with a touch of noir. In one of my references, I saw a level selection screen featuring cards, each decorated with a small icon representing the level's theme. I decided to try something similar.</p>
+                    <p>As it turns out, opening and closing windows using the Animator component is not only more visually appealing but also more convenient than handling each window individually via code. I'll likely use this approach more often in the future.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j07.jpg" alt="Round the Table, interface" loading="lazy"></figure>
@@ -632,7 +780,7 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Skins</h5>
-                    <p>With such simple models, skins were a cheap way to add variety: several materials for the table and the pistol, plus a few fun objects to put on the table. A ScriptableObject keeps the lists, and a skin manager saves the choice and loads it in every scene. Even the shattered table on death gets the skin.</p>
+                    <p>Given the game's playstyle and the simplicity of its models, I decided that skins would be a great way to add variety—efficiently, quickly, and affordably. I created several texture maps and materials for the table and the pistol, and also modeled a few fun objects that could be placed on the table. A ScriptableObject stores lists of materials and object prefabs, while a "skin manager" tracks the IDs of the items selected in the main menu, saving them via PlayerPrefs. Then, at the start of each scene, it simply loads those items. Also, upon death, I added a prefab of a shattered table that appears and scatters outward. It took a bit of extra work to get it properly adapted and ensure that skins could be applied to it as well.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j04.jpg" alt="Round the Table, skins" loading="lazy"></figure>
@@ -641,11 +789,11 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Waves and difficulty</h5>
-                    <p>Endless spawning didn't work once there were several levels, so I added waves, set up per level in the Inspector. At most 4–5 enemies are on screen at once and 10–12 per wave, so players don't get tired. Tuning was harder than I expected: under a second between spawns or more than five enemies at once makes a level almost impossible.</p>
-                    <p>And the game was still too easy: you could just aim at the spawn points and keep firing. Spawns on three sides changed little, on four sides it became impossible, with no sweet spot in between.</p>
-                    <p>So I added the most obvious difficulty mechanic in any shooter: reloading. The pistol holds 8 rounds, and since you're a table, you can't swap the magazine by hand. You release it with the right button and spin to throw it out; at one point a click means it's full again, and you spin back to slot it in. (Where the ammo comes from remains a mystery :&gt;) Tilting moved to holding the wheel. The pistol model had no separate magazine, so I cut one out, carved a slot for it and redid the UVs.</p>
-                    <p>Two new enemies: the Big guy with 3 HP, and the Boss on the last level, who has 12 HP and kills in one hit, but is so slow and huge that he's a great target.</p>
+                    <h5>Gameplay</h5>
+                    <p>Initially, enemies spawned continuously—an endless mode of sorts. However, since I added more than one level, I decided there needed to be a way to complete them. That's why I introduced waves. To allow for custom waves in each level—with specific enemy counts, spawn rates, and so on—I created a class for the Inspector where I can input all these values. I set a limit of 4–5 active enemies on screen at any given time, ensuring the player isn't overwhelmed by sheer numbers. Fine-tuning the difficulty of the waves for each level turned out to be more challenging than I had anticipated. A spawn delay of less than one second, or having more than five enemies on screen simultaneously, makes a level virtually impossible to beat. Also, to keep players from getting fatigued, I've tried to limit each wave to no more than 10–12 standard enemies.</p>
+                    <p>I discovered that the game—even with its wave-based structure—was far too easy. You could simply aim at the spawn points and keep firing, hitting enemies as they emerged. Adding spawn points on three sides didn't change much, but introducing them on all four sides made the difficulty spike to near-impossible levels, with no "sweet spot" in between.</p>
+                    <p>So, I decided to implement the most obvious mechanic for increasing difficulty in any shooter: reloading. The pistol now holds only 8 rounds per magazine. Once they run out, you have to reload—but since you're a table, not a human, you can't just swap magazines by hand. Instead, you have to release the magazine and spin around to eject it from the gun. At a specific point in the rotation, you'll hear a click—that's when the magazine is refilled. You then spin in the opposite direction to slot it back into the pistol. (Where the ammo comes from once the magazine reaches that point shall remain an unsolved mystery :&gt; ) I mapped the magazine release to the right mouse button, while vertical rotation is now controlled by holding down the mouse wheel. The model also was a challenge: it didn't have a separate magazine to begin with. I had to cut the lower section—which was previously just a static part of the model—to create a functional, removable magazine, and then carve out a corresponding slot in the pistol itself. Because of this, I had to redo the UV mapping for the pistol and rebake its textures.</p>
+                    <p>Also I added two new types of enemies. Big guy and Boss. Big guy has 3 hp instead of 1 and spawns in some waves. And boss is spawning at the last level. He has 12 hp, he one shots the player but very slow and big, which makes him a great target.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j25.jpg" alt="Round the Table, waves and difficulty" loading="lazy"></figure>
@@ -656,7 +804,7 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>More levels</h5>
-                    <p>Each level is one room with a few entrances, so more levels were realistic. With no time to build them from scratch, I gave Claude my first level and asked for prototypes in the same style. The results had weak level design (too hard or too easy, enemies from every side or only from the front) and broken meshes. I rebuilt them, added lighting and fixed most problems, which still took less time than the first level.</p>
+                    <p>Because each level is just one room with several entrances it was realisable to add more of them. I didn't have time to make new levels from scratch, so I asked Claude to make prototypes by code and obj file. I dropped to him level that I made and asked to do something in a same style. He made them good but not without problems. Level design was bad. Level was or too hard or too easy. Enemies were spawning or in every direction or only at forward. Also most meshes were broken. So I remade those levels, added lighting and fixed most of problems. But that still took less time than first level.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/round-the-table/j35.jpg" alt="Round the Table, more levels" loading="lazy"></figure>
@@ -673,15 +821,16 @@
           <div class="card">
             <div class="cover"><img src="media/once-armed/cover.jpg" alt="Once Armed cover" loading="lazy"></div>
             <h3 class="title"><a class="open" href="#once-armed">Once Armed</a></h3>
-            <p class="theme">Theme: <b>one button</b></p>
+            <p class="theme"><code>theme: one button</code><span class="short">Solo, 1 week</span></p>
             <p class="pitch">You shoot a big cannon at targets you can't see.</p>
-            <p class="short">Solo, 1 week</p>
+            <p class="role"><b>My part (solo)</b> design, code, art</p>
+            <ul class="tags"><li>Unity</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Once Armed">
             <div class="detail-inner">
               <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
               <h3 class="title">Once Armed</h3>
-              <p class="theme">Theme: <b>one button</b></p>
+              <p class="theme"><code>theme: one button</code></p>
               <div class="body">
                 <div>
                   <dl class="facts">
@@ -690,14 +839,16 @@
                     <dt>Tools</dt><dd>Unity</dd>
                     <dt>My part</dt><dd>Everything</dd>
                   </dl>
-                  <p class="text">
-                    You control a big cannon and shoot at targets you can't see. You only get printed reports that say hit or miss, and they come late. Something is slowly coming closer, and every shot pushes it back a bit, a hit pushes it more. So the point is to shoot well, not just to count hits. Loading the shells works like fishing. It's a bit absurd, but I liked it.
-                  </p>
+                  <p class="text">You control a big cannon and shoot at targets you can't see. Something is slowly coming closer, and only your shots keep it away.</p>
                   <div class="go">
                     <a href="https://key-keeper999.itch.io/once-armed">Play on itch.io</a>
                   </div>
                 </div>
                 <div class="clip"><video src="media/once-armed/clip.mp4" poster="media/once-armed/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Made the whole game alone in one week.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>You never see the targets. Printed reports say hit or miss, and they come late.</li><li>Every shot pushes the threat back a bit and a hit pushes it more, so the point is to shoot well, not just to count hits.</li><li>Loading the shells works like fishing. It's a bit absurd, but I liked it.</li></ul></section>
               </div>
               <h4>Screenshots</h4>
               <div class="shots">
@@ -720,15 +871,16 @@
           <div class="card">
             <div class="cover"><img src="media/ascent-flux/cover.jpg" alt="ASCENT//FLUX cover" loading="lazy"></div>
             <h3 class="title"><a class="open" href="#ascent-flux">ASCENT//FLUX</a></h3>
-            <p class="theme">Theme: <b>jumping</b></p>
+            <p class="theme"><code>theme: jumping</code><span class="short">Solo, 1 week</span></p>
             <p class="pitch">You launch a magnetic ball up a tower.</p>
-            <p class="short">Solo, 1 week</p>
+            <p class="role"><b>My part (solo)</b> design, code, art, effects, interface</p>
+            <ul class="tags"><li>Unity</li><li>Blender</li><li>Photoshop</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="ASCENT//FLUX">
             <div class="detail-inner">
               <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
               <h3 class="title">ASCENT//FLUX</h3>
-              <p class="theme">Theme: <b>jumping</b></p>
+              <p class="theme"><code>theme: jumping</code></p>
               <div class="body">
                 <div>
                   <dl class="facts">
@@ -737,14 +889,16 @@
                     <dt>Tools</dt><dd>Unity</dd>
                     <dt>My part</dt><dd>Everything</dd>
                   </dl>
-                  <p class="text">
-                    You are a magnetic ball that can't walk. You launch yourself like a golf ball and stick to magnetic surfaces. There is no trajectory line, so you learn the distances by feel. In playtests people thought they were jumping from the wrong spot at the start, but they just needed less power, so I rebuilt the first jump. Testers also held the anchor button instead of tapping it, so I added a safe row of anchors before the first risky jump.
-                  </p>
+                  <p class="text">You are a magnetic ball that can't walk. You launch yourself like a golf ball and stick to magnetic surfaces, higher and higher up a tower.</p>
                   <div class="go">
                     <a href="https://key-keeper999.itch.io/ascentflux">Play on itch.io</a>
                   </div>
                 </div>
                 <div class="clip"><video src="media/ascent-flux/clip.mp4" poster="media/ascent-flux/cover.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Made the whole game alone: custom gravity, controls, two levels, art, effects and interface.</li><li>A shooting mode: you aim from the ball's point of view, and the crosshair segments spin faster with more power.</li><li>Effects that explain the rules: a wave ring when the ball sticks to a magnet, and an explosion on death.</li><li>Attraction anchors, so you can save at a checkpoint without landing on a tiny pad.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>There is no trajectory line, so you learn the distances by feel.</li><li>The tutorial is horizontal and uses icons only, no text, before vertical magnets come in.</li><li>Playtesters thought they jumped from the wrong spot, but they needed less power, so I rebuilt the first jump.</li><li>Testers held the anchor button instead of tapping it, so I added a safe row of anchors before the first risky jump.</li></ul></section>
               </div>
               <h4>Screenshots</h4>
               <div class="shots">
@@ -759,10 +913,10 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Idea</h5>
-                    <p>The idea: jumping from walls and platforms, up and up through a narrow vertical space. The player is a ball that sticks to magnetic walls (some walls are magnetic, some aren't) and launches itself like a golf ball. I think that still counts as a "jump" :)</p>
-                    <p>There are no trajectory lines, just a crosshair. The challenge is judging the distance and working out exactly where and how to launch yourself, like in sniper games, where you aim slightly above the target so the bullet arcs down onto it. You learn the distance by feel, often after a few failed attempts.</p>
-                    <p>At the same time, the game shouldn't be too hard: no massive levels, and platforms spaced reasonably. The main frustration is falling after a miss and watching the ball roll away on its own, like in Getting Over It. Then again, it might suddenly save itself by latching onto a magnet, which is a pleasant surprise.</p>
-                    <p>For the art I wanted liminal sci-fi spaces like Control, Portal and Smash Hit. They're quick to make because they don't need complex models: a game can look great even if it's made of cubes, as long as the textures, lighting and effects are good.</p>
+                    <p>The idea of game: Jumping from walls and platforms up and up in a vertical thin space. Player will be a ball that can magnet to the walls. And some walls will be magnetic and some of them not. And he launches himself like a golf ball. I think it is still a sort of "jump." :}</p>
+                    <p>I won't include trajectory lines—just a crosshair or something similar. The challenge will lie in calculating the distance and figuring out exactly where and how to launch yourself to hit the target. It's like in sniper games, where you don't aim the crosshair directly at the target but slightly above it so the bullet arcs down to hit the mark. You usually have to gauge that distance intuitively, often after a few failed attempts.</p>
+                    <p>At the same time, the game won't be overly difficult; I'm not planning on making massive levels, and the platforms will be spaced reasonably well, keeping the risk of failure manageable. The main source of frustration will be falling after a miss and watching the ball roll away on its own, just like in Getting Over It. Of course, it might suddenly save itself by magnetically latching onto something, giving the player a pleasant surprise.</p>
+                    <p>About art style, I'm thinking of something like liminal-scifi spaces, similar to Control, Portal, Smash Hit, and the other examples mentioned here. These styles are quick and easy to create, largely because they don't require complex models or intricate details. The game can look great even if it's made entirely of cubes, relying instead on textures, good lighting, and visual effects.</p>
                   </div>
                   <div class="jinsp">
                     <h5>Inspiration</h5>
@@ -800,13 +954,13 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Prototype and core mechanics</h5>
-                    <p>I started with the player and the camera, and wrote custom gravity for the sphere so it respects mass and can be switched off.</p>
-                    <p>The main question was how to control the ball. First I wanted golf-style controls: pull the mouse back to set the power while looking at the ball from a distance. But here the camera sits close to the ball, not above the map, so aiming that way would be awkward with the walls and the ball itself in the way.</p>
-                    <p>So I made a shooting mode. Holding the right mouse button lets you aim from the sphere's point of view: a crosshair appears, the mouse wheel sets the power, and left click launches the ball.</p>
-                    <p>Magnetism: when the ball touches a surface tagged "Magnetic", gravity switches off and two forces take over. The first works like a spring: every physics step a ray measures the distance to the wall, and the spring pushes the ball out if it's too close and pulls it back if it's too far, so the ball hovers above the surface instead of resting on it. The second is resistance, split into sliding along the wall and bouncing along the normal, so each feel can be tuned on its own.</p>
-                    <p>I had two options: the ball sticks on contact, or magnetic walls attract it from a distance. I chose contact. It's simpler and needs a clear action from the player, hitting the wall, which suits a precision game better than catching invisible magnetic fields. Freezing the ball on impact would have been easiest, but it felt stiff and lifeless. Real magnets don't hover like this, but sci-fi tech and monorails do, and it looks much cooler.</p>
-                    <p>Bugs on the way: at first the ball kept flying off the magnet, because on some colliders the measured distance came out as zero and the spring kept pushing. A simple raycast fixed it. Then the bouncy physics material made the ball bounce off magnets too, so now on contact the code removes the velocity pointing away from the wall and keeps only the sliding.</p>
+                    <h5>Prototype and Core Mechanics</h5>
+                    <p>I started with the player character and the camera. I also implemented custom gravity for the player sphere so that it accounts for mass and can be easily toggled off.</p>
+                    <p>Next, the main issue was - how player will control sphere. Firstly, I wanted to do a golf-style mechanic where you pull back the mouse to set the shot power while viewing the ball from a distance. However, in this game, the camera is positioned close to the player rather than offering a wide, overhead view of the map. Consequently, aiming would have been awkward due to the surrounding walls and the player character itself.</p>
+                    <p>So, I decided to implement a "shooting mode." Pressing the right mouse button allows the player to aim from the sphere's perspective; a crosshair will appear on the screen, and the player can adjust the shot power using the mouse wheel. And then player can launch sphere with left click.</p>
+                    <p>I tagged magnetic surfaces as "Magnetic." When the ball touches such a surface, it stores a reference to that surface in its code. As long as that reference isn't null, the ball remains in a "magnetized" state. Gravity is disabled for it, and two other forces take over. The first force acts like a spring. During every physics step, a ray is cast from the ball's center toward the wall to determine the distance to the surface and its normal vector. If the ball is closer than the designated hover height, the spring pushes it away from the wall; if it is further away, it pulls it back. Consequently, the ball doesn't rest on the surface but levitates above it. The second force is resistance, which dampens velocity. It is split into two components: movement along the wall (determining how far the ball slides after landing) and movement along the normal (determining how long it oscillates above the surface).</p>
+                    <p>Initially, there were two options: the ball sticks upon contact, or magnetic walls attract it from a distance. I chose contact: it is simpler and requires a clear action from the player—hitting the wall—which suits a game focused on precision jumping better than forcing the player to catch magnetic fields they cannot even see. The simplest implementation would be to instantly freeze the ball at the point of contact. However, that would feel stiff and lifeless. Real-world magnets don't work quite like that, but sci-fi tech, monorails, and similar concepts do; I decided this approach would look cooler and more impressive.</p>
+                    <p>I also ran into an initial issue where the ball kept flying away from the magnet. At first, the distance to the wall was calculated based on the nearest point of the collider it had registered, but that didn't work with all collider types: the calculated distance would come out as zero, causing the spring to constantly push the ball forward. I switched to using a simple raycast instead, which works with any surface. Then there was the matter of bouncing. To make the ball bounce off standard walls, I assigned it a physics material with high bounciness. However, that caused it to bounce off the magnetic surfaces as well. I didn't want to create a unique material for every surface type, so I handle the bounce against the magnet in the code: upon contact, the velocity component directed away from the wall is removed, leaving only the sliding motion.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j07.jpg" alt="ASCENT//FLUX, prototype and core mechanics" loading="lazy"></figure>
@@ -816,10 +970,10 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Art</h5>
-                    <p>Before building levels I settled the visual style. Stylized shaders are complex and buggy, so I stayed with Unity's standard lit shaders, without aiming for realism. Starting with art before levels may sound strange, but I find it much easier to build levels when I know what the game looks like.</p>
-                    <p>Player: I found sphere designs I liked on Pinterest, but none came with textures, and UV-mapping a sphere is a pain. So I had ChatGPT generate a UV texture based on one design, then put the final version together in Blender: separated the glowing parts and baked normal and ambient occlusion maps.</p>
-                    <p>Environment: magnetic and non-magnetic surfaces had to be clearly different by color, like the white portal walls in Portal. Magnetic metal is usually dark, so I flipped it: active surfaces are black metal and everything else is white stone, a bit like the labyrinth in Remnant 2. That lets me build levels from simple cubes and low-poly rocks and still keep the atmosphere.</p>
-                    <p>I liked references with a bright, cheerful blue sky, so I picked a matching skybox and added a bluish haze, like atmospheric perspective.</p>
+                    <p>Before building the levels, I decided to define a specific visual style for the game. Stylized shaders are overly complex and prone to bugs, so I opted to stick with Unity's standard lit shaders—though I won't be aiming for realism. I realize that starting with the art rather than the levels is strange, but I personally find it much easier to build levels when I have a clear idea of the game's overall style in mind.</p>
+                    <p>I started with the sphere-shaped player character itself. I tried looking for references on Pinterest and found a few good examples. However, there were no textures for them, and creating a UV map for a spherical object is a real hassle. So, I asked ChatGPT to generate a UV map for the sphere based on a design I liked from Pinterest. I had previously experimented with various approaches for the sphere, but ultimately assembled the final version in Blender. I separated the glowing elements and generated normal and ambient occlusion maps from the texture.</p>
+                    <p>Next, I moved on to the environment. I wanted to clearly distinguish between non-magnetic and magnetic surfaces using color so the player wouldn't have to guess which was which—much like the bright white walls in Portal that indicate valid portal locations. However, since magnetic metal is usually dark, I decided to flip the convention here: "active" surfaces are made of black metal, while the surrounding environment consists of white stone, similar to the labyrinth in Remnant 2. This approach makes it easy to assemble and bring the environment to life using simple cubes and low-poly rocks, while still maintaining a distinct atmosphere.</p>
+                    <p>I also liked the artwork featuring that kind of setting, with a strikingly bright, cheerful blue sky in the background. So, I decided to tweak the skybox to match that look and add a bluish haze throughout—sort of like atmospheric perspective.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j19.jpg" alt="ASCENT//FLUX, art" loading="lazy"></figure>
@@ -833,7 +987,7 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Effects</h5>
-                    <p>To show clearly when the ball is attached to a magnet, I added the blue wave effect cartoons use for magnetism. Standard particles couldn't fire a whole ring of waves at once, so I modeled a ring in Blender, and the effect now launches one ring at a time, rotated to the magnet's surface.</p>
+                    <p>To ensure the player clearly understands whether or not they are currently magnetically attached to something, I added a blue wave effect—the kind often used to depict magnetism in cartoons and games. At first, I tried creating these waves using standard particles by simply spawning them from the edges of a circle and firing them all at once. However, it turned out that the "Periodic Burst" function couldn't launch such waves simultaneously. So, I created a ring mesh in Blender; instead of a multitude of particles, the graph now launches just one at a time in the required direction. In the code, I simply rotate the particles—and the object generating them—relative to the magnet collider's normal.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j33.jpg" alt="ASCENT//FLUX, effects" loading="lazy"></figure>
@@ -842,9 +996,9 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Interface</h5>
-                    <p>I wanted the interface as minimal as Smash Hit's: a crosshair, a power slider and button icons for the tutorial. I drew the crosshair in Photoshop and split it into segments that spin at different speeds depending on the power, so you can read the power without looking at the slider.</p>
-                    <p>First-person mode gets a glitchy edge effect, made from an open-license GIF that I split into a sprite sheet and slowed down so it isn't jarring. One problem is left: the crosshair almost disappears against the sky. But in my levels the sky is mostly overhead, so it's minor.</p>
+                    <h5>UI</h5>
+                    <p>Next, I moved on to the interface. I decided to make it as minimalist as possible, like in Smash Hit: just a central crosshair, a throw-power slider, and icons indicating which buttons to press for tutorial. I tried to make a "high-tech" look for the crosshair and designed it to rotate at varying speeds based on the current power level on the slider. I created the crosshair in Photoshop, drawing inspiration from Pinterest, and split it into several segments that rotate independently via code.</p>
+                    <p>I also added an edge glitchy effect that appears when the player enters first-person mode. I found an open-license GIF featuring an animated glitch effect. So, I simply split the GIF into a sprite sheet. I also slowed it down to 0.2 so it wouldn't be visually jarring. However, I noticed another issue: the crosshair disappears against the sky and becomes almost invisible. Besides, in my levels, the sky will generally be overhead, and players won't need to aim at it, so I don't think it's a major problem.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j35.jpg" alt="ASCENT//FLUX, interface" loading="lazy"></figure>
@@ -855,12 +1009,12 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Level design</h5>
-                    <p>The first level is the tutorial. I made it horizontal so the player gets used to the controls before vertical magnets come in. A tower stands in the distance: that's where the next, vertical level takes place.</p>
-                    <p>It starts with jumping and judging power. Mouse icons fade in and out with no text, like in old mobile puzzle games. Lethal barriers stop the player from just jumping straight ahead and teach bouncing off walls and ceilings.</p>
-                    <p>Then the ball rolls down a slope and is stopped right before the drop by a magnet on the floor, which introduces magnets. Next comes a wall you can't jump over, and the only way on is a black magnet square on the side.</p>
-                    <p>Then the anchors: blue dots you pull yourself to with Space. At first there was a single anchor before a risky jump, but playtesters held the button instead of tapping it and fell. So now a row of dots comes first, where they can learn to tap safely.</p>
-                    <p>After that: a zigzag climb, jumps between floating platforms to reach the underside of one, round wall magnets (magnets can be any shape) and rotating magnets you ride from one to the next.</p>
-                    <p>The level ends in a corridor where the anchors and the barrier suddenly switch off. The ball falls, rolls back into a hidden vertical tunnel, and after a long fall the next level begins. Just for fun, and for a bit of atmosphere and mystery.</p>
+                    <p>For obvious reasons, the first level serves as a tutorial. I decided to make it horizontal rather than vertical so the player could get used to the controls first, gradually introducing vertical magnets along the way. I also added a tower in the distance that the player is ostensibly heading toward; the next level—a vertical one (provided I manage to finish it in time)—will supposedly take place inside that tower.</p>
+                    <p>The tutorial begins by teaching the basics of jumping and gauging power to avoid overshooting the target. I aimed for a minimalist style, so the tutorial resembles that of old mobile puzzle games: just a semi-transparent icon that fades in and out, without any text. I added lethal barriers to prevent the player from simply jumping straight ahead and skipping everything. They also force the player to learn how to navigate obstacles by bouncing off walls or the ceiling without touching the wrong surfaces.</p>
+                    <p>Next, the ball rolls down the slope toward a drop-off, only to be stopped at the very end by a magnet on the floor. This serves to introduce the magnet to the player and demonstrate its ability to hold objects in mid-air. While the floor placement might not immediately make it clear that magnets can also appear on walls, the player soon encounters a solid wall that cannot be flown over. The only alternative route is a conspicuous black magnet square off to the side, leading the player to the only logical conclusion.</p>
+                    <p>Afterward, the player can shoot from the wall toward another floor-mounted magnet; blue dots will appear in the air, accompanied by a prompt to press the spacebar. Originally, there was just a single point used to launch oneself upward. However, I noticed that playtesters tended to hold the button down instead of pressing it once, causing them to fall. So, I set up a sequence of these dots first, giving the player a chance to realize that they simply need to tap the button before attempting the risky maneuver.</p>
+                    <p>First, there is a zigzag ascent. Then, the player must jump back and forth between floating platforms to reach the underside of a platform before jumping onward from there. Next come jumps across circular wall magnets, showing that magnets can be any shape, not just square. Finally, there are rotating magnets, demonstrating that the player can move along with them: jumping onto one, waiting for it to rotate, and then jumping to the next.</p>
+                    <p>The final section of the level consists of a checkpoint and a narrow corridor. At the bottom of the corridor lies a barrier, while above it are points the player must use to navigate the passage. However, halfway through, the points and the barrier suddenly deactivate, causing the player to fall onto a sloped floor. The sphere rolls backward and drops into a long vertical tunnel that wasn't visible before. After a long fall, the next level begins. I decided to end the tutorial this way—taking the player by surprise, much like in certain other games—just for fun, and to build atmosphere and a sense of mystery.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j01.jpg" alt="ASCENT//FLUX, level design" loading="lazy"></figure>
@@ -874,9 +1028,9 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>What playtests changed</h5>
-                    <p>Watching players, I saw that the very start was misleading. The jump to the second platform was too long and the ball rolled into the barrier, so players thought they were jumping from the wrong spot instead of using less power. A block above also hid the view. They ended up dropping into the pit and jumping out of its corner.</p>
-                    <p>First I made the ball roll into the right position on its own, but that made the first jump pointless and took away the feeling of weight. In the end I lengthened the first platform so you can jump straight up from it, and lowered the second one a little. The long platform also teaches careful nudges on flat ground.</p>
+                    <h5>Playtests</h5>
+                    <p>After watching players test my level, I realized that the very beginning was misleading. The jump from the first platform to the second—which had a barrier—was too long and nearly uncontrollable; the ball would simply roll into the barrier, leading players to think they were jumping from the wrong spot rather than realizing they needed to reduce their jump power. Additionally, a block positioned above the ball obstructed the view. As a result, players would fall down and jump straight up from the corner of the pit to land carefully in front of the barrier—a much easier approach.</p>
+                    <p>At first, I set it up so that after the initial jump, the ball would roll on its own into the right position—one that made the subsequent jump easier. But that defeats the purpose of the first jump; after all, why jump higher at the start if you're just going to come back down? Plus, the limiter removes the sense of "heaviness" from the game. So, I simply extended the first platform so you could jump vertically right off it, rather than from the pit, and lowered it a bit to make the second jump slightly more difficult. Additionally, such a long platform will allow players to learn how to navigate a flat surface carefully using light nudges.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j06.jpg" alt="ASCENT//FLUX, what playtests changed" loading="lazy"></figure>
@@ -887,8 +1041,8 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Mechanics</h5>
-                    <p>Checkpoints and death came first. Checkpoints have no scripts, only a tag, and the player remembers the last one. Death is the sphere exploding, because it's fun and the ball goes "boom": the model is swapped for fragments that keep its velocity. I left the collider on, since fragments spawning inside it shoot outward and make the boom look better. Not elegant, but it works.</p>
-                    <p>Then the attraction anchor: aim at it, a ring appears, and you can pull yourself to it and launch from there. I made it for checkpoints, so you don't have to land precisely on a small pad just to save. But it changed the pacing most of all. Without it, the game is "launch the ball and wait for it to stop". With it, you can act while the ball is still in the air, so I dropped the idea of a speed-up button. The anchor has no model, only a cloud of particles, to show it's its own mechanic and not just another magnet.</p>
+                    <p>The first things I added were checkpoints and a player death mechanic. I decided to represent death as an explosion of the player sphere—because it's fun, and the ball makes "boom" :} The checkpoints don't have their own scripts—only a tag—and the player simply stores the position of the last one visited. Upon death, the player model is hidden and replaced by a prefab of shattered fragments; the sphere's movement vector is applied to these fragments, while the sphere itself is brought to a halt. At first, I was disabling the sphere's collider as well, but I discovered that the fragments—spawning inside the collider—would immediately shoot outwards, creating that fun "boom" effect; disabling the collider prevented this. So, I kept the collider enabled, even though it's not exactly the most elegant solution.</p>
+                    <p>I also added the previously mentioned "attraction anchor" mechanic. When the player aims the camera at an anchor, an interface ring appears around it; the player can then pull themselves toward it and launch the sphere from that new position. I originally conceived this mechanic as a way to reach checkpoints. Although the game is based on golf mechanics, forcing the player to land in a relatively small checkpoint just to save their progress would be overkill. Most interestingly, this mechanic significantly alters the game's pacing. Without it, the game would simply consist of launching the ball and waiting for it to come to a stop—whether in the right spot or the wrong one. I had even considered adding a time-acceleration feature so players wouldn't have to wait so long for the ball to finish rolling. However, this mechanic allows players to interact with the level even while the ball is in flight, which fundamentally changes the game's tempo. I no longer see a need to add time acceleration. I didn't create a specific model for these points; instead, I attached a Visual Graph component that spawns a large number of basic Unity particles at a single location, with slight movement. The goal was to signal that this isn't just a simple magnet, but another mechanic in its own right—something the player should consider as a separate feature.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j22.jpg" alt="ASCENT//FLUX, mechanics" loading="lazy"></figure>
@@ -899,9 +1053,9 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Art, part 2</h5>
-                    <p>Without magnets, the first part of the level looked dull with a single stone texture, so I found a material with stonework and gold accents for the tutorial walls, and brought over the barrier material from my previous project.</p>
-                    <p>Since the tutorial isn't vertical, a huge tower on the horizon explains where you're going. I also added particles on hitting a magnet: the ring effect isn't instant, and players weren't sure if they had stuck.</p>
+                    <h5>Art 2</h5>
+                    <p>The first part of the level was supposed to be free of magnets. However, without any contrast, the single stone texture looked incredibly dull. After browsing Blender Kit for a bit, I found a great material featuring unique stonework and gold accents. I felt it was distinctive enough—and a good fit for the atmosphere—so I used it for the walls in the tutorial section to keep the space from feeling too stark. Next, I took the materials for the barrier from the previous project and, after making a few minor adjustments, added it as well.</p>
+                    <p>Since the first level isn't vertical—even though the game is all about vertical levels—I decided I needed to explain that somehow. So, I decided to add the high tower the player will eventually climb. I created a model in Blender based on a Pinterest reference and placed it on the horizon making it very big. I added particles that fly out when the player collides with the magnet—simply by spawning a temporary prefab. This is because the magnetic ring effect doesn't appear immediately; it isn't always clear right away whether you've hit the surface or if you need to take action.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j36.jpg" alt="ASCENT//FLUX, art, part 2" loading="lazy"></figure>
@@ -912,9 +1066,9 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Interface, part 2</h5>
-                    <p>The interface took surprisingly long. The first versions were just bad, and I couldn't see why. Then I realized the glow in my reference came from color contrast, not real bloom, and that the reference itself was low quality. And the interface didn't have to be square: the game is about a sphere, so I used circles in the title and the pause menu, removed most of the glow, picked a clean font and gave the main menu its own scene with the sphere in it.</p>
-                    <p>The loading screen is just a small bar and an icon in the corner, to keep the whole game minimal.</p>
+                    <h5>UI 2</h5>
+                    <p>I struggled with the interface for a surprisingly long time. The first few versions were simply terrible, but I couldn't figure out why, since I was trying to replicate the UI from reference images. It finally dawned on me that the beautiful glow effect wasn't achieved through actual bloom, but rather through color contrast—and the fact that the reference image was of poor quality :&lt; Then I realized that the entire interface didn't have to be square-shaped. Since the game is about a sphere, there was nothing stopping me from using circular elements. So, I incorporated circular elements into both the title and the pause menu. I removed the glow effect from most of the sprites, keeping only a subtle gradient, and found a nice, clean, and uniform font. I also decided to give the main menu a full-fledged scene to set the right atmosphere, and I added the player's sphere to it.</p>
+                    <p>I also made the loading screen more minimalist. There's just a progress bar or a small spinning icon in the corner. Since I've tried to maintain a minimalist style throughout the game, this is the perfect approach.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/ascent-flux/j37.jpg" alt="ASCENT//FLUX, interface, part 2" loading="lazy"></figure>
@@ -943,7 +1097,10 @@
           <div class="card">
             <div class="cover"><img src="media/spider/cover.jpg" alt="ArachnOS cover" loading="lazy"></div>
             <h3 class="title"><a class="open" href="#spider">ArachnOS</a></h3>
+            <p class="theme"><code>own project</code><span class="short">Solo, prototype</span></p>
             <p class="pitch">A platformer where you play a spider with procedural legs.</p>
+            <p class="role"><b>My part</b> procedural IK, movement and physics, editor tool</p>
+            <ul class="tags"><li>Unity</li><li>Animation Rigging</li><li>Cinemachine</li><li>Blender</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="ArachnOS">
             <div class="detail-inner">
@@ -957,15 +1114,17 @@
                     <dt>Tools</dt><dd>Unity (Animation Rigging, Cinemachine), Blender</dd>
                     <dt>My part</dt><dd>Everything: model and rig, procedural IK, movement and physics, editor tool, level blockout</dd>
                   </dl>
-                  <p class="text">
-                    A platformer where you play a spider. In most games IK is only used for small things like feet on stairs. I wanted it to be the main thing, but the controls still had to be precise. The legs are procedural. A foot stays where it is until its target gets too far away, then it steps. Legs next to each other can't step at the same time, so the spider walks in diagonal pairs like real spiders. Slow steps looked weird, so step speed depends on movement speed. On slopes and stairs the body tilts with the legs.
-                  </p>
+                  <p class="text">A platformer where you play a spider with procedural legs. In most games IK is only used for small things like feet on stairs. I wanted it to be the main thing, while the controls stay precise.</p>
                   <p class="text">
                     The jump was the hardest part. A spring between the body and the legs looked nice, but it made the jump height random, which is bad for a platformer. So I split the spider in two: an invisible anchor with predictable physics, and the visible body that follows it on a soft spring. I also made an editor tool to set up a new spider model quickly, a test level and a small level in ruins.
                   </p>
                   <div class="go"></div>
                 </div>
                 <div class="clip"><video src="media/spider/clip.mp4" poster="media/spider/poster.jpg" autoplay="" muted="" loop="" playsinline="" controls="" preload="metadata"></video></div>
+              </div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Procedural legs with Two Bone IK: a foot stays until its target is too far away, then steps along a small arc.</li><li>Legs step in diagonal pairs like real spiders, and step speed depends on movement speed.</li><li>The body tilts and rises with the legs on slopes and stairs.</li><li>An editor tool that sets up a new spider model in a few seconds.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>Jump height changed every time because of a spring, so I split the spider into an invisible physics anchor and a visible body.</li><li>Feet check for walls with short side rays, so they land on the nearest free surface.</li><li>Before the real level I built a gym scene to measure the highest jump, the steps and the widest gap.</li><li>The level is in ruins: tilted slabs and debris show the legs better than flat platforms.</li></ul></section>
               </div>
               <h4>Screenshots</h4>
               <div class="shots"></div>
@@ -974,9 +1133,9 @@
                 <p class="jlog-note">A shortened version of my development journal.</p>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Rig and IK legs</h5>
-                    <p>I built a simple spider from cubes in Blender: one bone for the body and two bones for each leg. In Unity every leg got a Two Bone IK Constraint from the Animation Rigging package.</p>
-                    <p>Before writing the leg logic, I looked at how other games with procedural animation place their legs, for example Gecko Gods and Sticky Feet.</p>
+                    <h5>Inverse Kinematic Legs</h5>
+                    <p>I built simple spider model with just cubes in Blender. Armature has one bone for the body and two bones for each leg. I imported this model with bones into Unity and set up Two Bone IK Constraints with Animation Rigging pack.</p>
+                    <p>Before implementing this, I looked at how other procedural animation systems handle leg placement. Like Gecko Gods or Sticky Feet.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j01.jpg" alt="ArachnOS, cube model with bones in Blender" loading="lazy"></figure>
@@ -986,9 +1145,9 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Steps</h5>
-                    <p>Four points around the body raycast down and put the leg targets on the ground. The feet stay where they are, and when a target gets too far away, the foot moves to it.</p>
-                    <p>At first the legs slid toward the target instead of stepping, because the distance check ran every frame and switched the step on and off. Now the start and end of a step are locked when it begins, and the foot moves along a small sine arc.</p>
-                    <p>Then all four legs liked to step at once, which looked like a jump. I watched how real spiders walk: their legs move in diagonal pairs, much like animals with four legs. So a leg can only step if its neighbours are on the ground. I also made the steps much faster. I was afraid it would look jittery, but games with similar movement do the same, and the spider finally moved like a real one.</p>
+                    <p>I placed four points (blue) around the spider that raycast downwards to detect the ground and move the target points (yellow squares) to the ground surface. The red dots on the ground represent the foot positions in the IK system; they remain fixed on the ground regardless of the spider's movement. To take a step, the red dots check the distance to the targets, and if that distance becomes too great, they move toward them.</p>
+                    <p>However, there were a few issues. The first was that the leg would smoothly slide toward the target, slowing down, instead of taking a proper step. This happened because MoveTowards recalculated the distance every frame, causing the "take a step" condition to constantly toggle on and off during the movement. I solved this by locking in the step's start and end positions at the moment the step began, then executing the movement using Lerp with a progress value ranging from 0 to 1. I also added a slight vertical arc based on a sine wave to lift the leg, mimicking a real step.</p>
+                    <p>The second issue was that, during movement, the targets would often end up far away from the leg tips simultaneously; this caused all four legs to step at once, making the movement look more like a jump. I watched how spiders walk in real life. Their legs move in diagonal pairs—much like animals, only there are more of them. To solve this problem, I added a check for adjacent legs in the sequence. If the previous or next leg (the neighbors) is already in motion, the current leg cannot take a step. I looked at how this was handled in games with similar mechanics and discovered that the steps there are incredibly fast—almost imperceptible—yet they still look great. So, I adjusted the step speed to scale with the spider's movement speed and generally increased the speed of the legs. Contrary to my fears, the movement didn't look jittery; instead, the spider began to move just like a real one.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j03.jpg" alt="ArachnOS, raycast points and leg targets" loading="lazy"></figure>
@@ -998,9 +1157,9 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Camera, movement and hovering body</h5>
-                    <p>The spider always faces where the third-person camera looks (Cinemachine Orbital Follow). The camera matters a lot here, because the player has to see what the legs are doing. The body turns with a smooth rotation instead of snapping, which gives it weight.</p>
-                    <p>The body hovers at a fixed height above the ground and falls when there is nothing below. My first version moved the transform directly and could walk through walls, so I switched to a CharacterController with my own gravity and hover logic on top.</p>
+                    <h5>Movement, gravity and hovering body</h5>
+                    <p>For turning, I decided the spider's body should always face the direction the camera is looking. The camera itself is attached to the spider in a third-person view using Cinemachine's Orbital Follow. The camera is a crucial element of the game, as the key feature is the leg animation driven by Inverse Kinematics (IK). Player needs a third-person perspective to see the movement of the limbs and the character's positioning during parkour. I also used Quaternion.Lerp for smooth body rotation instead of a rigid lock, giving the spider a sense of weight.</p>
+                    <p>The spider's body needed to hover at a fixed height above the ground, rising and falling based on the terrain and leg positioning. At the same time, it had to be capable of falling during jumps or when there was no surface beneath it. In the first version, I moved the body by directly modifying transform.position. This method worked, but the spider could pass through walls because directly modifying transform.position bypasses collision detection. I then switched to using a CharacterController, which prevents passing through walls thanks to its collision handling, while still allowing me to implement custom gravity and hovering logic on top of it.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j06.jpg" alt="ArachnOS, spider walking in the test scene" loading="lazy"></figure>
@@ -1008,8 +1167,8 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Body tilt</h5>
-                    <p>To look natural on slopes and stairs, the body tilts toward the side where the legs are higher. The math was hard for me, and I used tutorials and AI to understand it. The first version only worked in one direction and flipped when I turned the camera, because I used the legs’ local coordinates. Switching to world-space vectors fixed it. The body also rises and lowers with the average height of the legs.</p>
+                    <h5>Body tilt based on leg height</h5>
+                    <p>To make the spider look natural on slopes and stairs, I decided to have its body tilt based on the height differences between its legs. If the legs on one side are higher than those on the other, the body tilts toward that side. I struggled with the math, but with the help of AI and tutorials, I managed to implement it. The first version didn't work quite right. It only functioned correctly when the spider was facing a specific direction. After rotating the camera, tilt would flip or behave strangely. The problem was that I was using leg coordinates in local space, causing the calculations to rotate along with the spider itself. So, I simply used the "forward" and "right" vectors in world space directly, and the spider began lifting its body correctly. In addition, I added a feature to adjust the spider's body height based on the leg heights, allowing it to smoothly rise or lower itself on inclined surfaces.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j07.jpg" alt="ArachnOS, body tilting on uneven ground" loading="lazy"></figure>
@@ -1017,8 +1176,8 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Walls</h5>
-                    <p>The body collider stops the spider, but the legs could still step into a wall. Now each raycast point sends short rays to the sides and moves back if it hits a wall, so the feet land on the nearest free surface.</p>
+                    <h5>Avoiding walls and edges</h5>
+                    <p>The spider itself could not pass through walls due to its body collider. However, the legs surrounding the spider could easily step into a wall. I added a check using short raycasts extending horizontally in four directions from each point. If a ray hits a wall, the point is shifted backward by exactly the depth of the intersection. When approaching a wall, the tips of the legs now step onto the nearest available surface.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j08.jpg" alt="ArachnOS, leg targets pushed out of a wall" loading="lazy"></figure>
@@ -1026,9 +1185,10 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Jump: the hardest problem</h5>
-                    <p>At first a jump just added upward speed, and a "hover spring" pulled the body back to its normal height. It gave a nice soft landing, but if you jumped again before the spring settled, the jump started from a different height. Jump height changed every time, and in a precision platformer like Celeste or Hollow Knight that feels unfair. Removing the spring made the spider stiff, like a placeholder with odd legs.</p>
-                    <p>So I split the spider into two parts. An invisible anchor does all the physics: it falls with gravity or snaps to the target height, with no spring. The target height is the average of all legs, so if one leg steps onto a ledge, the body rises by about a quarter of it. The visible body follows the anchor on a light spring, only up and down and within limits. The jump impulse goes to both, so the jump still feels sharp, and the spring only adds the springy feel.</p>
+                    <h5>Jumping: Hardest problem</h5>
+                    <p>In the initial version of the jump mechanic, pressing the spacebar simply applied an upward force to the body's vertical velocity, while a "hover spring" constantly tried to return the body to the ideal height relative to the legs. It also provided a soft landing: the spider would dip slightly upon impact before straightening back up. However, there was a problem with this approach. After landing, the spring needed time to return the body to its resting position. If the player jumped again before the spring stabilized, the body would be slightly higher or lower than usual. Since the jump impulse was applied from this variable position while the spring was still oscillating, the maximum jump height varied each time. This is important requirement for precision platformers (such as Celeste or Hollow Knight). Players need to be confident that identical actions yield identical results. Otherwise, jumps will feel unfair, not just simply challenging. On the other hand, abandoning the spring entirely made the spider's movement feel stiff and mechanical. It no longer felt like a spider, but rather a placeholder character with odd legs.</p>
+                    <p>I arrived at a solution by splitting the spider into two parts: First, an invisible "anchor" responsible for all physics and movement logic; And second, the visible body itself, which follows the anchor. The anchor's movement is completely predictable. It either falls under gravity or instantly snaps to the required height, without any spring mechanism involved. The target height is calculated based on data from downward-facing raycasts originating from each leg, by averaging their height readings. So, if only one leg steps onto a higher ledge, the spider rises by roughly a quarter of that ledge's height, rather than the full amount.</p>
+                    <p>There was also a minor issue where the body followed the anchor too smoothly during a sharp upward jump, so it didn't actually feel like a jump. I fixed this by simply passing the same jump impulse to the body itself along with the anchor, causing both of them to shoot upwards. The visible body follows the anchor—connected by a light spring—but moves only along the vertical axis and within a limited displacement range to prevent excessive swaying. This preserves that satisfying, springy feel without affecting the jumping physics.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j09.jpg" alt="ArachnOS, jump height diagram" loading="lazy"></figure>
@@ -1038,7 +1198,7 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Editor tool</h5>
-                    <p>I want to try spider models with different proportions, and setting each one up by hand took long and caused mistakes: bones for IK, raycast points for every leg and all the references in the controller. So I wrote a Unity editor tool. It finds the legs in the hierarchy, creates all helper objects, sets up the IK constraints and fills the controller. A new model is ready to play in a few seconds.</p>
+                    <p>Since I plan to test various spider models with different proportions, I realized I would have to repeat the same manual setup for each new model: assigning bones for IK, creating raycast points around the body for each leg, and linking all the elements in the controller's Inspector fields. This process is very time-consuming and prone to error. To solve this, I wrote a Unity editor script. It automatically locates the legs in the new model (based on their hierarchy position), creates all the helper objects for raycasting and IK, configures the Two Bone IK constraints, and populates all the references in the SpiderController script. This allows me to test a brand-new spider model in just a few seconds, rather than performing the setup manually every time.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j11.jpg" alt="ArachnOS, Spider Setup editor window" loading="lazy"></figure>
@@ -1047,7 +1207,7 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Gym level</h5>
-                    <p>For the level I read level design guides. One useful idea is a "gym": a separate test scene where you measure the character before building real levels. I built one with the highest object the spider can jump onto, the steps it climbs without stopping and the widest gap it can jump over. Without a human shape it is hard to judge scale, so I checked every size by playing, not by eye in the editor.</p>
+                    <p>I read through the level design guides and picked out a few key details. One key concept is the "proving ground" (or "gym") level. The guide explains that before building full-fledged levels, designers often create a dedicated area to place simple cubes and measure parameters like jump height and distance, as well as the maximum step height the character can clear unaided. I attempted to create something similar for my character in a separate scene: the highest object the spider can jump onto, the steps it can climb without obstruction, the widest gap it can leap across, and so on. Since my spider lacks a humanoid silhouette, I checked the scale of each platform and the distance between them directly using the spider itself in Play mode, rather than trying to gauge the dimensions "by eye" in the Scene view.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j12.jpg" alt="ArachnOS, gym test scene" loading="lazy"></figure>
@@ -1055,9 +1215,9 @@
                 </section>
                 <section class="jsec">
                   <div class="jtext">
-                    <h5>Level in the ruins</h5>
-                    <p>For the first real level I chose a ruined, post-apocalyptic world. Uneven, broken surfaces are the best place to show procedural legs, so instead of flat platforms I used tilted slabs, angled debris and piles of junk. They work like normal platforms but also explain why the world looks like this.</p>
-                    <p>The level is linear, so the player looks at the ground ahead and how the legs react to it, not at the map. Following the guides, I blocked it out with big shapes only and no decoration, and avoided sharp turns right after jumps, so the player keeps the flow.</p>
+                    <h5>Post-apocalyptic setting</h5>
+                    <p>I chose a post-apocalyptic setting—a ruined world composed of scattered debris and wreckage. A world filled with uneven, chaotic, and broken surfaces provides the perfect backdrop to showcase the game's unique mechanics. Instead of standard flat platforms, I used tilted slabs, angled debris, and piles of "junk." These serve the same gameplay functions while providing a logical explanation for the landscape's appearance.</p>
+                    <p>Consequently, the level turned out to be quite linear—more of a single, defined route than an open-world area. This allows the player to focus on the terrain directly ahead and observe how the spider's legs react to it, without being distracted by navigation or exploring side paths. At this stage, I avoided adding fine details or decorative elements, sticking instead to the large shapes that define the terrain. I tried to avoid sharp 90-degree turns immediately after a jump. I aimed for smoother trajectory curves so the player wouldn't lose momentum right after a challenging platforming section.</p>
                   </div>
                   <div class="jimgs">
                     <figure><img src="journals/spider/j13.jpg" alt="ArachnOS, level blockout in the ruins" loading="lazy"></figure>
@@ -1078,13 +1238,13 @@
     <section class="group" aria-labelledby="draw">
       <div class="group-head">
         <h2 id="draw">Drawings</h2>
-        <p>Some of my digital drawings.</p>
+        <p>Some of my digital drawings</p>
       </div>
       <div class="gallery">
-        <figure style="--r: 1.635"><img src="art/via-concept.jpg" alt="Via, character concept sheet: an undead girl who holds herself together with seams" loading="lazy" width="2600" height="1590"></figure>
-        <figure style="--r: 0.795"><img src="art/glowing-hands.jpg" alt="Girl with glowing hands, black and white" loading="lazy" width="1272" height="1600"></figure>
-        <figure style="--r: 1.328"><img src="art/boss.jpg" alt="Boss with antlers and a spear in a temple hall" loading="lazy" width="2000" height="1506"></figure>
-        <figure style="--r: 0.947"><img src="art/golem.jpg" alt="Girl with a glowing sword in front of a giant golem" loading="lazy" width="1705" height="1800"></figure>
+        <figure style="--r: 1.635; position: relative;"><img src="art/via-concept.jpg" alt="Via, character concept sheet: an undead girl who holds herself together with seams" loading="lazy" width="2600" height="1590"></figure>
+        <figure style="--r: 0.795; position: relative;"><img src="art/glowing-hands.jpg" alt="Girl with glowing hands, black and white" loading="lazy" width="1272" height="1600"></figure>
+        <figure style="--r: 1.328; position: relative;"><img src="art/boss.jpg" alt="Boss with antlers and a spear in a temple hall" loading="lazy" width="2000" height="1506"></figure>
+        <figure style="--r: 0.947; position: relative;"><img src="art/golem.jpg" alt="Girl with a glowing sword in front of a giant golem" loading="lazy" width="1705" height="1800"></figure>
       </div>
     </section>
 
@@ -1156,6 +1316,91 @@
     document.documentElement.style.overflow = 'hidden';
   });
 
+  // ----- cards: the gameplay clip plays on the cover while the mouse is over it -----
+  // (everything made here has the class ed-ui, so the editor never saves it into the file)
+  var canHover = window.matchMedia('(hover: hover)').matches;
+  document.querySelectorAll('.game').forEach(function (game) {
+    var card = game.querySelector('.card'), cover = card && card.querySelector('.cover');
+    var src = game.querySelector('.detail .clip video');
+    if (!cover || !src || !src.getAttribute('src')) return;
+    if (!canHover) return;
+    var v = null;
+    card.addEventListener('mouseenter', function () {
+      if (body.classList.contains('ed-on')) return;
+      if (!v) {
+        v = document.createElement('video');
+        v.className = 'prev ed-ui'; v.muted = true; v.loop = true; v.playsInline = true; v.preload = 'auto';
+        v.src = src.getAttribute('src');
+        v.addEventListener('playing', function () { v.classList.add('on'); });
+        cover.appendChild(v);
+      }
+      v.play().catch(function () {});
+    });
+    card.addEventListener('mouseleave', function () {
+      if (!v) return;
+      v.pause(); v.classList.remove('on');
+    });
+  });
+
+  // ----- first screen: the reel plays a few seconds of every game in turn -----
+  (function () {
+    var reel = document.querySelector('.reel'); if (!reel) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var list = [];
+    document.querySelectorAll('.game').forEach(function (g) {
+      var v = g.querySelector('.detail .clip video'), t = g.querySelector('.card .title'), th = g.querySelector('.card .theme code');
+      if (v && v.getAttribute('src') && t) list.push({ id: g.id, src: v.getAttribute('src'), poster: v.getAttribute('poster') || '', name: t.textContent.trim(), theme: th ? th.textContent.trim() : '' });
+    });
+    if (list.length < 2) return;
+    var frame = reel.querySelector('.reel-frame');
+    var cap = document.createElement('figcaption'); cap.className = 'ed-ui';
+    cap.innerHTML = '<span><a></a> <code></code></span><span class="reel-count"></span>';
+    reel.appendChild(cap); reel.classList.add('live');
+    var vids = [0, 1].map(function () {
+      var v = document.createElement('video'); v.className = 'ed-ui out'; v.muted = true; v.playsInline = true; v.preload = 'auto';
+      frame.appendChild(v); return v;
+    });
+    var i = -1, cur = 0, timer = null;
+    function label(k) {
+      var it = list[k], a = cap.querySelector('a');
+      a.textContent = it.name; a.href = '#' + it.id;
+      cap.querySelector('code').textContent = it.theme;
+      cap.querySelector('.reel-count').textContent = (k + 1) + ' / ' + list.length;
+    }
+    function next() {
+      clearTimeout(timer);
+      if (body.classList.contains('modal') || document.hidden) { timer = setTimeout(next, 2000); return; }
+      i = (i + 1) % list.length;
+      var nv = vids[1 - cur], ov = vids[cur], it = list[i];
+      nv.src = it.src; nv.poster = it.poster; nv.currentTime = 0;
+      nv.oncanplay = function () {
+        nv.oncanplay = null; nv.play().catch(function () {});
+        nv.classList.remove('out'); ov.classList.add('out');
+        setTimeout(function () { ov.pause(); }, 600);
+        cur = 1 - cur; label(i);
+        timer = setTimeout(next, 8000);
+      };
+      nv.load();
+    }
+    label(0); next();
+  })();
+
+  // ----- dev journal: a row of section names at the top, click to jump there -----
+  document.querySelectorAll('.jlog').forEach(function (log) {
+    var secs = log.querySelectorAll('.jsec');
+    if (secs.length < 3) return;
+    var nav = document.createElement('nav');
+    nav.className = 'jtoc ed-ui'; nav.setAttribute('aria-label', 'Journal sections');
+    secs.forEach(function (sec) {
+      var h = sec.querySelector('h5'); if (!h) return;
+      var a = document.createElement('a'); a.href = '#'; a.textContent = h.textContent.trim();
+      a.addEventListener('click', function (e) { e.preventDefault(); sec.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+      nav.appendChild(a);
+    });
+    var note = log.querySelector('.jlog-note');
+    log.insertBefore(nav, note ? note.nextSibling : log.firstChild);
+  });
+
   // ----- journal: click to zoom, drag to move -----
   document.querySelectorAll('.journal-view').forEach(function (view) {
     var down = false, moved = false, sx, sy, sl, st;
@@ -1198,7 +1443,7 @@
   var allowed = location.protocol === 'file:' || new URLSearchParams(location.search).has('edit');
   if (!allowed) return;
 
-  var TEXT = '.name, .intro, .group-head h2, .group-head p, .theme, .title, .pitch, .short, .facts dt, .facts dd, .text, .jtext h5, .jtext p, .jinsp h5, .jgroup h6, .jinsp figcaption, .jlog-note, .go a, .contacts a, .more a, .end span, .end a';
+  var TEXT = '.name, .hero-name, .role-line, .status li, .role, .intro, .group-head h2, .group-head p, .theme, .title, .pitch, .short, .facts dt, .facts dd, .text, .jtext h5, .jtext p, .jinsp h5, .jgroup h6, .jinsp figcaption, .jlog-note, .go a, .contacts a, .nav a, .more a, .end span, .end a';
   var newFiles = {};
   var on = false;
   var body = document.body;
@@ -1456,8 +1701,9 @@
       n.setAttribute('src', n.getAttribute('data-path')); n.removeAttribute('data-path');
     });
     clone.querySelectorAll('.game.open').forEach(function (n) { n.classList.remove('open'); });
+    clone.querySelectorAll('.reel.live').forEach(function (n) { n.classList.remove('live'); });
     clone.querySelectorAll('.journal-view.zoomed').forEach(function (n) { n.classList.remove('zoomed', 'dragging'); });
-    clone.querySelectorAll('figure[style]').forEach(function (n) { n.removeAttribute('style'); });
+    clone.querySelectorAll('figure[style]:not(.gallery figure)').forEach(function (n) { n.removeAttribute('style'); });
     var b = clone.querySelector('body');
     b.classList.remove('ed-on', 'modal');
     if (!b.getAttribute('class')) b.removeAttribute('class');
