@@ -144,6 +144,15 @@
     background: var(--deep); border: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--soft);
   }
 
+  /* the first three games in the grid are the featured ones: a taller cover and bigger text */
+  @media (min-width: 1001px) {
+    .grid:not(.rows) .game:nth-of-type(-n+3) .card .title { font-size: clamp(38px, 3.8vw, 54px); }
+    .grid:not(.rows) .game:nth-of-type(-n+3) .pitch { font-size: 18px; }
+    .grid:not(.rows) .game:nth-of-type(n+4) .cover { aspect-ratio: 3 / 2; }
+    .grid:not(.rows) .game:nth-of-type(n+4) .cover img { object-position: 50% 30%; }
+    .grid:not(.rows) .game:nth-of-type(n+4) .card .title { font-size: clamp(28px, 2.6vw, 36px); }
+  }
+
   /* other projects: long cards in one column, picture left, text in two parts */
   .rows { grid-template-columns: minmax(0, 1fr); }
   .rows .card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr); grid-template-rows: auto auto 1fr; }
@@ -335,7 +344,7 @@
     .hero-name { font-size: 72px; }
     .role-line { font-size: 20px; }
     .about { font-size: 16px; }
-    .grid { grid-template-columns: 1fr; gap: 16px; }
+    .grid, .grid:not(.rows) { grid-template-columns: minmax(0, 1fr); gap: 16px; }
     .detail .title { font-size: 64px; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -349,17 +358,16 @@
   <header class="top">
     <span class="name">Bogdan Margolin</span>
     <nav class="contacts" aria-label="Contacts">
-      <!-- <a href="cv.pdf">CV</a>  put back when cv.pdf is in the folder -->
+      <a href="cv.pdf" target="_blank" rel="noopener">CV</a>
       <a href="mailto:bogdan.margolin28@gmail.com">Email</a>
       <a href="https://key-keeper999.itch.io" target="_blank" rel="noopener">Itch.io</a>
-      <a href="https://github.com/KeyKeeper9999" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.artstation.com/key_keeper" target="_blank" rel="noopener">ArtStation</a>
     </nav>
   </header>
 
   <section class="hero" id="top">
     <div class="hero-text">
-      <p class="status">Looking for an internship from spring 2027</p>
+      <p class="status">Looking for an internship from February 2027, at least 16 weeks</p>
       <h1 class="hero-name">Bogdan Margolin</h1>
       <p class="role-line">Game designer: systems and gameplay</p>
       <p class="skills"><span>Gameplay systems</span><span>Unity and C#</span><span>3D characters and animation</span><span>Level design</span></p>
@@ -376,8 +384,8 @@
     <!-- ===================== GAME A WEEK ===================== -->
     <section class="group" id="gaw-section" aria-labelledby="gaw">
       <div class="group-head">
-        <h2 id="gaw">Game a Week</h2>
-        <p>Most of these were made in one week</p>
+        <h2 id="gaw">Game a Week course</h2>
+        <p>At university we get a theme and make a game, usually in one week</p>
       </div>
       <div class="grid">
 
@@ -389,7 +397,7 @@
             <p class="theme"><code>theme: horror</code><span class="short">Team of 3, 2 weeks</span></p>
             <p class="pitch">You deliver letters in an apartment block at night to the strange creatures...</p>
             <p class="role"><b>My part</b> concept, characters, animation, core systems</p>
-            <ul class="tags"><li>Unity</li><li>C#</li><li>Yarn Spinner</li><li>Blender</li></ul>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Yarn Spinner</li><li>Blender</li><li>FMOD</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Postscript">
             <div class="detail-inner">
@@ -401,14 +409,14 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>Narrative horror, dialogue-driven</dd>
                     <dt>Team</dt><dd>3 people, 2 weeks</dd>
-                    <dt>Tools</dt><dd>Unity, C#, Yarn Spinner, Blender</dd>
+                    <dt>Tools</dt><dd>Unity, C#, Yarn Spinner, Blender, FMOD</dd>
                     <dt>My part</dt><dd>Concept, my characters (Mr. Nobody, Greed, The Flower, Sixth Sense, the Trader, residents), character models and animation, core systems, code</dd>
                   </dl>
                   <p class="text">A horror game without monsters or jump scares. You are a postman delivering letters in an apartment block at night, and the tenants get stranger the higher you go. When you deliver a letter, that tenant disappears. The name of the game comes from this: a postscript is what you write after the end.</p>
                   <div class="go">
                     <a href="https://key-keeper999.itch.io/postscript" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
-                  <p class="text">The theme was horror, but I didn't want a classic horror with screamers and monsters running after you. I wanted something more like existential horror: the feeling of emptiness and that something is coming and you can't stop it.</p>
+                  <p class="text">The theme was horror, but I didn't want a classic horror with jump scares and monsters running after you. I wanted something more like existential horror: the feeling of emptiness and that something is coming and you can't stop it.</p>
                   <p class="text">I find this kind of horror more interesting and even scarier than just a boogeyman that runs around and that you forget after the game. Existential horror can stay in your head for a long time, and it partly applies to our reality. Skinamarink also really struck a chord with me. It's far scarier when there was never any chance of survival or escape.</p>
                   <p class="text">We decided that each person in the group would come up with their own characters, incorporating themes or fears that are significant to us, or that we simply found interesting to explore.</p>
                   <p class="text">Mr. Nobody is an all-powerful entity, and I decided to weave two dilemmas into his character, both about free will. The omnipotence paradox: can a god create a stone so heavy that even he cannot lift it? And Buridan's donkey, that starves to death because it cannot choose between two identical piles of hay.</p>
@@ -418,7 +426,7 @@
                 <div class="clip"><video src="media/postscript/clip.mp4" data-short="media/postscript/short.mp4" poster="media/postscript/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               <div class="glance">
                 <section><h4>What I did</h4><ul><li>Came up with the concept: quiet, existential horror where the job itself ends people's stories.</li><li>Wrote and designed my characters: Mr. Nobody, Greed, The Flower, Sixth Sense, the Trader and the residents.</li><li>Modeled, rigged and animated the characters in Blender, including a full hand rig and a face made of shapes for the Trader.</li><li>Built the core systems: dialogues in Yarn Spinner and one permanent scene with every floor loaded on top.</li></ul></section>
-                <section><h4>Key decisions</h4><ul><li>You only see the top letter in your stack, so you can't just try every door.</li><li>The elevator cab never moves. While its doors are closed, the old floor unloads and the new one loads.</li><li>All game state lives in dialogue variables, so there is no separate game manager.</li><li>Scenes are slow and quiet on purpose, so the player fills the gaps with imagination.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>You only see the top letter in your stack, so you can't just try every door.</li><li>Floors load while the elevator doors are closed, so the player never sees a loading screen.</li><li>A new item or quest is just one line in the dialogue file, so it was quick to add more to the story.</li><li>Scenes are slow and quiet on purpose, so the player fills the gaps with imagination.</li></ul></section>
               </div>
               </div>
               <h4>Screenshots</h4>
@@ -435,7 +443,7 @@
                 <section class="jsec">
                   <div class="jtext">
                     <h5>Idea</h5>
-                    <p>The theme was horror. I didn't want a classic horror with screamers and monsters running after you. I wanted something closer to SCP stories, but not a scary object in a box. More like existential horror: the feeling of emptiness and that something is coming and you can't stop it.</p>
+                    <p>The theme was horror. I didn't want a classic horror with jump scares and monsters running after you. I wanted something closer to SCP stories, but not a scary object in a box. More like existential horror: the feeling of emptiness and that something is coming and you can't stop it.</p>
                     <p>At first I only had examples of the feeling, not a game. Last Thursdayism, a donut that changes reality, a world where everyone is already dead, a purple raspberry on sticky tape... I rejected a lot of pitches with puzzles and anomaly spotting, they felt too grounded and mechanical.</p>
                     <p>I also enjoyed the feeling I got from games like Voices of the Void. There are many moments where you have to drive through a dark forest, traveling from one tower to another, unable to see a thing beyond the reach of your headlights. Even though you know perfectly well that there's nothing in the entire game that could jump out at you or cause you any harm, it still feels incredibly uncomfortable and frightening to move around—to the point where you just want to wait until morning. And as it turns out, achieving that kind of feeling is a lot more complicated than simply turning off the lights.</p>
                     <p>In the end I decided it will be mostly a walking sim through strange places with a little bit of gameplay, and the main thing will be atmosphere, story and characters. This time, I decided to focus more on the narrative, character modeling, and animation. As a result, I spent very little time on the code—implementing only the core systems.</p>
@@ -599,55 +607,6 @@
           </div>
         </article>
 
-        <!-- SNACKRIFICE -->
-        <article class="game" id="snackrifice">
-          <div class="card">
-            <div class="cover"><img src="media/snackrifice/cover.jpg" alt="Snackrifice cover" loading="lazy"></div>
-            <h3 class="title"><a class="open" href="#snackrifice">Snackrifice</a></h3>
-            <p class="theme"><code>theme: eat or die</code><span class="short">Team of 3, 1 week</span></p>
-            <p class="pitch">You lead a group of small creatures and collect food for a giant moth.</p>
-            <p class="role"><b>My part</b> gameplay systems and code, animation</p>
-            <ul class="tags"><li>Unity</li><li>C#</li></ul>
-          </div>
-          <div class="detail" role="dialog" aria-modal="true" aria-label="Snackrifice">
-            <div class="detail-inner">
-              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
-              <h3 class="title">Snackrifice</h3>
-              <p class="theme"><code>theme: eat or die</code></p>
-              <div class="body">
-                <div>
-                  <dl class="facts">
-                    <dt>Genre</dt><dd>Survival action-adventure</dd>
-                    <dt>Team</dt><dd>3 people, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity, C#</dd>
-                    <dt>My part</dt><dd>Gameplay systems and code, animations</dd>
-                  </dl>
-                  <p class="text">You lead a crowd of small creatures and bring food to a giant moth that controls them. Levels are rooms connected to each other.</p>
-                  <div class="go">
-                    <a href="https://amy-sparkle.itch.io/snackrifice" target="_blank" rel="noopener">Play on itch.io</a>
-                  </div>
-                </div>
-                <div class="clip"><video src="media/snackrifice/clip.mp4" data-short="media/snackrifice/short.mp4" poster="media/snackrifice/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
-              <div class="glance">
-                <section><h4>What I did</h4><ul><li>Programmed the gameplay systems.</li><li>Made the animations.</li><li>The visual art and models were made by my teammates.</li></ul></section>
-                <section><h4>Key decisions</h4><ul><li>Each creature carries one item, so a bigger crowd carries more, but it also gets hungry faster.</li><li>Players restarted to farm the first room, so I added a pit at the start where you fill the quota in one run.</li><li>The crowd blocked the camera. Instead of a shader fix, the crowd moves aside and the camera switches shoulders.</li></ul></section>
-              </div>
-              </div>
-              <h4>Screenshots</h4>
-              <div class="shots">
-                <figure><img src="media/snackrifice/shot-1.jpg" alt="Snackrifice, screenshot 1" loading="lazy"></figure>
-                <figure><img src="media/snackrifice/shot-2.jpg" alt="Snackrifice, screenshot 2" loading="lazy"></figure>
-                <figure><img src="media/snackrifice/shot-3.jpg" alt="Snackrifice, screenshot 3" loading="lazy"></figure>
-              </div>
-              <h4>Dev journal</h4>
-              <div class="journal">
-                <div class="journal-view"></div>
-                <p class="journal-note">Click to zoom in, then drag to move around.</p>
-              </div>
-            </div>
-          </div>
-        </article>
-
         <!-- ROUND THE TABLE -->
         <article class="game" id="round-the-table">
           <div class="card">
@@ -667,7 +626,7 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>Arcade shooter</dd>
                     <dt>Team</dt><dd>Solo, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity, C#, Blender</dd>
+                    <dt>Tools</dt><dd>Unity, C#, Blender, ProBuilder</dd>
                     <dt>AI help</dt><dd>Additional levels and music made with AI assistance</dd>
                   </dl>
                   <p class="text">You are a round table with a pistol on top, and you can't move. You turn with the mouse wheel and shoot with the left button.<br>The table cannot move like a human, so control is possible only via the mouse.</p>
@@ -675,7 +634,7 @@
                     <a href="https://key-keeper999.itch.io/round-the-table" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                   <p class="text">Nothing came to mind all day, so I decided to stop trying to come up with a "game" in the traditional sense and just focus on something completely absurd involving a wheel. That's when I thought of a spinning table. But what can a player do when he can choose where to look and can't move? Shoot at that spot, of course! <br><br>But if the player is a table, it would be strange to give it the same controls as a regular character. And how could we control the rotation of a flat table?<br><br>But we already have the wheel in our controls. The mouse wheel, which is, well, a wheel, and it spins.</p>
-                  <p class="text">The visuals are minimalist: low-poly with flat colors. I painted the enemies red like in Superhot, so the player immediately knows what to do without a tutorial. <br><br>To add more variety to the game in an even more unusual and absurd way I mode a customization. For table, gun and items on the table. The simple graphics allowed me to quickly model more skins and new materials.<br><br>Initially, I wanted the interface to look cartoonish, but that made the game feel too simplistic and unserious, so I settled on a style with a touch of noir.</p>
+                  <p class="text">The visuals are minimalist: low-poly with flat colors. I painted the enemies red like in Superhot, so the player immediately knows what to do without a tutorial. <br><br>To add more variety to the game in an even more unusual and absurd way I made customization for the table, the gun and the items on the table. The simple graphics allowed me to quickly model more skins and new materials.<br><br>Initially, I wanted the interface to look cartoonish, but that made the game feel too simplistic and unserious, so I settled on a style with a touch of noir.</p>
                 </div>
                 <div class="clip"><video src="media/round-the-table/clip.mp4" data-short="media/round-the-table/short.mp4" poster="media/round-the-table/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               <div class="glance">
@@ -841,188 +800,6 @@
           </div>
         </article>
 
-        <!-- ONCE ARMED -->
-        <article class="game" id="once-armed">
-          <div class="card">
-            <div class="cover"><img src="media/once-armed/cover.jpg" alt="Once Armed cover" loading="lazy"></div>
-            <h3 class="title"><a class="open" href="#once-armed">Once Armed</a></h3>
-            <p class="theme"><code>theme: one button</code><span class="short">Solo, 1 week</span></p>
-            <p class="pitch">You are the last operator of an interplanetary cannon and shoot at targets you can't see.</p>
-            <ul class="tags"><li>Unity</li><li>C#</li><li>Blender</li></ul>
-          </div>
-          <div class="detail" role="dialog" aria-modal="true" aria-label="Once Armed">
-            <div class="detail-inner">
-              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
-              <h3 class="title">Once Armed</h3>
-              <p class="theme"><code>theme: one button</code></p>
-              <div class="body">
-                <div>
-                  <dl class="facts">
-                    <dt>Genre</dt><dd>One-button arcade</dd>
-                    <dt>Team</dt><dd>Solo, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity, C#, Blender</dd>
-                    <dt>AI help</dt><dd>Distant objects filling the void of the megastructure</dd>
-                  </dl>
-                  <p class="text">You are the one-armed operator of an interplanetary cannon. Command is unable to evacuate you, so you must keep firing at targets to ward off "The Thing" that is coming to your position.</p>
-                  <p class="text">Fish out power cells from the reservoir, load the cannon, aim at the required coordinates, and fire, until you are evacuated, or until The Thing reaches you...</p>
-                  <div class="go">
-                    <a href="https://key-keeper999.itch.io/once-armed" target="_blank" rel="noopener">Play on itch.io</a>
-                  </div>
-                  <p class="text">The theme was about using a single button to control the game. I decided to create a game where everything is handled via the left mouse button. And variety in the controls is achieved by requiring the player to rotate, drag, or spin the objects themselves.<br><br>The idea for the massive cannon itself also stemmed from the concept of "one big red button," keeping with the theme. The game Iron Nest immediately came to mind. <br>So, I added more mechanics, levers, and steps to meet the charging requirements, and, ultimately, to fire the weapon, to hihglight stange the controls.<br><br>Also one of my earlier ideas involved fishing, so I decided to integrate that mechanic into the process of firing an interplanetary cannon. <br>The dark, metallic atmosphere is inspired by games like Kletka and Voices of the Void.</p>
-                  <p class="text">At first the game was rather monotonous, and there wasn't much point in playing. So I came up with the idea of making "The Thing" that would approach our position, and the player's goal became to survive as long as possible.</p>
-                </div>
-                <div class="clip"><video src="media/once-armed/clip.mp4" data-short="media/once-armed/short.mp4" poster="media/once-armed/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
-              <div class="glance">
-                <section><h4>What I did</h4><ul><li>Made the whole game alone in one week: design, code and art.</li><li>Claude helped with the distant objects filling the void of the megastructure</li></ul></section>
-                <section><h4>Key decisions</h4><ul><li>You never see the targets. Printed reports say hit or miss, and they come late.</li><li>Every shot pushes the threat back a bit and a hit pushes it more, so the point is to shoot well, not just to count hits.</li><li>Loading the energy cells works like fishing. It's a bit absurd, but I liked it.</li></ul></section>
-              </div>
-              </div>
-              <h4>Screenshots</h4>
-              <div class="shots">
-                <figure><img src="media/once-armed/shot-1.jpg" alt="Once Armed, screenshot 1" loading="lazy"></figure>
-                <figure><img src="media/once-armed/shot-2.jpg" alt="Once Armed, screenshot 2" loading="lazy"></figure>
-                <figure><img src="media/once-armed/shot-3.jpg" alt="Once Armed, screenshot 3" loading="lazy"></figure>
-                <figure><img src="media/once-armed/shot-4.jpg" alt="Once Armed, screenshot 4" loading="lazy"></figure>
-              </div>
-              <h4>Dev journal</h4>
-              <div class="jlog">
-                <p class="jlog-note">A shortened version of my development journal.</p>
-                <section class="jsec">
-                  <div class="jtext">
-                    <h5>Idea</h5>
-                    <p>Once the limitations were explained in class, the idea came to me quickly) I decided to create a game about operating a piece of machinery using only one hand—specifically, by pressing a big red button to trigger the mechanism. The game Iron Nest immediately came to mind, so I decided to make the button-press trigger the launch of a projectile. The dark, metallic atmosphere reminded me of games like Kletka and Voices of the Void, so I drew some inspiration for the visual style and certain concepts from them. As with my previous project, I’ve opted to make the process a bit absurd—just to keep things interesting and varied. One of my earlier ideas involved fishing, so I decided to integrate that mechanic into the process of firing an interplanetary cannon. Now, the projectiles are "grown" in a tank of liquid; before loading the cannon, you have to fish them out—only then can you load and fire.</p>
-                    <p>The core concept is this: you play as a one-armed operator of a massive interplanetary cannon. You’re shackled to a chair, and your only way to move or interact is by pressing buttons. You receive coordinates for your target, fish the appropriate projectile out of the tank, load it, aim, and fire.</p>
-                  </div>
-                  <div class="jinsp">
-                    <h5>Inspiration</h5>
-                    <div class="jgroups">
-                    <div class="jgroup">
-                      <h6>Atmosphere / Style</h6>
-                      <div class="jimgs">
-                        <figure><img src="journals/once-armed/insp-voices-of-the-void.jpg" style="width: 91px" alt="Voices of the Void" loading="lazy"></figure>
-                        <figure><img src="journals/once-armed/insp-iron-lung.jpg" style="width: 104px" alt="Iron Lung" loading="lazy"></figure>
-                        <figure><img src="journals/once-armed/insp-kletka.jpg" style="width: 112px" alt="Kletka" loading="lazy"></figure>
-                      </div>
-                    </div>
-                    <div class="jgroup">
-                      <h6>Mechanics / Gameplay</h6>
-                      <div class="jimgs">
-                        <figure><img src="journals/once-armed/insp-iron-nest.jpg" style="width: 107px" alt="Iron Nest" loading="lazy"></figure>
-                        <figure><img src="journals/once-armed/insp-pvkk.jpg" style="width: 107px" alt="PVKK" loading="lazy"></figure>
-                        <figure><img src="journals/once-armed/insp-voices-of-the-void.jpg" style="width: 91px" alt="Voices of the Void" loading="lazy"></figure>
-                        <figure><img src="journals/once-armed/insp-iron-lung.jpg" style="width: 104px" alt="Iron Lung" loading="lazy"></figure>
-                      </div>
-                    </div>
-                    <div class="jgroup">
-                      <h6>Level design</h6>
-                      <div class="jimgs">
-                        <figure><img src="journals/once-armed/insp-iron-lung.jpg" style="width: 104px" alt="Iron Lung" loading="lazy"></figure>
-                        <figure><img src="journals/once-armed/insp-iron-nest.jpg" style="width: 107px" alt="Iron Nest" loading="lazy"></figure>
-                      </div>
-                    </div>
-                    </div>
-                  </div>
-                </section>
-                <section class="jsec">
-                  <div class="jtext">
-                    <h5>Prototype and Core Mechanics</h5>
-                    <p>To begin with, I wanted to understand how clicking on 3D objects in a scene using the mouse works. Fortunately, Unity has a built-in feature for this, so I didn’t have to write my own raycasting system, drag-detection logic, and so on.</p>
-                    <p>I decided to start with what turned out to be the most challenging part: implementing object dragging with the mouse while accounting for Rigidbody. I tried various approaches and consulted many tutorials before settling on a solution: placing an invisible plane in front of the player's camera, casting a ray from the mouse position through the camera onto that plane, and determining the intersection point. The object being held by the player is then pulled toward that point.</p>
-                    <p>However, simply dragging the object would cause it to align its center with the mouse cursor, rather than the specific point where it was grabbed. To fix this, when an object is picked up, a Joint is created at the exact point of contact; it is this joint that gets pulled toward the mouse position.</p>
-                    <p>The player sits in a rotating chair in front of a control panel. I didn't want free mouse look, so the chair turns exactly 90 degrees left or right, and there is one more button to look up, where the panel with the sky screen will be. To make the camera feel less static, it peeks slightly toward the cursor when you move it to the edge of the screen. I did that with Cinemachine's Pan Tilt. Aiming works like this: the target's coordinates appear on monitor. A sky camera moves along X and Y with forward, back and stop buttons, and it has inertia, so you can't just stop exactly where you need to. Every target also has a size, which is the radius that counts as a hit. All the buttons on the panel are physical. They are pushed in with a small press animation, and every interaction goes through the EventSystem with a Physics Raycaster.</p>
-                    <p>The missions manager picks a random target, and when you fire, it compares the sky camera's position with the target. The result isn't shown right away. Instead it goes into a list of pending reports, each with a random delay. When the time comes, the printer prints a paper with something like:<br>REPORT<br>TARGET #3<br>MISS<br>DEVIATION: 12.4</p>
-                  </div>
-                  <div class="jimgs">
-                    <figure><img src="journals/once-armed/j02.jpg" alt="Once Armed, main control panel" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j03.jpg" alt="Once Armed, sky screen for aiming" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j04.jpg" alt="Once Armed, printed report" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j01.jpg" alt="Once Armed, code for dragging objects" loading="lazy"></figure>
-                  </div>
-                </section>
-                <section class="jsec">
-                  <div class="jtext">
-                    <h5>Art and Level</h5>
-                    <p>I started by figuring out how these PS1-style, stylized textures are created in games like this. I’d tried to recreate this look before, but hadn’t succeeded—though I’m not sure why, as it turned out to be much simpler than I’d thought. :\ I just took some standard textures from BlenderKit, downscaled them to a 64x64 resolution, and set the display mode to disable anti-aliasing. Combine that with low-poly models, and I ended up with something very close to the style I was aiming for.</p>
-                    <p>Finally, I’ll lower the render resolution and then upscale it to achieve that authentic PS1 effect.</p>
-                    <p>I began assembling the entire level directly in Blender, having first mapped it out using blocks in Unity. I modeled a platform, a room, and some basic control panels, along with a reservoir.</p>
-                    <p>Initially, I created a standard room with a window overlooking the cannon, but I quickly realized it didn’t achieve the effect I was aiming for. I decided to make the platform open-air, yet I still wanted to evoke a sense of unease and confinement—even within such a massive structure—given the player’s limited range of movement. To achieve this, I set out to fill the empty space around the platform with beams, gears, pipes, and similar elements; this would maintain the openness of the platform itself while making the surrounding environment feel enclosed. I struggled to fill the space effectively, and it was taking up far too much time.</p>
-                    <p>Eventually, I gave up and brought Claude into the process. It proved much faster and more adept at filling the space with a chaotic array of unusual shapes, so I kept its layout—retaining only my own models for the panels, the platform, and the base of the cannon. I also decided not to show the entire cannon. As an interplanetary weapon, it would be colossal in scale; therefore, the player only sees its base—which spins and shakes—rather than the barrel itself. (Also, I simply couldn’t figure out how to animate its rotation without compromising the spatial logic of the surrounding environment.)</p>
-                  </div>
-                  <div class="jimgs">
-                    <figure><img src="journals/once-armed/j05.jpg" alt="Once Armed, crate with a PS1-style texture" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j06.jpg" alt="Once Armed, crate material in Blender" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j07.jpg" alt="Once Armed, platform in Blender" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j08.jpg" alt="Once Armed, level in Blender" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j09.jpg" alt="Once Armed, platform in the game" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j10.jpg" alt="Once Armed, old version of main panel" loading="lazy"><figcaption>Old version of main panel. Doesn't look like panel</figcaption></figure>
-                  </div>
-                </section>
-                <section class="jsec">
-                  <div class="jtext">
-                    <h5>Modules</h5>
-                    <p>In the end, I had five main modules in the game. I wrote a separate controller for each one to avoid confusion. They only exchange variables when necessary. And there were fewer of them than I expected.</p>
-                    <p>In the fishing module, the player fishes for cells, loads their energy into the gun via the charging module, aims at coordinates using the aiming module, and fires using the main panel, checking the new coordinates and charge type. The scale modules simply show how close the item is, and there's an exit button.</p>
-                    <p>I mostly built logic in modules based on states. A simple enum that switches to the next state in turn depending on the required events.</p>
-                  </div>
-                  <div class="jimgs">
-                    <figure><img src="journals/once-armed/j11.jpg" alt="Once Armed, code with module states" loading="lazy"></figure>
-                  </div>
-                </section>
-                <section class="jsec">
-                  <div class="jtext">
-                    <h5>Fishing module</h5>
-                    <p>I clearly wouldn't have had time to create any particularly complex and variable systems like in Iron Nest to make the game interesting. So I decided to focus on the unusual and absurd nature of the processes themselves, which I would have time to implement at all.</p>
-                    <p>One of the first ideas for the theme was fishing, and I came up with the idea of catching projectiles from a reservoir where they are grown or loaded.</p>
-                    <p>I tried to make the fishing module resemble large hooks from fishing boats for authenticity and to immediately indicate that this is fishing and not just retrieving projectiles from somewhere with a claw.</p>
-                    <p>I made the rope using a simple line renderer. At first, I wanted to add segments to it so it would bend like a real rope, but it would almost always be elongated, and rope physics could lead to bugs and unpredictable fishing. So I simply gave the hook a spring at the beginning of the rope and drew a line with the renderer from the beginning to the hook itself, which already has physics.</p>
-                    <p>To make the drawing a little more complex, I added a window for when to start twisting to catch the charge cell, as well as rope tension so that if you twist too much, the cell might break off the hook. I also added several cell types using a simple enum and recoloring their materials to avoid creating separate prefabs.</p>
-                  </div>
-                  <div class="jimgs">
-                    <figure><img src="journals/once-armed/j12.jpg" alt="Once Armed, fishing module" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j13.jpg" alt="Once Armed, cell on the hook" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j14.jpg" alt="Once Armed, cell types" loading="lazy"></figure>
-                  </div>
-                </section>
-                <section class="jsec">
-                  <div class="jtext">
-                    <h5>Charging module</h5>
-                    <p>At first, I assumed the cells would be the projectiles themselves. But the interplanetary cannon is huge, and such small projectiles would be odd. And delivering the projectiles to it, given its limited movement, would be problematic. I'd have to either make pipes or throw it somewhere. So I decided to make them not projectiles, but cells with a specific energy type that needs to be loaded into the cannon itself.</p>
-                    <p>To complicate the process, I decided to make it more fun and interactive. You have to load the cell, secure it, lower the pump, and press a button. And when you release it, it flies out comically, like a shell casing.</p>
-                  </div>
-                  <div class="jimgs">
-                    <figure><img src="journals/once-armed/j15.jpg" alt="Once Armed, charging module" loading="lazy"></figure>
-                  </div>
-                </section>
-                <section class="jsec">
-                  <div class="jtext">
-                    <h5>The Thing</h5>
-                    <p>I noticed the game was rather monotonous, and there wasn't much point in playing. There were no rewards, the progression wasn't particularly long or engaging, and you can't just shoot endlessly to complete the game.</p>
-                    <p>So I decided to add some incentive at the end, if I could find time. Given the space theme and the surrounding atmosphere, I came up with the idea of making "The Thing" that would approach our position and then rebound with every shot.</p>
-                    <p>So the player's goal would be to survive as long as possible, while command kept promising to save them, but never did.</p>
-                    <p>But then it would be easy to live without anything, just by constantly firing white energy. So I had to slightly rework the cell system. You can only fire if you've charged any of the cells, and the success of a mission now depends not only on the correct coordinates but also on whether the player used the right projectile type. So, it will take longer to find new cells.</p>
-                    <p>Also, the "Thing" itself now recoils differently when fired. With the wrong coordinates and projectile type, it only recoils slightly, so spamming random shots won't work. But with the right coordinates or projectile type, it will recoil more, and even more with both.</p>
-                  </div>
-                  <div class="jimgs">
-                    <figure><img src="journals/once-armed/j17.jpg" alt="Once Armed, scale module" loading="lazy"></figure>
-                    <figure><img src="journals/once-armed/j18.jpg" alt="Once Armed, monitor with the next target" loading="lazy"></figure>
-                  </div>
-                </section>
-                <section class="jsec">
-                  <div class="jtext">
-                    <h5>Tutorial</h5>
-                    <p>I made the tutorial at the very last minute, so I didn't have much time to polish it.</p>
-                    <p>I wrote the lines directly into the script, and the stages that would switch depending on the player's actions were simply switched to the next index and placed into all the necessary module scripts where they switched states.</p>
-                    <p>I decided to add a bit of exposition to the tutorial itself and generally make it clear to the player that the strange controls are due to the character's lack of limbs, but I don't think that's entirely clear)</p>
-                  </div>
-                  <div class="jimgs">
-                    <figure><img src="journals/once-armed/j19.jpg" alt="Once Armed, tutorial" loading="lazy"></figure>
-                  </div>
-                </section>
-              </div>
-            </div>
-          </div>
-        </article>
-
         <!-- ASCENT//FLUX -->
         <article class="game" id="ascent-flux">
           <div class="card">
@@ -1042,20 +819,23 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>Physics platformer</dd>
                     <dt>Team</dt><dd>Solo, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity, C#</dd>
+                    <dt>Tools</dt><dd>Unity, C#, Blender, Photoshop</dd>
                   </dl>
                   <p class="text">You are a magnetic ball. You launch yourself like a golf ball and stick to magnetic surfaces, higher and higher up a tower.</p>
                   <div class="go">
                     <a href="https://key-keeper999.itch.io/ascentflux" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
-                  <p class="text">The idea was jumping from walls and platforms up and up in a vertical thin space. The challenge lies in calculating the distance and figuring out exactly where and how to launch yourself. It's like in sniper games, where you don't aim directly at the target but slightly above it.</p>
+                  <p class="text">The idea came from golf games. But I wanted to do something more interesting. So, instead of launching a ball far away, I made the player character the ball itself which "jumps".</p>
+                  <p class="text">Additionally, to add more variety, I decided to include surfaces that the player can attach to, allowing for more active movement in three dimensions rather than just horizontally.</p>
+                  <p class="text">The challenge lies in calculating the distance and figuring out exactly where and how to launch yourself. It's like in sniper games, where you don't aim directly at the target but slightly above it.</p>
+                  <p class="text">I also partially incorporated an idea from "Getting Over It": if the player slips, they might fall all the way down, forcing them to start again. Or they might manage to grab onto something.</p>
                   <p class="text">I wanted to clearly distinguish between magnetic and non-magnetic surfaces using color, so the player wouldn't have to guess which was which: magnets are made of black metal, and the environment is white stone.</p>
                   <p class="text">Later I added attraction anchors. Without them, the game would simply consist of launching the ball and waiting for it to come to a stop. With them, players can interact with the level even while the ball is in flight, which changes the game's tempo.</p>
                 </div>
                 <div class="clip"><video src="media/ascent-flux/clip.mp4" data-short="media/ascent-flux/short.mp4" poster="media/ascent-flux/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               <div class="glance">
                 <section><h4>What I did</h4><ul><li>Made the whole game alone: custom gravity, controls, two levels, art, effects and interface.</li><li>A shooting mode: you aim from the ball's point of view, and the crosshair segments spin faster with more power.</li><li>Effects that explain the rules: a wave ring when the ball sticks to a magnet, and an explosion on death.</li><li>Attraction anchors, so you can save at a checkpoint without landing on a tiny pad.</li></ul></section>
-                <section><h4>Key decisions</h4><ul><li>There is no trajectory line, so you learn the distances by feel.</li><li>The tutorial is horizontal and uses icons only, no text, before vertical magnets come in.</li><li>Playtesters thought they jumped from the wrong spot, but they needed less power, so I rebuilt the first jump.</li><li>Testers held the anchor button instead of tapping it, so I added a safe row of anchors before the first risky jump.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>There is no trajectory line, so you learn the distances by feel.</li><li>The tutorial is horizontal: first you learn to jump, then vertical magnets come in.</li><li>Attraction anchors make the gameplay more dynamic.</li><li>Playtesters thought they jumped from the wrong spot, but they needed less power, so I rebuilt the first jump.</li><li>Testers held the anchor button instead of tapping it, so I added a safe row of anchors before the first risky jump.</li></ul></section>
               </div>
               </div>
               <h4>Screenshots</h4>
@@ -1241,6 +1021,237 @@
           </div>
         </article>
 
+        <!-- SNACKRIFICE -->
+        <article class="game" id="snackrifice">
+          <div class="card">
+            <div class="cover"><img src="media/snackrifice/cover.jpg" alt="Snackrifice cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#snackrifice">Snackrifice</a></h3>
+            <p class="theme"><code>theme: eat or die</code><span class="short">Team of 3, 1 week</span></p>
+            <p class="pitch">You lead a group of small creatures and collect food for a giant moth.</p>
+            <p class="role"><b>My part</b> mechanics design, code, animation, sound</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>FMOD</li></ul>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Snackrifice">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">Snackrifice</h3>
+              <p class="theme"><code>theme: eat or die</code></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>Survival action-adventure</dd>
+                    <dt>Team</dt><dd>3 people, 1 week</dd>
+                    <dt>Tools</dt><dd>Unity, C#, FMOD</dd>
+                    <dt>My part</dt><dd>Mechanics design, gameplay systems and code, animations, sound design</dd>
+                  </dl>
+                  <p class="text">You lead a crowd of small creatures and bring food to a giant moth that controls them. Levels are rooms connected to each other.</p>
+                  <div class="go">
+                    <a href="https://amy-sparkle.itch.io/snackrifice" target="_blank" rel="noopener">Play on itch.io</a>
+                  </div>
+                </div>
+                <div class="clip"><video src="media/snackrifice/clip.mp4" data-short="media/snackrifice/short.mp4" poster="media/snackrifice/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Designed the mechanics: the crowd that follows you, hunger and the food quota that grows every round.</li><li>Programmed the crowd, picking up and throwing items, feeding the moth and the camera.</li><li>Made the animations.</li><li>Did the sound design in FMOD.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>Each creature carries one item, so a bigger crowd carries more, but it also gets hungry faster.</li><li>Players restarted to farm the first room, so I added a pit at the start where you fill the quota in one run.</li><li>The crowd blocked the view, so now it moves aside and the camera switches shoulders.</li></ul></section>
+              </div>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/snackrifice/shot-1.jpg" alt="Snackrifice, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/snackrifice/shot-2.jpg" alt="Snackrifice, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/snackrifice/shot-3.jpg" alt="Snackrifice, screenshot 3" loading="lazy"></figure>
+              </div>
+              <h4>Dev journal</h4>
+              <div class="journal">
+                <div class="journal-view"></div>
+                <p class="journal-note">Click to zoom in, then drag to move around.</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ONCE ARMED -->
+        <article class="game" id="once-armed">
+          <div class="card">
+            <div class="cover"><img src="media/once-armed/cover.jpg" alt="Once Armed cover" loading="lazy"></div>
+            <h3 class="title"><a class="open" href="#once-armed">Once Armed</a></h3>
+            <p class="theme"><code>theme: one button</code><span class="short">Solo, 1 week</span></p>
+            <p class="pitch">You are the last operator of an interplanetary cannon and shoot at targets you can't see.</p>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>Blender</li><li>FMOD</li></ul>
+          </div>
+          <div class="detail" role="dialog" aria-modal="true" aria-label="Once Armed">
+            <div class="detail-inner">
+              <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
+              <h3 class="title">Once Armed</h3>
+              <p class="theme"><code>theme: one button</code></p>
+              <div class="body">
+                <div>
+                  <dl class="facts">
+                    <dt>Genre</dt><dd>One-button arcade</dd>
+                    <dt>Team</dt><dd>Solo, 1 week</dd>
+                    <dt>Tools</dt><dd>Unity, C#, Blender, FMOD</dd>
+                    <dt>AI help</dt><dd>Distant objects filling the void of the megastructure</dd>
+                  </dl>
+                  <p class="text">You are the one-armed operator of an interplanetary cannon. Command is unable to evacuate you, so you must keep firing at targets to ward off "The Thing" that is coming to your position.</p>
+                  <p class="text">Fish out power cells from the reservoir, load the cannon, aim at the required coordinates, and fire, until you are evacuated, or until The Thing reaches you...</p>
+                  <div class="go">
+                    <a href="https://key-keeper999.itch.io/once-armed" target="_blank" rel="noopener">Play on itch.io</a>
+                  </div>
+                  <p class="text">The theme was about using a single button to control the game. I decided to create a game where everything is handled via the left mouse button. And variety in the controls is achieved by requiring the player to rotate, drag, or spin the objects themselves.<br><br>The idea for the massive cannon itself also stemmed from the concept of "one big red button," keeping with the theme. The game Iron Nest immediately came to mind. <br>So, I added more mechanics, levers, and steps to meet the charging requirements, and, ultimately, to fire the weapon, to highlight the strange controls.<br><br>Also one of my earlier ideas involved fishing, so I decided to integrate that mechanic into the process of firing an interplanetary cannon. <br>The dark, metallic atmosphere is inspired by games like Kletka and Voices of the Void.</p>
+                  <p class="text">At first the game was rather monotonous, and there wasn't much point in playing. So I came up with the idea of making "The Thing" that would approach our position, and the player's goal became to survive as long as possible.</p>
+                </div>
+                <div class="clip"><video src="media/once-armed/clip.mp4" data-short="media/once-armed/short.mp4" poster="media/once-armed/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
+              <div class="glance">
+                <section><h4>What I did</h4><ul><li>Made the whole game alone in one week: design, code and art.</li><li>Claude helped with the distant objects filling the void of the megastructure</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>You never see the targets. Printed reports say hit or miss, and they come late.</li><li>Every shot pushes the threat back a bit and a hit pushes it more, so the point is to shoot well, not just to count hits.</li><li>Loading the energy cells works like fishing. It's a bit absurd, but I liked it.</li></ul></section>
+              </div>
+              </div>
+              <h4>Screenshots</h4>
+              <div class="shots">
+                <figure><img src="media/once-armed/shot-1.jpg" alt="Once Armed, screenshot 1" loading="lazy"></figure>
+                <figure><img src="media/once-armed/shot-2.jpg" alt="Once Armed, screenshot 2" loading="lazy"></figure>
+                <figure><img src="media/once-armed/shot-3.jpg" alt="Once Armed, screenshot 3" loading="lazy"></figure>
+                <figure><img src="media/once-armed/shot-4.jpg" alt="Once Armed, screenshot 4" loading="lazy"></figure>
+              </div>
+              <h4>Dev journal</h4>
+              <div class="jlog">
+                <p class="jlog-note">A shortened version of my development journal.</p>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Idea</h5>
+                    <p>Once the limitations were explained in class, the idea came to me quickly) I decided to create a game about operating a piece of machinery using only one hand—specifically, by pressing a big red button to trigger the mechanism. The game Iron Nest immediately came to mind, so I decided to make the button-press trigger the launch of a projectile. The dark, metallic atmosphere reminded me of games like Kletka and Voices of the Void, so I drew some inspiration for the visual style and certain concepts from them. As with my previous project, I’ve opted to make the process a bit absurd—just to keep things interesting and varied. One of my earlier ideas involved fishing, so I decided to integrate that mechanic into the process of firing an interplanetary cannon. Now, the projectiles are "grown" in a tank of liquid; before loading the cannon, you have to fish them out—only then can you load and fire.</p>
+                    <p>The core concept is this: you play as a one-armed operator of a massive interplanetary cannon. You’re shackled to a chair, and your only way to move or interact is by pressing buttons. You receive coordinates for your target, fish the appropriate projectile out of the tank, load it, aim, and fire.</p>
+                  </div>
+                  <div class="jinsp">
+                    <h5>Inspiration</h5>
+                    <div class="jgroups">
+                    <div class="jgroup">
+                      <h6>Atmosphere / Style</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/once-armed/insp-voices-of-the-void.jpg" style="width: 91px" alt="Voices of the Void" loading="lazy"></figure>
+                        <figure><img src="journals/once-armed/insp-iron-lung.jpg" style="width: 104px" alt="Iron Lung" loading="lazy"></figure>
+                        <figure><img src="journals/once-armed/insp-kletka.jpg" style="width: 112px" alt="Kletka" loading="lazy"></figure>
+                      </div>
+                    </div>
+                    <div class="jgroup">
+                      <h6>Mechanics / Gameplay</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/once-armed/insp-iron-nest.jpg" style="width: 107px" alt="Iron Nest" loading="lazy"></figure>
+                        <figure><img src="journals/once-armed/insp-pvkk.jpg" style="width: 107px" alt="PVKK" loading="lazy"></figure>
+                        <figure><img src="journals/once-armed/insp-voices-of-the-void.jpg" style="width: 91px" alt="Voices of the Void" loading="lazy"></figure>
+                        <figure><img src="journals/once-armed/insp-iron-lung.jpg" style="width: 104px" alt="Iron Lung" loading="lazy"></figure>
+                      </div>
+                    </div>
+                    <div class="jgroup">
+                      <h6>Level design</h6>
+                      <div class="jimgs">
+                        <figure><img src="journals/once-armed/insp-iron-lung.jpg" style="width: 104px" alt="Iron Lung" loading="lazy"></figure>
+                        <figure><img src="journals/once-armed/insp-iron-nest.jpg" style="width: 107px" alt="Iron Nest" loading="lazy"></figure>
+                      </div>
+                    </div>
+                    </div>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Prototype and Core Mechanics</h5>
+                    <p>To begin with, I wanted to understand how clicking on 3D objects in a scene using the mouse works. Fortunately, Unity has a built-in feature for this, so I didn’t have to write my own raycasting system, drag-detection logic, and so on.</p>
+                    <p>I decided to start with what turned out to be the most challenging part: implementing object dragging with the mouse while accounting for Rigidbody. I tried various approaches and consulted many tutorials before settling on a solution: placing an invisible plane in front of the player's camera, casting a ray from the mouse position through the camera onto that plane, and determining the intersection point. The object being held by the player is then pulled toward that point.</p>
+                    <p>However, simply dragging the object would cause it to align its center with the mouse cursor, rather than the specific point where it was grabbed. To fix this, when an object is picked up, a Joint is created at the exact point of contact; it is this joint that gets pulled toward the mouse position.</p>
+                    <p>The player sits in a rotating chair in front of a control panel. I didn't want free mouse look, so the chair turns exactly 90 degrees left or right, and there is one more button to look up, where the panel with the sky screen will be. To make the camera feel less static, it peeks slightly toward the cursor when you move it to the edge of the screen. I did that with Cinemachine's Pan Tilt. Aiming works like this: the target's coordinates appear on monitor. A sky camera moves along X and Y with forward, back and stop buttons, and it has inertia, so you can't just stop exactly where you need to. Every target also has a size, which is the radius that counts as a hit. All the buttons on the panel are physical. They are pushed in with a small press animation, and every interaction goes through the EventSystem with a Physics Raycaster.</p>
+                    <p>The missions manager picks a random target, and when you fire, it compares the sky camera's position with the target. The result isn't shown right away. Instead it goes into a list of pending reports, each with a random delay. When the time comes, the printer prints a paper with something like:<br>REPORT<br>TARGET #3<br>MISS<br>DEVIATION: 12.4</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/once-armed/j02.jpg" alt="Once Armed, main control panel" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j03.jpg" alt="Once Armed, sky screen for aiming" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j04.jpg" alt="Once Armed, printed report" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j01.jpg" alt="Once Armed, code for dragging objects" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Art and Level</h5>
+                    <p>I started by figuring out how these PS1-style, stylized textures are created in games like this. I’d tried to recreate this look before, but hadn’t succeeded—though I’m not sure why, as it turned out to be much simpler than I’d thought. :\ I just took some standard textures from BlenderKit, downscaled them to a 64x64 resolution, and set the display mode to disable anti-aliasing. Combine that with low-poly models, and I ended up with something very close to the style I was aiming for.</p>
+                    <p>Finally, I’ll lower the render resolution and then upscale it to achieve that authentic PS1 effect.</p>
+                    <p>I began assembling the entire level directly in Blender, having first mapped it out using blocks in Unity. I modeled a platform, a room, and some basic control panels, along with a reservoir.</p>
+                    <p>Initially, I created a standard room with a window overlooking the cannon, but I quickly realized it didn’t achieve the effect I was aiming for. I decided to make the platform open-air, yet I still wanted to evoke a sense of unease and confinement—even within such a massive structure—given the player’s limited range of movement. To achieve this, I set out to fill the empty space around the platform with beams, gears, pipes, and similar elements; this would maintain the openness of the platform itself while making the surrounding environment feel enclosed. I struggled to fill the space effectively, and it was taking up far too much time.</p>
+                    <p>Eventually, I gave up and brought Claude into the process. It proved much faster and more adept at filling the space with a chaotic array of unusual shapes, so I kept its layout—retaining only my own models for the panels, the platform, and the base of the cannon. I also decided not to show the entire cannon. As an interplanetary weapon, it would be colossal in scale; therefore, the player only sees its base—which spins and shakes—rather than the barrel itself. (Also, I simply couldn’t figure out how to animate its rotation without compromising the spatial logic of the surrounding environment.)</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/once-armed/j05.jpg" alt="Once Armed, crate with a PS1-style texture" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j06.jpg" alt="Once Armed, crate material in Blender" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j07.jpg" alt="Once Armed, platform in Blender" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j08.jpg" alt="Once Armed, level in Blender" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j09.jpg" alt="Once Armed, platform in the game" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j10.jpg" alt="Once Armed, old version of main panel" loading="lazy"><figcaption>Old version of main panel. Doesn't look like panel</figcaption></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Modules</h5>
+                    <p>In the end, I had five main modules in the game. I wrote a separate controller for each one to avoid confusion. They only exchange variables when necessary. And there were fewer of them than I expected.</p>
+                    <p>In the fishing module, the player fishes for cells, loads their energy into the gun via the charging module, aims at coordinates using the aiming module, and fires using the main panel, checking the new coordinates and charge type. The scale modules simply show how close the item is, and there's an exit button.</p>
+                    <p>I mostly built logic in modules based on states. A simple enum that switches to the next state in turn depending on the required events.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/once-armed/j11.jpg" alt="Once Armed, code with module states" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Fishing module</h5>
+                    <p>I clearly wouldn't have had time to create any particularly complex and variable systems like in Iron Nest to make the game interesting. So I decided to focus on the unusual and absurd nature of the processes themselves, which I would have time to implement at all.</p>
+                    <p>One of the first ideas for the theme was fishing, and I came up with the idea of catching projectiles from a reservoir where they are grown or loaded.</p>
+                    <p>I tried to make the fishing module resemble large hooks from fishing boats for authenticity and to immediately indicate that this is fishing and not just retrieving projectiles from somewhere with a claw.</p>
+                    <p>I made the rope using a simple line renderer. At first, I wanted to add segments to it so it would bend like a real rope, but it would almost always be elongated, and rope physics could lead to bugs and unpredictable fishing. So I simply gave the hook a spring at the beginning of the rope and drew a line with the renderer from the beginning to the hook itself, which already has physics.</p>
+                    <p>To make the drawing a little more complex, I added a window for when to start twisting to catch the charge cell, as well as rope tension so that if you twist too much, the cell might break off the hook. I also added several cell types using a simple enum and recoloring their materials to avoid creating separate prefabs.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/once-armed/j12.jpg" alt="Once Armed, fishing module" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j13.jpg" alt="Once Armed, cell on the hook" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j14.jpg" alt="Once Armed, cell types" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Charging module</h5>
+                    <p>At first, I assumed the cells would be the projectiles themselves. But the interplanetary cannon is huge, and such small projectiles would be odd. And delivering the projectiles to it, given its limited movement, would be problematic. I'd have to either make pipes or throw it somewhere. So I decided to make them not projectiles, but cells with a specific energy type that needs to be loaded into the cannon itself.</p>
+                    <p>To complicate the process, I decided to make it more fun and interactive. You have to load the cell, secure it, lower the pump, and press a button. And when you release it, it flies out comically, like a shell casing.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/once-armed/j15.jpg" alt="Once Armed, charging module" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>The Thing</h5>
+                    <p>I noticed the game was rather monotonous, and there wasn't much point in playing. There were no rewards, the progression wasn't particularly long or engaging, and you can't just shoot endlessly to complete the game.</p>
+                    <p>So I decided to add some incentive at the end, if I could find time. Given the space theme and the surrounding atmosphere, I came up with the idea of making "The Thing" that would approach our position and then rebound with every shot.</p>
+                    <p>So the player's goal would be to survive as long as possible, while command kept promising to save them, but never did.</p>
+                    <p>But then it would be easy to live without anything, just by constantly firing white energy. So I had to slightly rework the cell system. You can only fire if you've charged any of the cells, and the success of a mission now depends not only on the correct coordinates but also on whether the player used the right projectile type. So, it will take longer to find new cells.</p>
+                    <p>Also, the "Thing" itself now recoils differently when fired. With the wrong coordinates and projectile type, it only recoils slightly, so spamming random shots won't work. But with the right coordinates or projectile type, it will recoil more, and even more with both.</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/once-armed/j17.jpg" alt="Once Armed, scale module" loading="lazy"></figure>
+                    <figure><img src="journals/once-armed/j18.jpg" alt="Once Armed, monitor with the next target" loading="lazy"></figure>
+                  </div>
+                </section>
+                <section class="jsec">
+                  <div class="jtext">
+                    <h5>Tutorial</h5>
+                    <p>I made the tutorial at the very last minute, so I didn't have much time to polish it.</p>
+                    <p>I wrote the lines directly into the script, and the stages that would switch depending on the player's actions were simply switched to the next index and placed into all the necessary module scripts where they switched states.</p>
+                    <p>I decided to add a bit of exposition to the tutorial itself and generally make it clear to the player that the strange controls are due to the character's lack of limbs, but I don't think that's entirely clear)</p>
+                  </div>
+                  <div class="jimgs">
+                    <figure><img src="journals/once-armed/j19.jpg" alt="Once Armed, tutorial" loading="lazy"></figure>
+                  </div>
+                </section>
+              </div>
+            </div>
+          </div>
+        </article>
+
         <!-- FIT CHECKER -->
         <article class="game" id="fit-checker">
           <div class="card">
@@ -1249,7 +1260,7 @@
             <p class="theme"><code>theme: fashion</code><span class="short">Team of 3, 1 week</span></p>
             <p class="pitch">You are a bouncer and decide who gets into the party.</p>
             <p class="role"><b>My part</b> technical design, programming, sound</p>
-            <ul class="tags"><li>Unity</li><li>C#</li></ul>
+            <ul class="tags"><li>Unity</li><li>C#</li><li>FMOD</li></ul>
           </div>
           <div class="detail" role="dialog" aria-modal="true" aria-label="Fit Checker">
             <div class="detail-inner">
@@ -1261,19 +1272,19 @@
                   <dl class="facts">
                     <dt>Genre</dt><dd>Puzzle, simulation</dd>
                     <dt>Team</dt><dd>3 people, 1 week</dd>
-                    <dt>Tools</dt><dd>Unity, C#</dd>
+                    <dt>Tools</dt><dd>Unity, C#, FMOD</dd>
                     <dt>My part</dt><dd>Technical design, programming, sound</dd>
                   </dl>
-                  <p class="text">You are a bouncer at a club. Every party has its own theme and rules. You look at the guest, check the ID, ask questions and decide: let them in or not.</p>
-                  <p class="text">Your decisions influence the mood within the club, and the higher it is at the end of the night, the more money you earn.</p>
+                  <p class="text">You are a bouncer at a club. Every party has its own theme and rules. You look at the guest, check the ID, ask questions and decide: let them in or not. The outfit has to fit the theme.</p>
+                  <p class="text">Your decisions influence the mood within the club, and the higher it is at the end of the night, the more money you earn. You are saving for a bag.</p>
                   <div class="go">
                     <a href="https://amy-sparkle.itch.io/fit-checker" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                 </div>
                 <div class="clip"><video src="media/fit-checker/clip.mp4" data-short="media/fit-checker/short.mp4" poster="media/fit-checker/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               <div class="glance">
-                <section><h4>What I did</h4><ul><li>Did the technical design and programming.</li><li>Made the sound.</li><li>Drew one of the guests, Capri. The other guests were drawn by my teammates.</li><li>Level design is by Amy Sparkle.</li></ul></section>
-                <section><h4>How it works</h4><ul><li>Every party has a theme, and the outfit has to fit it.</li><li>There are also rules: an age limit, a list of banned people and forbidden color combinations.</li><li>You can inspect the whole outfit and talk to the guest before you decide.</li><li>After the party you get a receipt with the mood, the number of guests and the money. You are saving for a bag.</li></ul></section>
+                <section><h4>What I did</h4><ul><li>Did the technical design and programmed the guests, the outfit inspection, the ID check, the questions and the mood of the club.</li><li>Made the sound in FMOD.</li><li>Drew one of the guests, Capri.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>All guests are made from one template, so a new guest only needs new sprites.</li><li>At first all guests were the same height, which looked strange. I removed the automatic scaling, and now every guest has their own height.</li><li>I added several tabs with banned people and colors, so the player has something more specific to go by than just the vibe of the character.</li></ul></section>
               </div>
               </div>
               <h4>Screenshots</h4>
@@ -1321,12 +1332,17 @@
                   <p class="text">A platformer where you play a spider with procedural legs.</p>
                   <div class="go"></div>
                   <p class="text">I really like how IK movement works. But I found that this feature is rarely used for anything more than small adjustments to a character's leg height on stairs. It looks really cool and satisfying, so I wanted to make it a central, very noticeable thing of my game.</p>
-                  <p class="text">The jump took the most time. With a spring in the body, the maximum jump height varied each time, and in a precision platformer players need to be confident that identical actions yield identical results. But without the spring it no longer felt like a spider, but rather a placeholder character with odd legs. I arrived at a solution by splitting the spider into two parts.</p>
+                  <p class="text">Implementing IK (inverse kinematics) for a spider’s legs is a well-trodden path, and getting it to walk across a flat surface wasn't particularly difficult.</p>
+                  <p class="text">However, in my project, the spider is the player character rather than an enemy, which means it needs to move with far greater energy and dynamism than a typical NPC.</p>
+                  <p class="text">Designing an IK system capable of handling the player’s unpredictable actions, like sharp turns, sudden leaps, and so on. That proved to be a much greater challenge.</p>
+                  <p class="text">Like jumping. With a spring in the body, the maximum jump height varied each time, but in a platformer players need to be confident that identical actions yield identical results. But without the spring it no longer felt like a spider, but rather a placeholder character with odd legs. So I arrived at a solution by splitting the spider into two parts. A real character controller, and a body with a spring that follows it.</p>
+                  <p class="text">It required extensive refinement and a battery of tests covering every scenario I could possibly imagine.</p>
+                  <p class="text">As it stands, the spider’s movement is reasonably stable, and playtesters have noted that it actually feels good to control. That said, I believe there’s still room for further improvement.</p>
                 </div>
                 <div class="clip"><video src="media/spider/clip.mp4" data-short="media/spider/short.mp4" poster="media/spider/poster.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               <div class="glance">
                 <section><h4>What I did</h4><ul><li>Procedural legs with Two Bone IK: a foot stays until its target is too far away, then steps along a small arc.</li><li>Legs step in diagonal pairs like real spiders, and step speed depends on movement speed.</li><li>The body tilts and rises with the legs on slopes and stairs.</li><li>An editor tool that sets up a new spider model in a few seconds.</li></ul></section>
-                <section><h4>Key decisions</h4><ul><li>Jump height changed every time because of a spring, so I split the spider into an invisible physics anchor and a visible body.</li><li>Feet check for walls with short side rays, so they land on the nearest free surface.</li><li>Before the real level I built a gym scene to measure the highest jump, the steps and the widest gap.</li><li>The level is in ruins: tilted slabs and debris show the legs better than flat platforms.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>The same jump has to give the same height every time. So an invisible body does the jump, and the visible body follows it on a spring and still moves like a spider.</li><li>Feet land on the nearest free surface, so the legs don't go into walls.</li><li>Before the real level I built a gym scene to measure the highest jump, the steps and the widest gap.</li><li>The level is in ruins: tilted slabs and debris show the legs better than flat platforms.</li></ul></section>
               </div>
               </div>
               <h4>Screenshots</h4>
@@ -1447,7 +1463,7 @@
             <div class="detail-inner">
               <div class="detail-top"><span></span><button class="close" type="button">Close</button></div>
               <h3 class="title">The Angle To Victory</h3>
-              <p class="theme"><code>semester project</code></p>
+              <p class="theme"><code>3rd semester project</code></p>
               <div class="body">
                 <div>
                   <dl class="facts">
@@ -1457,14 +1473,15 @@
                     <dt>My part</dt><dd>Programming, game design, UX/UI design, sound design</dd>
                   </dl>
                   <p class="text">You are an intern with a laser gun, and you kill aliens with ricochets. You look for the right angle, so the shot bounces and hits the enemy.</p>
+                  <p class="text">You can shoot a turret to move into it and shoot from there. Shots also break glass and press buttons that open doors. The number of rollbacks is limited, and there is slow motion, so you can follow the shot.</p>
                   <div class="go">
                     <a href="https://amy-sparkle.itch.io/the-angle-to-victory" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                 </div>
                 <div class="clip"><video src="media/the-angle-to-victory/clip.mp4" data-short="media/the-angle-to-victory/short.mp4" poster="media/the-angle-to-victory/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               <div class="glance">
-                <section><h4>What I did</h4><ul><li>Did the programming.</li><li>Worked on the game design together with Amy Sparkle.</li><li>Did the UX/UI design and the sound.</li><li>Level design, story and 2D art are by Amy Sparkle, 3D art and environment by Aigerim Kenekeeva, UI elements by Jozu. Some 3D models are from Sketchfab.</li></ul></section>
-                <section><h4>How it works</h4><ul><li>You switch between cameras to see the room from other sides.</li><li>Some devices can be turned remotely to change the angle.</li><li>The number of rollbacks is limited.</li><li>There is slow motion, so you can follow the shot.</li><li>You shoot a turret to move into it and shoot from there.</li><li>Shots break glass and press buttons that open doors.</li></ul></section>
+                <section><h4>What I did</h4><ul><li>Programmed the ricochets, turrets you can shoot from, breaking glass, buttons and doors, rollbacks and slow motion.</li><li>Worked on the mechanics: the aiming laser, the platforms and the cameras.</li><li>Designed the UX/UI: how the player sees the cameras, the rollbacks left and the angle of a device.</li><li>Did the sound design.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>I added a laser that shows the first ricochet.</li><li>I added platforms that turn, to make the gameplay more varied. You don't just shoot, you also have to prepare the environment for the shot.</li><li>The game is first-person, so I added cameras to see where you are going to shoot.</li><li>Buttons and doors are connected by a shared ID, so it's easy to add new puzzles and levels.</li></ul></section>
               </div>
               </div>
               <h4>Screenshots</h4>
@@ -1482,7 +1499,7 @@
             <div class="cover"><img src="media/cheese-grader/cover.jpg" alt="Cheese-Grader cover" loading="lazy"></div>
             <h3 class="title"><a class="open" href="#cheese-grader">Cheese-Grader</a></h3>
             <p class="theme"><code>game jam: cheese</code><span class="short">Team of 4, 7 hours</span></p>
-            <p class="pitch">You eat your way to the core of a cheese moon.</p>
+            <p class="pitch">You eat your way to the core of a cheese planet.</p>
             <p class="role"><b>My part</b> base code: gravity around the planet, movement, enemy paths</p>
             <ul class="tags"><li>Unity</li><li>C#</li></ul>
           </div>
@@ -1500,15 +1517,15 @@
                     <dt>Tools</dt><dd>Unity, C#</dd>
                     <dt>My part</dt><dd>Base code: gravity around the planet, movement, generator of curved paths for enemies</dd>
                   </dl>
-                  <p class="text">You land on a planet made of cheese and eat your way down to its core. Mice live there, and they don't want to share.</p>
+                  <p class="text">You land on a planet made of cheese and eat your way down to its core. Mice live there, and they don't want to share, so you have to hide from them. You can also collect bottles of wine on the way.</p>
                   <div class="go">
                     <a href="https://imfawbn.itch.io/cheese-grader" target="_blank" rel="noopener">Play on itch.io</a>
                   </div>
                 </div>
                 <div class="clip"><video src="media/cheese-grader/clip.mp4" data-short="media/cheese-grader/short.mp4" poster="media/cheese-grader/cover.jpg" muted="" loop="" playsinline="" controls="" preload="none"></video></div>
               <div class="glance">
-                <section><h4>What I did</h4><ul><li>Made the base of the code that the game runs on.</li><li>Gravity around the planet.</li><li>Player movement.</li><li>A generator that bends the paths of the enemies along the planet.</li><li>The rest of the code is by Adilbek Bakhtiyar, art by Stanislav Kulgan, level design and balancing by Sergei Voronov.</li></ul></section>
-                <section><h4>How it works</h4><ul><li>You can eat the cheese around you and make your own way down.</li><li>Mice walk in the tunnels, and you have to hide from them.</li><li>You collect bottles of wine on the way, and the game counts them at the end.</li></ul></section>
+                <section><h4>What I did</h4><ul><li>Gravity around the planet.</li><li>Player movement.</li><li>Enemies and a generator that bends the paths of the enemies along the planet.</li></ul></section>
+                <section><h4>Key decisions</h4><ul><li>At first we wanted to make the whole planet edible with tiles, but then the player would just dig down, and that's not interesting. Adding cheese that you can't eat made the game more complicated and it wouldn’t have had much effect. So we remembered the simple round mazes, made a map from a maze like that and placed edible pieces inside it.</li></ul></section>
               </div>
               </div>
               <h4>Screenshots</h4>
@@ -1564,7 +1581,7 @@
 
 </div>
 
-<div id="lightbox" aria-hidden="true" class=""><img alt="Iron Lung"></div>
+<div id="lightbox" aria-hidden="true" class=""><img alt="The Angle To Victory, screenshot 1"></div>
 
 <!-- ============ SITE BEHAVIOUR: detail windows, journal zoom, screenshot viewer ============ -->
 <script id="site-script">
@@ -1837,7 +1854,10 @@
   document.addEventListener('paste', function (e) {
     if (!on || !e.target.closest || !e.target.closest('[contenteditable]')) return;
     e.preventDefault();
-    document.execCommand('insertText', false, e.clipboardData.getData('text/plain').replace(/\r/g, '').trim());
+    e.clipboardData.getData('text/plain').replace(/\r/g, '').trim().split('\n').forEach(function (line, i) {
+      if (i) document.execCommand('insertLineBreak');
+      if (line) document.execCommand('insertText', false, line);
+    });
   });
 
   // ---------- Enter inside a paragraph makes a line break, not a nested block ----------
@@ -2050,6 +2070,10 @@
     var clone = document.documentElement.cloneNode(true);
     clone.querySelectorAll('.ed-ui').forEach(function (n) { n.remove(); });
     clone.querySelectorAll('[contenteditable]').forEach(function (n) { n.removeAttribute('contenteditable'); });
+    clone.querySelectorAll('p div').forEach(function (n) {
+      if (n.previousSibling) n.before(document.createElement('br'));
+      n.replaceWith.apply(n, Array.prototype.slice.call(n.childNodes));
+    });
     clone.querySelectorAll('[data-path]').forEach(function (n) {
       n.setAttribute('src', n.getAttribute('data-path')); n.removeAttribute('data-path');
     });
